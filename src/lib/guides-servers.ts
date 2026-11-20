@@ -1030,4 +1030,242 @@ const supabase: Guide = {
   ],
 };
 
-export const SERVER_GUIDES: Guide[] = [context7, cloudflare, apify, firecrawl, memory, exa, notion, supabase];
+const github: Guide = {
+  slug: 'github-mcp-server-setup',
+  title: 'How to set up the GitHub MCP server (Claude Code, Cursor, VS Code, Codex)',
+  h1: 'How to set up the GitHub MCP server in Claude Code, Cursor, VS Code and Codex',
+  description: 'Connect the official GitHub MCP server to Claude Code, Cursor, VS Code or Codex: the hosted URL, OAuth vs a personal access token, local Docker, toolsets, read-only mode, and fixes for the deprecated npm package and sign-in errors.',
+  published: '2026-11-20',
+  updated: '2026-11-20',
+  intro: "The official GitHub MCP server lets an AI assistant read repositories and code, work with issues and pull requests, check GitHub Actions runs and review security findings, all in natural language. The easiest setup is GitHub's hosted server: you add one URL and sign in. This guide covers VS Code, Cursor, Claude Code and Codex, when you need a personal access token instead of a browser sign-in, the local Docker option, how to limit tools, and the errors people hit most. It's based on GitHub's MCP docs and the official install guides (checked 20 November 2026).",
+  blocks: [
+    { h2: 'Quick answer', id: 'quick-answer' },
+    { ul: [
+      '**Hosted URL:** `https://api.githubcopilot.com/mcp/` (Streamable HTTP). This is the easiest option and needs no local install.',
+      '**VS Code (1.101 or later):** add that URL (or install from the MCP gallery by searching `@mcp github`) and sign in with your GitHub account. OAuth works here.',
+      '**Cursor (0.48 or later):** add the same URL, but include a GitHub personal access token as a Bearer header. GitHub\'s Cursor guide says the hosted server currently needs a token, not OAuth.',
+      '**Claude Code:** add the hosted URL with your token in a header (the `claude mcp add-json` command on 2.1.1 or later, or `claude mcp add --transport http` on older versions).',
+      '**Codex:** add the URL in `~/.codex/config.toml` and point `bearer_token_env_var` at an environment variable that holds your token.',
+      '**Don\'t use** the old npm package `@modelcontextprotocol/server-github`. It has not been supported since April 2025. Use the hosted URL or the official Docker image `ghcr.io/github/github-mcp-server`.',
+    ] },
+    { freebie: true },
+
+    { h2: 'Before you start', id: 'before-you-start' },
+    { ul: [
+      '**You need a GitHub account.** GitHub says the MCP server is available to every GitHub user, on any plan. Some tools still follow the same access rules as the GitHub feature they wrap. For example, tools that talk to Copilot coding agent need a paid Copilot license.',
+      '**Prefer the hosted server** unless your client can\'t use remote MCP servers, you want to customize the server, or you are on GitHub Enterprise Server (that product does not host the remote server).',
+      '**A personal access token** is required for the hosted server in Cursor, Claude Code and Codex. Create a fine-grained or classic token and give it only the permissions you want the assistant to have. Common examples from GitHub\'s Codex guide are `repo` for repository work, `workflow` for Actions, `read:org` for organization resources, `project` for classic project boards and `gist` for gists. Add more only if a tool fails because of permissions. Store the token in an environment variable or a local secrets file, not in a config you might commit.',
+      '**The assistant gets the access you grant.** A connected client can read and change what that sign-in or token can access, so only connect clients you trust and keep approval on for write actions.',
+    ] },
+    { p: 'If you belong to a Copilot Business or Copilot Enterprise organization, an admin may need to turn on the "MCP servers in Copilot" policy before MCP works in Copilot. For a shorter overview, see the [GitHub MCP Server listing](/plugins/github-mcp-server/).' },
+
+    { h2: 'What you get by default', id: 'toolsets' },
+    { p: 'If you don\'t pick toolsets, the server loads the default set: `context` (who you are and the GitHub context you are in; GitHub strongly recommends this one), `repos`, `issues`, `pull_requests` and `users`. Other toolsets exist for Actions, Discussions, Projects, Dependabot, code security and more. The hosted server also has a few extra toolsets that the local server does not, including Copilot-related tools.' },
+    { p: 'You don\'t need to memorize the full tool list. Ask the assistant to list your repositories, summarize a pull request or explain a failing Actions run, and it will pick the matching tools.' },
+
+    { h2: 'VS Code', id: 'vscode' },
+    { p: 'You need VS Code 1.101 or later for remote MCP and OAuth. The simplest path is the MCP gallery: open the Extensions panel, search `@mcp github`, install the GitHub MCP server and confirm you trust it. Then open the Command Palette, run **MCP: List Servers**, and check that GitHub is listed. Switch Copilot Chat to Agent mode so it can use the tools.' },
+    { p: 'To add it by hand, put this in `.vscode/mcp.json` (note the top-level `servers` key) and use the Auth CodeLens above the server to sign in with your GitHub account:' },
+    { code: j('{', '  "servers": {', '    "github": {', '      "type": "http",', '      "url": "https://api.githubcopilot.com/mcp/"', '    }', '  }', '}'), lang: 'json', caption: '.vscode/mcp.json (OAuth)' },
+    { p: 'To use a personal access token instead of OAuth, GitHub\'s README uses a prompt so the token is not stored in the file:' },
+    { code: j('{', '  "servers": {', '    "github": {', '      "type": "http",', '      "url": "https://api.githubcopilot.com/mcp/",', '      "headers": {', '        "Authorization": "Bearer ${input:github_mcp_pat}"', '      }', '    }', '  },', '  "inputs": [', '    {', '      "type": "promptString",', '      "id": "github_mcp_pat",', '      "description": "GitHub Personal Access Token",', '      "password": true', '    }', '  ]', '}'), lang: 'json', caption: '.vscode/mcp.json (token prompt)' },
+    { p: 'More on the VS Code files and gallery: [how to add an MCP server to VS Code](/guides/add-mcp-server-to-vs-code/).' },
+
+    { h2: 'Cursor', id: 'cursor' },
+    { p: 'You need Cursor 0.48 or later for Streamable HTTP. GitHub\'s Cursor install guide says that while Cursor supports OAuth for some MCP servers, the hosted GitHub server currently needs a personal access token. Add this to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` in a project:' },
+    { code: j('{', '  "mcpServers": {', '    "github": {', '      "url": "https://api.githubcopilot.com/mcp/",', '      "headers": {', '        "Authorization": "Bearer ${env:GITHUB_PAT}"', '      }', '    }', '  }', '}'), lang: 'json', caption: '~/.cursor/mcp.json' },
+    { p: 'Set `GITHUB_PAT` in your shell profile, then restart Cursor so it picks up the variable. Cursor resolves `${env:NAME}` in headers, so the token never has to sit in the file. GitHub\'s own Cursor snippet shows the token written in directly; skip that if the file might be committed. After saving, restart Cursor and check for a green light under Settings → Tools & Integrations → MCP Tools. A first prompt to try: "List my GitHub repositories".' },
+    { p: 'File locations, `${env:}` and other Cursor MCP details: [how to add an MCP server to Cursor](/guides/add-mcp-server-to-cursor/).' },
+
+    { h2: 'Claude Code', id: 'claude-code' },
+    { p: 'On Claude Code 2.1.1 or newer, add the hosted server from a terminal (not from the Claude Code prompt). GitHub\'s guide shows this `add-json` form with your token in the header:' },
+    { code: 'claude mcp add-json github \'{"type":"http","url":"https://api.githubcopilot.com/mcp/","headers":{"Authorization":"Bearer YOUR_GITHUB_PAT"}}\'', lang: 'bash' },
+    { p: 'Prefer pulling the token from an environment variable (Linux or macOS):' },
+    { code: j('export GITHUB_PAT="$(grep \'^GITHUB_PAT=\' .env | cut -d \'=\' -f2-)"', 'claude mcp add-json github \'{"type":"http","url":"https://api.githubcopilot.com/mcp/","headers":{"Authorization":"Bearer \'"$GITHUB_PAT"\'"}}\''), lang: 'bash' },
+    { p: 'Add `--scope user` at the end if you want the server in every project (`local` is the default, current project only; `project` writes a shared `.mcp.json`). Then restart Claude Code and run `claude mcp list` to confirm it is there. Use `/mcp` inside Claude Code if you need to inspect it.' },
+    { p: 'If `claude mcp add-json` returns `Invalid input` (GitHub documents this on Windows for HTTP servers), or you are on Claude Code 2.1.0 or earlier, use the older command instead:' },
+    { code: 'claude mcp add --transport http github https://api.githubcopilot.com/mcp/ -H "Authorization: Bearer YOUR_GITHUB_PAT"', lang: 'bash' },
+    { p: 'Other Claude Code MCP commands: [best MCP servers for Claude Code](/guides/best-mcp-servers-for-claude-code/).' },
+
+    { h2: 'Codex', id: 'codex' },
+    { p: 'Edit `~/.codex/config.toml` (shared by the CLI and the IDE extension), and read the token from an environment variable. GitHub\'s Codex guide says `--bearer-token-env-var` is required for the hosted server:' },
+    { code: j('[mcp_servers.github]', 'url = "https://api.githubcopilot.com/mcp/"', 'bearer_token_env_var = "GITHUB_PAT_TOKEN"'), lang: 'text', caption: '~/.codex/config.toml' },
+    { p: 'Or from a terminal, after the same environment variable is set:' },
+    { code: 'codex mcp add github --url https://api.githubcopilot.com/mcp/ --bearer-token-env-var GITHUB_PAT_TOKEN', lang: 'bash' },
+    { p: 'Start Codex, run `/mcp`, and check that `github` shows tools. Then ask it to list your repositories. More on Codex config: [how to add an MCP server to Codex](/guides/add-mcp-server-to-codex-config-toml/).' },
+
+    { h2: 'Local Docker', id: 'docker' },
+    { p: 'Use the local server when your client can\'t reach a remote MCP server, you want to customize flags, or you are on GitHub Enterprise Server. You need Docker installed and running. The official image is `ghcr.io/github/github-mcp-server`. If a pull fails, GitHub says to run `docker logout ghcr.io` and try again (an expired login to that registry can block a public image).' },
+    { p: 'On github.com you can sign in with OAuth: the official image already includes the app credentials, it opens a browser login on first use, and it keeps the resulting token in memory only. In Docker you must publish a fixed callback port on loopback so the login can finish:' },
+    { code: j('{', '  "mcpServers": {', '    "github": {', '      "command": "docker",', '      "args": [', '        "run",', '        "-i",', '        "--rm",', '        "-p",', '        "127.0.0.1:8085:8085",', '        "-e",', '        "GITHUB_OAUTH_CALLBACK_PORT",', '        "ghcr.io/github/github-mcp-server"', '      ],', '      "env": {', '        "GITHUB_OAUTH_CALLBACK_PORT": "8085"', '      }', '    }', '  }', '}'), lang: 'json', caption: 'Local Docker with OAuth (Cursor / Claude Desktop shape)' },
+    { p: 'A personal access token, if you set one, takes precedence over OAuth:' },
+    { code: j('{', '  "mcpServers": {', '    "github": {', '      "command": "docker",', '      "args": [', '        "run",', '        "-i",', '        "--rm",', '        "-e",', '        "GITHUB_PERSONAL_ACCESS_TOKEN",', '        "ghcr.io/github/github-mcp-server"', '      ],', '      "env": {', '        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"', '      }', '    }', '  }', '}'), lang: 'json' },
+    { p: 'Put the token in an environment variable rather than the file when your client supports it. Claude Code can add the same Docker command with `claude mcp add github -e GITHUB_OAUTH_CALLBACK_PORT=8085 -- docker run -i --rm -p 127.0.0.1:8085:8085 -e GITHUB_OAUTH_CALLBACK_PORT ghcr.io/github/github-mcp-server`. Codex uses the same image in `~/.codex/config.toml` with `command = "docker"` and the matching `args` and `env`.' },
+
+    { h2: 'Claude Desktop', id: 'claude-desktop' },
+    { p: 'Claude Desktop can add remote servers as custom connectors, but GitHub\'s Claude install guide says the hosted GitHub MCP server is not currently supported that way, because it needs OAuth through a registered GitHub App. Use the local Docker setup above in `claude_desktop_config.json` instead (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Windows: `%APPDATA%\\Claude\\claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json`). Fully quit and reopen Claude Desktop after saving.' },
+    { note: 'GitHub also notes that some people have run into compatibility issues between Claude Desktop and Docker-based MCP servers, and that they are looking into it. If the local server will not stay connected, try another client for now.' },
+    { p: 'File locations and general Desktop setup: [how to add an MCP server to Claude Desktop](/guides/add-mcp-server-to-claude-desktop/).' },
+
+    { h2: 'Limit tools and use read-only mode', id: 'limit-tools' },
+    { p: 'Turning on only the toolsets you need helps the model pick the right tool and keeps the context smaller. On the hosted server, send the `X-MCP-Toolsets` header (a comma-separated list, for example `repos,issues`) or use a toolset-specific URL such as `https://api.githubcopilot.com/mcp/x/issues`. A URL like that can only name one toolset; to combine several, use the header. The special toolset `all` enables every toolset (`https://api.githubcopilot.com/mcp/x/all` on the hosted server, or `GITHUB_TOOLSETS=all` locally).' },
+    { p: 'To offer only read tools, add `readonly` at the end of the hosted URL (`https://api.githubcopilot.com/mcp/readonly`) or set the `X-MCP-Readonly` header to `true`. Locally, pass `--read-only` or set `GITHUB_READ_ONLY=1`. Read-only mode wins: write tools are skipped even if you also asked for them by name.' },
+    { p: 'Locally, `--toolsets` or the `GITHUB_TOOLSETS` environment variable (the environment variable wins if both are set) does the same job, for example `GITHUB_TOOLSETS=repos,issues`. You can also pass individual tool names with `--tools` or `GITHUB_TOOLS`. GitHub also has a lockdown mode (`GITHUB_LOCKDOWN_MODE` or the `X-MCP-Lockdown` header) that tries to hide public-repo content from people without push access, as a best-effort filter against prompt injection. It is not an authorization boundary. See GitHub\'s server configuration guide if you need that.' },
+
+    { h2: 'Check that it works', id: 'check' },
+    { ol: [
+      'Confirm the server is listed and connected in your client (VS Code: **MCP: List Servers**; Cursor: a green light on the GitHub server; Claude Code: `claude mcp list`; Codex: `/mcp`).',
+      'Ask something only this server can do, such as "List my GitHub repositories" or "Summarize the open pull requests in this repo".',
+      'Approve the tool call and check that the result looks like your real GitHub data.',
+    ] },
+
+    { h2: 'Troubleshooting', id: 'troubleshooting' },
+    { ul: [
+      '**Still running `@modelcontextprotocol/server-github`:** that npm package has not been supported since April 2025 and is no longer functional. Switch to the hosted URL or `ghcr.io/github/github-mcp-server`.',
+      '**Authentication failed or 401:** the token is missing, expired, or does not have the scopes that tool needs. Create a new token, update the header or environment variable, and restart the client.',
+      '**Cursor: Streamable HTTP not working:** you need Cursor 0.48 or later. The hosted GitHub server currently needs a Bearer token in Cursor, even though some other remote servers in Cursor can use OAuth.',
+      '**Claude Code: `Invalid input` from `add-json`:** GitHub documents this on Windows for HTTP servers. Use `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ -H "Authorization: Bearer YOUR_GITHUB_PAT"` instead. On PowerShell, put the server name right after `claude mcp add` if you see `missing required argument \'name\'`.',
+      '**Docker image will not pull:** run `docker logout ghcr.io` and try again, and check that Docker Desktop (or the Docker engine) is running.',
+      '**Server listed but no tools:** check token scopes, and that you did not narrow toolsets so far that nothing useful remains. Restart the client after changing config.',
+      '**Enterprise:** GitHub Enterprise Server does not host the remote server, so use local Docker (you will need your own OAuth or GitHub App). For GitHub Enterprise Cloud with data residency, the hosted URL is different; follow GitHub\'s Enterprise docs rather than the github.com URL in this guide.',
+    ] },
+
+    { h2: 'FAQ', id: 'faq' },
+    { h3: 'Do I need GitHub Copilot to use this?' },
+    { p: 'You need a GitHub account. GitHub says the MCP server itself is available on any plan. A few tools still require whatever license the underlying GitHub feature requires, such as a paid Copilot license for Copilot coding agent tools.' },
+    { h3: 'Can I use OAuth everywhere?' },
+    { p: 'No. OAuth is the usual path in VS Code for the hosted server, and it works with the official local Docker image on github.com. GitHub\'s current Cursor guide requires a personal access token for the hosted server. Claude Code and Codex hosted setups in GitHub\'s install guides also use a token. Claude Desktop cannot add the hosted server as a custom connector today.' },
+    { h3: 'Is the token stored if I use Docker OAuth?' },
+    { p: 'GitHub says the official image keeps the OAuth token in memory only. A personal access token in the config, if you set one, takes precedence over OAuth.' },
+    { h3: 'How is this different from Playwright or other MCP servers?' },
+    { p: 'This server talks to GitHub\'s API (repos, issues, pull requests, Actions). It does not drive a web browser. For browser automation, see [how to set up the Playwright MCP server](/guides/playwright-mcp-server-setup/).' },
+  ],
+  related: ['github-mcp-server'],
+  sources: [
+    { label: 'github/github-mcp-server README (remote and local setup, toolsets, read-only mode)', url: 'https://github.com/github/github-mcp-server' },
+    { label: 'GitHub MCP Server: remote server docs (URL, headers, toolset paths)', url: 'https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md' },
+    { label: 'Install GitHub MCP Server in Cursor', url: 'https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-cursor.md' },
+    { label: 'Install GitHub MCP Server in Claude Applications', url: 'https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md' },
+    { label: 'Install GitHub MCP Server in OpenAI Codex', url: 'https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-codex.md' },
+    { label: 'GitHub docs: Setting up the GitHub MCP Server', url: 'https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server' },
+  ],
+};
+
+const playwright: Guide = {
+  slug: 'playwright-mcp-server-setup',
+  title: 'How to set up the Playwright MCP server (Claude Code, Cursor, VS Code, Codex)',
+  h1: 'How to set up the Playwright MCP server in Claude Code, Cursor, VS Code and Codex',
+  description: 'Install Microsoft\'s Playwright MCP server in Claude Code, Cursor, VS Code or Codex: the standard npx config, Node.js 20, headless and isolated modes, Docker, and fixes for common startup errors.',
+  published: '2026-11-20',
+  updated: '2026-11-20',
+  intro: "Microsoft's Playwright MCP server gives an AI assistant a real browser. It works from the page's accessibility tree rather than screenshots, so no vision model is required. You add one `npx` command to your MCP config and the assistant can open pages, click, type and check the result. This guide covers Claude Code, Cursor, VS Code and Codex, useful flags, Docker, and what to do when the server will not start. It's based on the official Playwright MCP documentation and repository (checked 20 November 2026).",
+  blocks: [
+    { h2: 'Quick answer', id: 'quick-answer' },
+    { ul: [
+      '**Needs:** Node.js 20 or newer, and an MCP client such as VS Code, Cursor, Claude Code, Claude Desktop or Codex.',
+      '**Standard config:** run `npx @playwright/mcp@latest`. This works in most clients.',
+      '**Claude Code:** `claude mcp add playwright npx @playwright/mcp@latest`',
+      '**Codex:** `codex mcp add playwright npx "@playwright/mcp@latest"`',
+      '**VS Code:** `code --add-mcp \'{"name":"playwright","command":"npx","args":["@playwright/mcp@latest"]}\'` or use the one-click install on the Playwright MCP docs.',
+      '**The browser is headed by default**, so you can watch what it does. Pass `--headless` if you want it hidden.',
+    ] },
+    { freebie: true },
+
+    { h2: 'Before you start', id: 'before-you-start' },
+    { ul: [
+      '**Check Node.js:** run `node --version`. The official docs require Node.js 20 or newer (older PluginStack pages said 18; the current requirement is 20).',
+      '**The assistant can use a real browser on your machine.** It can open pages, fill forms and, depending on the flags, reach files or other origins. Keep tool approval on until you trust the setup, and don\'t point it at accounts or data you wouldn\'t hand to the assistant.',
+      '**Playwright MCP is not a security boundary.** Microsoft says this plainly, and points to the MCP security best practices. Flags that limit origins or file access help, but they are not a complete sandbox.',
+    ] },
+    { p: 'If you are using a coding agent and mainly want concise browser commands, Microsoft also publishes Playwright CLI with skills, which it says can be more token-efficient than the MCP server. This guide covers the MCP server. For a shorter overview, see the [Playwright MCP listing](/plugins/playwright-mcp/).' },
+
+    { h2: 'What it does', id: 'what-it-does' },
+    { p: 'When a tool runs, the server returns a structured snapshot of the page: headings, buttons, text boxes and a short reference for each element. The model uses those references to click or type, then reads a fresh snapshot to see what changed. You can also ask it to take a screenshot, inspect network traffic or save and restore login state.' },
+    { p: 'A first prompt from the official docs: "Navigate to https://demo.playwright.dev/todomvc and add a few todo items."' },
+
+    { h2: 'Standard config', id: 'config' },
+    { p: 'This `mcpServers` block is the official standard config and works in most clients. Put it in your client\'s MCP file (`~/.cursor/mcp.json` or a project `.cursor/mcp.json` in Cursor; `claude_desktop_config.json` in Claude Desktop; the equivalent file in other apps):' },
+    { code: j('{', '  "mcpServers": {', '    "playwright": {', '      "command": "npx",', '      "args": [', '        "@playwright/mcp@latest"', '      ]', '    }', '  }', '}'), lang: 'json' },
+
+    { h2: 'Claude Code', id: 'claude-code' },
+    { p: 'From a terminal:' },
+    { code: 'claude mcp add playwright npx @playwright/mcp@latest', lang: 'bash' },
+    { p: 'Restart Claude Code, then run `claude mcp list` and try the demo prompt above. More Claude Code MCP commands: [best MCP servers for Claude Code](/guides/best-mcp-servers-for-claude-code/).' },
+
+    { h2: 'Cursor', id: 'cursor' },
+    { p: 'Open **Cursor Settings → MCP → Add new MCP Server**, choose the command type, and use `npx @playwright/mcp@latest`. Or paste the standard config into `~/.cursor/mcp.json` and restart Cursor. Details on those files: [how to add an MCP server to Cursor](/guides/add-mcp-server-to-cursor/).' },
+
+    { h2: 'VS Code', id: 'vscode' },
+    { p: 'Install with the VS Code CLI, which adds the server to your user profile, or follow the MCP install UI and use the standard config. After it is added, it is available to the GitHub Copilot agent:' },
+    { code: 'code --add-mcp \'{"name":"playwright","command":"npx","args":["@playwright/mcp@latest"]}\'', lang: 'bash' },
+    { p: 'If you are writing `.vscode/mcp.json` yourself, that file uses a top-level `servers` key and a `type` of `stdio`. See [how to add an MCP server to VS Code](/guides/add-mcp-server-to-vs-code/).' },
+
+    { h2: 'Codex', id: 'codex' },
+    { p: 'From a terminal, or by editing `~/.codex/config.toml`:' },
+    { code: 'codex mcp add playwright npx "@playwright/mcp@latest"', lang: 'bash' },
+    { code: j('[mcp_servers.playwright]', 'command = "npx"', 'args = ["@playwright/mcp@latest"]'), lang: 'text', caption: '~/.codex/config.toml' },
+    { p: 'More on Codex MCP files: [how to add an MCP server to Codex](/guides/add-mcp-server-to-codex-config-toml/).' },
+
+    { h2: 'Cline and other clients', id: 'other-clients' },
+    { p: 'The same standard config works with most MCP clients, including Windsurf, Cline, Goose and Copilot CLI. Cline\'s official example lives in `cline_mcp_settings.json` and adds `"type": "stdio"`, a `timeout` of 30, and `-y` before the package name so `npx` does not prompt:' },
+    { code: j('{', '  "mcpServers": {', '    "playwright": {', '      "type": "stdio",', '      "command": "npx",', '      "timeout": 30,', '      "args": [', '        "-y",', '        "@playwright/mcp@latest"', '      ],', '      "disabled": false', '    }', '  }', '}'), lang: 'json', caption: 'cline_mcp_settings.json' },
+
+    { h2: 'Useful flags', id: 'flags' },
+    { p: 'Pass flags in the `args` list after `@playwright/mcp@latest`. The ones people use most:' },
+    { ul: [
+      '`--headless` — hide the browser window. Headed is the default.',
+      '`--browser=firefox` (or `chrome`, `webkit`, `msedge`) — pick a browser. The default is Chrome.',
+      '`--isolated` — keep the profile in memory and start fresh each session. You can load cookies with `--storage-state` and a storage-state file.',
+      '`--extension` — connect to a running Chrome or Edge browser with the Playwright extension, so the assistant can use tabs you already have open. See the Playwright extension readme for install steps.',
+      '`--config` — point at a JSON config file for more options (timeouts, network rules and so on). The schema is in the Playwright MCP repository.',
+    ] },
+    { p: 'By default the server uses a persistent profile, so logins and cookies are kept between sessions. The profile lives in a `ms-playwright` folder in your platform\'s cache directory, with a name that includes the browser and a hash of the project, so different projects stay separate. Override the location with `--user-data-dir`. Only one browser instance can use a given persistent profile at a time; if two clients share a workspace, start the extra one with `--isolated` or a different user-data directory.' },
+    { p: 'A headless browser the server launched is closed after an hour with no completed tool calls (the next tool call starts a new one). Headed browsers, and browsers attached with `--extension` or a CDP endpoint, are not closed automatically. Pass `--idle-timeout` with a time in milliseconds to change this, or `0` to turn it off.' },
+    { p: 'Example: headed is default, so this runs the browser hidden in Firefox:' },
+    { code: j('{', '  "mcpServers": {', '    "playwright": {', '      "command": "npx",', '      "args": [', '        "@playwright/mcp@latest",', '        "--headless",', '        "--browser=firefox"', '      ]', '    }', '  }', '}'), lang: 'json' },
+
+    { h2: 'Docker and a standalone server', id: 'docker' },
+    { p: 'You can run the official image `mcr.microsoft.com/playwright/mcp` instead of `npx`. Microsoft notes that the Docker image currently only supports headless Chromium:' },
+    { code: j('{', '  "mcpServers": {', '    "playwright": {', '      "command": "docker",', '      "args": ["run", "-i", "--rm", "--init", "--pull=always", "mcr.microsoft.com/playwright/mcp"]', '    }', '  }', '}'), lang: 'json' },
+    { p: 'If you need a headed browser on a machine with no display, or the client starts the server from a worker process, run a standalone HTTP server yourself in an environment that has a display, then point the client at it:' },
+    { code: 'npx @playwright/mcp@latest --port 8931', lang: 'bash' },
+    { code: j('{', '  "mcpServers": {', '    "playwright": {', '      "url": "http://localhost:8931/mcp"', '    }', '  }', '}'), lang: 'json' },
+    { p: 'HTTP sessions use a five-second heartbeat. If your client or proxy does not answer those pings, set the `PLAYWRIGHT_MCP_PING_TIMEOUT_MS` environment variable to a longer timeout in milliseconds, or `0` to disable the heartbeat.' },
+
+    { h2: 'Check that it works', id: 'check' },
+    { ol: [
+      'Confirm the Playwright server is listed and running in your client.',
+      'Ask: "Navigate to https://demo.playwright.dev/todomvc and add a few todo items."',
+      'You should see a browser window (unless you passed `--headless`), and the assistant should report what it added.',
+    ] },
+
+    { h2: 'Troubleshooting', id: 'troubleshooting' },
+    { ul: [
+      '**The server will not start, or you see `spawn npx ENOENT`:** Node.js may be missing, too old, or not on the PATH your client sees. Run `node --version` in a terminal (you want 20 or newer), then run `npx @playwright/mcp@latest` there and read the error. On Windows, see [Fix "spawn npx ENOENT"](/guides/fix-spawn-npx-enoent-windows-mcp/).',
+      '**It starts and then exits:** that is often [MCP error -32000 "Connection closed"](/guides/fix-mcp-error-32000-connection-closed/). Check the client\'s MCP logs.',
+      '**Headed browser fails on a server or in an IDE worker:** start the standalone HTTP server from an environment that has a display, as in the Docker and standalone section, and point the client at that URL.',
+      '**Two clients fight over the same profile:** use `--isolated` or a separate `--user-data-dir` for the second client.',
+      '**The agent never opens the browser:** check the server is enabled and its tools are allowed for the session, then name Playwright in the prompt.',
+    ] },
+
+    { h2: 'FAQ', id: 'faq' },
+    { h3: 'Do I need a paid Playwright or browser license?' },
+    { p: 'No. You need Node.js 20 or newer and a supported MCP client. The server launches a browser on your machine with the official Playwright MCP package.' },
+    { h3: 'Do I need a vision model?' },
+    { p: 'No. The default path uses the page\'s accessibility tree, not screenshots. You can still ask for a screenshot when you want to see the page.' },
+    { h3: 'Should I use this or Chrome DevTools MCP?' },
+    { p: 'They solve different jobs. Playwright MCP is for driving and testing a browser (click, type, check a flow). [Chrome DevTools MCP](/plugins/chrome-devtools-mcp/) is for inspecting and debugging a page. You can install both.' },
+    { h3: 'Can Cline use it?' },
+    { p: 'Yes. Playwright\'s README includes a Cline example, which is in the Cline section above. See the [Cline listing](/plugins/cline/) if you are setting Cline up as well.' },
+  ],
+  related: ['playwright-mcp'],
+  sources: [
+    { label: 'Playwright docs: Playwright MCP (setup, flags, standalone server)', url: 'https://playwright.dev/docs/getting-started-mcp' },
+    { label: 'microsoft/playwright-mcp README (client configs, flags, Docker, security)', url: 'https://github.com/microsoft/playwright-mcp' },
+    { label: 'Claude Code docs: Connect Claude Code to tools via MCP', url: 'https://code.claude.com/docs/en/mcp' },
+    { label: 'OpenAI Codex docs: Model Context Protocol', url: 'https://developers.openai.com/codex/mcp' },
+  ],
+};
+
+export const SERVER_GUIDES: Guide[] = [context7, cloudflare, apify, firecrawl, memory, exa, notion, supabase, github, playwright];
+

@@ -9,7 +9,7 @@
   ],
   "url": "https://github.com/github/github-mcp-server",
   "maker": "GitHub",
-  "updated": "2026-10-15",
+  "updated": "2026-11-20",
   "demo": {
     "youtubeId": "LwqUp4Dc1mQ",
     "title": "Extending AI Agents: A live demo of the GitHub MCP Server",
@@ -20,24 +20,30 @@
   "who": "Developers who want their AI assistant to read code, triage issues or open PRs without leaving the chat.",
   "setup": [
     {
-      "text": "Easiest: in an MCP host with remote-server support (VS Code 1.101+, Claude Desktop, Cursor, Windsurf, etc.), add the HTTP server and sign in with OAuth (or send a GitHub PAT as a Bearer header). VS Code config:",
+      "text": "Easiest: use GitHub's hosted server at https://api.githubcopilot.com/mcp/. In VS Code 1.101 or later, add this and sign in with OAuth (or install it from the MCP gallery by searching @mcp github).",
       "code": "{\n  \"servers\": {\n    \"github\": {\n      \"type\": \"http\",\n      \"url\": \"https://api.githubcopilot.com/mcp/\"\n    }\n  }\n}",
       "language": "json"
     },
     {
-      "text": "Or run it locally with Docker (Docker must be running):",
-      "code": "docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server",
+      "text": "In Cursor 0.48 or later, Claude Code and Codex, the hosted server currently needs a GitHub personal access token as a Bearer header (OAuth is not the path in GitHub's install guides for those clients). Keep the token out of any file you might commit. Cursor example, reading the token from an environment variable:",
+      "code": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"url\": \"https://api.githubcopilot.com/mcp/\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${env:GITHUB_PAT}\"\n      }\n    }\n  }\n}",
+      "language": "json"
+    },
+    {
+      "text": "Or run the official local image (Docker must be running). On github.com you can sign in with OAuth, or set GITHUB_PERSONAL_ACCESS_TOKEN instead (a token takes precedence). The old npm package @modelcontextprotocol/server-github has not been supported since April 2025.",
+      "code": "docker run -i --rm -p 127.0.0.1:8085:8085 -e GITHUB_OAUTH_CALLBACK_PORT=8085 ghcr.io/github/github-mcp-server",
       "language": "bash"
     },
     {
-      "text": "Optionally limit what the agent can do with toolsets or turn on read-only mode (or GITHUB_READ_ONLY=1):",
-      "code": "github-mcp-server --toolsets repos,issues,pull_requests\ngithub-mcp-server --read-only",
-      "language": "bash"
+      "text": "Optionally limit tools with the X-MCP-Toolsets header on the hosted server, or GITHUB_TOOLSETS locally. Read-only mode: use the hosted URL ending in readonly, or set GITHUB_READ_ONLY=1. The default toolsets are context, repos, issues, pull_requests and users."
     }
   ],
   "prompts": [
     "List the open issues labeled 'bug' in my repo and group them by area.",
     "Summarize what changed in pull request #42 and flag anything risky.",
     "Why did the latest GitHub Actions run on main fail? Show me the failing job's logs."
+  ],
+  "guides": [
+    "github-mcp-server-setup"
   ]
 }

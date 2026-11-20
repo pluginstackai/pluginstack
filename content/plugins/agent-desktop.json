@@ -56,5 +56,9 @@
     "Use agent-desktop to open System Settings and tell me which display resolution is selected.",
     "Take a snapshot of the Finder window, open the Downloads folder and list the five newest files.",
     "Open my app's desktop build, click through the onboarding screens and report any button that doesn't respond."
+  ],
+  "guides": [
+    "add-mcp-server-to-cursor",
+    "add-mcp-server-to-vs-code"
   ]
 }

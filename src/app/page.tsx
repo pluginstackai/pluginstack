@@ -27,6 +27,20 @@ export default function Home() {
         <EmailForm list="newsletter" cta={FREEBIE.homeCta} microcopy={FREEBIE.homeMicro} />
       </div>
     </section>
+    <nav aria-labelledby="popular-guides" className="mb-10">
+      <h2 id="popular-guides" className="text-xl font-semibold mb-2">Popular setup guides</h2>
+      <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">Step-by-step setup for the tools people look up most, checked against the official docs.</p>
+      <ul className="grid gap-2 sm:grid-cols-2 text-sm">
+        <li><Link href="/guides/github-mcp-server-setup/" className="link">How to set up the GitHub MCP server</Link></li>
+        <li><Link href="/guides/playwright-mcp-server-setup/" className="link">How to set up the Playwright MCP server</Link></li>
+        <li><Link href="/guides/add-mcp-server-to-vs-code/" className="link">How to add an MCP server to VS Code</Link></li>
+        <li><Link href="/guides/add-mcp-server-to-cursor/" className="link">How to add an MCP server to Cursor</Link></li>
+        <li><Link href="/guides/cursor-rules-vs-agents-md/" className="link">Cursor rules vs AGENTS.md</Link></li>
+        <li><Link href="/guides/best-mcp-servers-for-claude-code/" className="link">Best MCP servers for Claude Code</Link></li>
+      </ul>
+      <p className="mt-3 text-sm"><Link href="/guides/" className="link">See all guides</Link></p>
+      <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">Want ready-made Cursor rules for Next.js, or prompts for building your own MCP server? See <Link href="/packs/" className="link">our packs</Link>. You don&apos;t need them to use the directory or the guides. <Link href="/disclosures/#our-products" className="link">Why we mention them</Link>.</p>
+    </nav>
     {/* Pass only the card fields: the full objects (setup snippets, install configs) would be serialized into the page's inline
         script data, where Google picks up placeholder paths like "/path/to/allowed/folder" as URLs to crawl. */}
     <Directory plugins={plugins.map(({ slug, name, category, what, tags, maker }) => ({ slug, name, category, what, tags, maker }))} />

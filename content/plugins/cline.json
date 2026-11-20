@@ -29,5 +29,10 @@
     "Build a simple todo app in this folder using React and Vite.",
     "Read the error in my terminal and fix it.",
     "Add an MCP server to Cline that can query my Postgres database."
+  ],
+  "guides": [
+    "add-mcp-server-to-vs-code",
+    "playwright-mcp-server-setup",
+    "github-mcp-server-setup"
   ]
 }

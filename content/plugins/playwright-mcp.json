@@ -9,7 +9,7 @@
   ],
   "url": "https://github.com/microsoft/playwright-mcp",
   "maker": "Microsoft",
-  "updated": "2026-10-15",
+  "updated": "2026-11-20",
   "demo": {
     "youtubeId": "IixdI2bTR1g",
     "title": "Let AI Explore Your Site & Write Tests with Playwright MCP!",
@@ -20,7 +20,7 @@
   "who": "Vibe coders and QA folks who want the agent to test their web app or automate web tasks.",
   "setup": [
     {
-      "text": "Install Node.js 18 or newer."
+      "text": "Install Node.js 20 or newer."
     },
     {
       "text": "Add to your MCP client config:",
@@ -47,15 +47,18 @@
       "@playwright/mcp@latest"
     ],
     "requires": {
-      "runtime": "Node.js 18 or newer",
+      "runtime": "Node.js 20 or newer",
       "auth": "None"
     },
     "source": "https://github.com/microsoft/playwright-mcp",
-    "checked": "2026-10-27"
+    "checked": "2026-11-20"
   },
   "prompts": [
     "Open localhost:3000, sign up with a test email and tell me if anything breaks.",
     "Go to my pricing page and check every link works.",
     "Fill out the contact form on my site and report the confirmation message."
+  ],
+  "guides": [
+    "playwright-mcp-server-setup"
   ]
 }

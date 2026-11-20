@@ -58,9 +58,9 @@ const vscode: Guide = {
 
     { h2: 'Option 3: write the config yourself', id: 'config' },
     { h3: 'Portable format (.mcp.json or ~/.copilot/mcp-config.json)' },
-    { p: 'A local server started with a command, here the [Playwright MCP server](/plugins/playwright-mcp/) (it needs Node.js 18 or newer):' },
+    { p: 'A local server started with a command, here the [Playwright MCP server](/plugins/playwright-mcp/) (it needs Node.js 20 or newer). Full setup: [how to set up the Playwright MCP server](/guides/playwright-mcp-server-setup/):' },
     { code: j('{', '  "mcpServers": {', '    "playwright": {', '      "command": "npx",', '      "args": ["-y", "@playwright/mcp@latest"]', '    }', '  }', '}'), lang: 'json', caption: '.mcp.json (workspace root) or ~/.copilot/mcp-config.json' },
-    { p: 'A remote server only needs its URL. This is the [Context7](/plugins/context7/) endpoint from Microsoft\'s example; check the publisher\'s docs for sign-in and limits (for Context7, see [how to set up Context7 MCP](/guides/context7-mcp-setup/)):' },
+    { p: 'A remote server only needs its URL. This is the [Context7](/plugins/context7/) endpoint from Microsoft\'s example; check the publisher\'s docs for sign-in and limits (for Context7, see [how to set up Context7 MCP](/guides/context7-mcp-setup/)). For the official GitHub server, including OAuth vs a personal access token, see [how to set up the GitHub MCP server](/guides/github-mcp-server-setup/):' },
     { code: j('{', '  "mcpServers": {', '    "context7": {', '      "type": "http",', '      "url": "https://mcp.context7.com/mcp"', '    }', '  }', '}'), lang: 'json' },
     { h3: 'VS Code format (.vscode/mcp.json)' },
     { p: 'Same Playwright server, but note the `servers` key and the explicit `"type": "stdio"`:' },
@@ -101,6 +101,8 @@ const vscode: Guide = {
       '**The server runs but the agent never calls it:** check it is enabled and its tools are selected for the session, then name the server explicitly in your prompt.',
       '**It works locally but not in a dev container or over SSH:** user-profile stdio servers run on your local machine. Configure the server in the remote environment (**MCP: Open Remote User Configuration**) and install its runtime there.',
     ] },
+
+    { pack: 'agent-builder-pack', toolName: 'VS Code', why: 'This guide is about connecting servers other people built. If you want to build your own MCP server, the pack has Cursor and Claude Code rules, 2 Claude Code skills, 10 scaffolding prompts for TypeScript or Python, and 12 eval prompt templates. You don\'t need it just to add servers.' },
 
     { h2: 'FAQ', id: 'faq' },
     { h3: 'Should I use .vscode/mcp.json or .mcp.json?' },

@@ -37,5 +37,9 @@
     "/speckit-specify Add a CSV export to the reports page so users can download the filtered table.",
     "/speckit-plan Keep the existing Next.js App Router setup and don't add new dependencies.",
     "/speckit-bug-assess \"Submitting an empty password crashes the login form.\" slug=login-crash"
+  ],
+  "guides": [
+    "cursor-rules-vs-agents-md",
+    "how-to-create-agent-skills"
   ]
 }

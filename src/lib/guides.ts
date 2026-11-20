@@ -71,7 +71,7 @@ const cursor: Guide = {
     { p: 'Cursor merges both files. If the same server name appears in both, the project file wins.' },
 
     { h3: 'A local (stdio) server' },
-    { p: 'A local server is a program Cursor starts on your machine. You give it a `command` and optional `args` and `env`. This adds [Playwright MCP](/plugins/playwright-mcp/), which lets the Agent open and control a browser (it needs Node.js 18 or newer):' },
+    { p: 'A local server is a program Cursor starts on your machine. You give it a `command` and optional `args` and `env`. This adds [Playwright MCP](/plugins/playwright-mcp/), which lets the Agent open and control a browser (it needs Node.js 20 or newer). Full setup: [how to set up the Playwright MCP server](/guides/playwright-mcp-server-setup/):' },
     { code: '{\n  "mcpServers": {\n    "playwright": {\n      "command": "npx",\n      "args": ["@playwright/mcp@latest"]\n    }\n  }\n}', lang: 'json', caption: '~/.cursor/mcp.json' },
     { p: 'The key (`playwright` here) is just a label you choose. The `command` has to be on your system PATH or be a full path to the program.' },
 
@@ -82,7 +82,7 @@ const cursor: Guide = {
     { h3: 'A remote server that needs a token' },
     { p: 'Some servers take an API key or token in a header instead of OAuth. The [GitHub MCP Server](/plugins/github-mcp-server/)\'s Cursor guide uses a GitHub personal access token as a Bearer header. Rather than pasting the token into the file, read it from an environment variable with `${env:NAME}`:' },
     { code: '{\n  "mcpServers": {\n    "github": {\n      "url": "https://api.githubcopilot.com/mcp/",\n      "headers": {\n        "Authorization": "Bearer ${env:GITHUB_PAT}"\n      }\n    }\n  }\n}', lang: 'json' },
-    { p: 'Set `GITHUB_PAT` in your shell profile (for example `export GITHUB_PAT=...` in `~/.zshrc`), then restart Cursor so it picks up the variable. Give the token only the repositories and permissions you want the Agent to have.' },
+    { p: 'Set `GITHUB_PAT` in your shell profile (for example `export GITHUB_PAT=...` in `~/.zshrc`), then restart Cursor so it picks up the variable. Give the token only the repositories and permissions you want the Agent to have. Full setup, including the hosted URL, local Docker and the deprecated npm package: [how to set up the GitHub MCP server](/guides/github-mcp-server-setup/).' },
 
     { h3: 'Several servers in one file' },
     { p: 'Each server is one entry inside the same `mcpServers` object. Separate entries with a comma, and don\'t leave a comma after the last one:' },
@@ -224,7 +224,7 @@ const claude: Guide = {
     { h3: '1. GitHub MCP Server: issues, PRs and Actions' },
     { p: 'GitHub\'s official server lets Claude read repositories, triage issues, review pull requests and check why a GitHub Actions run failed. The hosted server takes a personal access token as a header. Create a fine-grained token with access to only the repositories you want Claude to work with:' },
     { code: 'claude mcp add --transport http github https://api.githubcopilot.com/mcp/ \\\n  --header "Authorization: Bearer YOUR_GITHUB_PAT"', lang: 'bash' },
-    { p: 'For read-only tools, GitHub\'s remote-server docs give `https://api.githubcopilot.com/mcp/readonly` as the URL. `claude mcp add` doesn\'t check the token when it saves, so run `/mcp` afterwards: a bad token shows an ✘ and an HTTP 401. More: [GitHub MCP Server on PluginStack](/plugins/github-mcp-server/).' },
+    { p: 'For read-only tools, GitHub\'s remote-server docs give `https://api.githubcopilot.com/mcp/readonly` as the URL. `claude mcp add` doesn\'t check the token when it saves, so run `/mcp` afterwards: a bad token shows an ✘ and an HTTP 401. More: [GitHub MCP Server](/plugins/github-mcp-server/) and [how to set up the GitHub MCP server](/guides/github-mcp-server-setup/).' },
 
     { h3: '2. Context7: current library docs' },
     { p: 'Context7 pulls version-specific documentation and code examples into the conversation, which helps with libraries that changed after the model was trained. The quickest setup is Context7\'s `ctx7` command, which signs you in, then lets you choose CLI + Skills or MCP mode; `--claude` targets Claude Code (needs Node.js 22.13 or newer):' },
@@ -234,7 +234,7 @@ const claude: Guide = {
     { p: 'Add "use context7" to a prompt, or a line in `CLAUDE.md` telling Claude to use it for library questions. More: [Context7](/plugins/context7/) and [how to set up Context7 MCP](/guides/context7-mcp-setup/) in other clients.' },
 
     { h3: '3. Playwright MCP: drive a real browser' },
-    { p: 'Microsoft\'s Playwright server lets Claude open pages, click, fill forms and read the result, which is handy for checking that a UI change actually works. It needs Node.js 18 or newer:' },
+    { p: 'Microsoft\'s Playwright server lets Claude open pages, click, fill forms and read the result, which is handy for checking that a UI change actually works. It needs Node.js 20 or newer. Full setup: [how to set up the Playwright MCP server](/guides/playwright-mcp-server-setup/):' },
     { code: 'claude mcp add playwright -- npx -y @playwright/mcp@latest', lang: 'bash' },
     { p: 'The first `claude mcp list` can show "Failed to connect" while `npx` downloads the package; run it again after a moment. Microsoft notes that for coding agents its Playwright CLI with skills can be more token-efficient than the MCP server. More: [Playwright MCP](/plugins/playwright-mcp/).' },
 
@@ -683,6 +683,8 @@ const rules: Guide = {
       'Pointers to canonical example files rather than copied code.',
     ] },
     { p: 'Cursor\'s docs advise against pasting whole style guides (use a linter), documenting every common command, and covering rare edge cases. Instructions are guidance for the model, not enforcement: for hard security limits, use permissions and review rather than a rules file.' },
+
+    { pack: 'nextjs-cursorrules', toolName: 'Cursor rules', why: 'If you want ready-made Cursor project rules instead of writing them from scratch, this pack has 8 .mdc files for Next.js App Router, Server Components, Tailwind, TypeScript and testing. You don\'t need it to follow this guide.' },
 
     { h2: 'FAQ', id: 'faq' },
     { h3: 'Does Cursor read AGENTS.md?' },
