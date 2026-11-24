@@ -8,23 +8,26 @@
   ],
   "url": "https://docs.stripe.com/mcp",
   "maker": "Stripe",
-  "updated": "2026-10-15",
-  "what": "Stripe's MCP server that lets AI agents work with the Stripe API (customers, products, prices, invoices, subscriptions and more) and search Stripe's docs and support articles.",
+  "updated": "2026-11-24",
+  "what": "Stripe's official MCP server that lets AI agents work with the Stripe API (customers, products, prices, invoices, subscriptions and more) and search Stripe's documentation and support articles.",
   "who": "Builders adding payments to an app, or managing customers and products with an agent.",
   "setup": [
     {
-      "text": "Recommended: install the Stripe CLI and run agent setup. It detects your agents and configures the MCP server plus Stripe's skills.",
-      "code": "npm install -g @stripe/cli@latest\nstripe agent setup",
+      "text": "Recommended: install the Stripe CLI with the official script, then run agent setup. It detects your agents and configures the MCP server plus Stripe's skills. On macOS or Linux:",
+      "code": "curl -fsSL https://cli.stripe.com/install.sh | sh\nexport PATH=\"$HOME/.stripe/bin:$PATH\"\n# open a new terminal, then:\nstripe agent setup",
       "language": "bash"
     },
     {
-      "text": "Manual: add the remote server https://mcp.stripe.com. Claude Code (then /mcp to sign in with OAuth):",
+      "text": "On Windows, in PowerShell: irm https://cli.stripe.com/install.ps1 | iex, then stripe agent setup. You can also install a plugin directly, for example claude plugin install stripe@anthropic-plugin-directory, or /add-plugin stripe in Cursor."
+    },
+    {
+      "text": "Manual: add the remote server https://mcp.stripe.com and sign in with OAuth. Claude Code (then /mcp to authenticate):",
       "code": "claude mcp add --transport http stripe https://mcp.stripe.com/",
       "language": "bash"
     },
     {
-      "text": "For clients without OAuth, use an agent API key as a Bearer token. Legacy keys: from December 2026, Stripe MCP stops accepting full-access secret keys and restricted keys without the Agent tag, so migrate to agent API keys or OAuth by November 30, 2026. Try it in a sandbox first; refunds and payouts require human confirmation.",
-      "code": "{\n  \"stripe\": {\n    \"url\": \"https://mcp.stripe.com\",\n    \"headers\": {\n      \"Authorization\": \"Bearer {{AGENT_API_KEY}}\"\n    }\n  }\n}",
+      "text": "For clients without OAuth, use a Stripe agent API key as a Bearer token (store it in an environment variable). From 11 January 2027, Stripe MCP no longer accepts full-access secret keys or non-agent restricted keys. OAuth sessions last 14 days. Try it in a sandbox first; refunds and some other write actions require human confirmation.",
+      "code": "{\n  \"stripe\": {\n    \"url\": \"https://mcp.stripe.com\",\n    \"headers\": {\n      \"Authorization\": \"Bearer ${AGENT_API_KEY}\"\n    }\n  }\n}",
       "language": "json"
     }
   ],
@@ -37,11 +40,18 @@
       "auth": "Stripe OAuth sign-in (or an agent API key)"
     },
     "source": "https://docs.stripe.com/mcp",
-    "checked": "2026-10-27"
+    "checked": "2026-11-24",
+    "notes": [
+      "Stripe recommends the CLI command stripe agent setup, or the official plugin for Claude Code, Codex and Cursor.",
+      "OAuth sessions expire 14 days after you first authorize. Use an agent API key, not a regular secret key, if the client cannot use OAuth."
+    ]
   },
   "prompts": [
     "Create a sandbox product 'Pro Plan' with a $9/month price.",
     "How do I handle a failed subscription payment webhook?",
     "List my most recent customers in the sandbox."
+  ],
+  "guides": [
+    "stripe-mcp-server-setup"
   ]
 }

@@ -8,34 +8,34 @@
   ],
   "url": "https://developers.figma.com/docs/figma-mcp-server/",
   "maker": "Figma",
-  "updated": "2026-10-15",
+  "updated": "2026-11-24",
   "demo": {
     "youtubeId": "brTAdHVCwSw",
     "title": "Getting started with the Figma MCP server",
     "channel": "Figma",
     "channelUrl": "https://www.youtube.com/@Figma"
   },
-  "what": "Brings design context from your Figma files into AI coding tools so they can generate code that matches your designs. The remote server can also write to the canvas (in beta), creating and editing content in your Figma files.",
+  "what": "Brings design context from your Figma files into AI coding tools so they can generate code that matches your designs. The remote server can also write to the canvas (in beta; a Full seat is required to write outside your drafts). Figma recommends installing its client plugin, which includes the server and Figma's skills.",
   "who": "Designers and frontend devs turning Figma frames into real UI.",
   "setup": [
     {
-      "text": "Add the remote server to a supported client (Cursor, VS Code, Claude Code, Codex and others). Cursor config:",
+      "text": "Recommended: install the Figma plugin in a supported client (Claude Code, Cursor, VS Code / Copilot, or the Codex app), then sign in with your Figma account. The plugin includes the MCP server and Figma's skills."
+    },
+    {
+      "text": "Claude Code plugin:",
+      "code": "claude plugin install figma@claude-plugins-official",
+      "language": "bash"
+    },
+    {
+      "text": "Or add the remote server yourself at https://mcp.figma.com/mcp, then sign in. Cursor config:",
       "code": "{\n  \"mcpServers\": {\n    \"figma\": {\n      \"url\": \"https://mcp.figma.com/mcp\"\n    }\n  }\n}",
       "language": "json"
     },
     {
-      "text": "Claude Code:",
-      "code": "claude mcp add --transport http figma https://mcp.figma.com/mcp",
-      "language": "bash"
+      "text": "Copy a link to a frame or layer in Figma (Copy link to selection) and paste it into your prompt."
     },
     {
-      "text": "Sign in through Figma's OAuth flow."
-    },
-    {
-      "text": "Copy a link to a frame or layer in Figma and paste it into your prompt."
-    },
-    {
-      "text": "Writing to the canvas is in beta and needs edit access to the file. Test on a duplicate file first."
+      "text": "Writing to the canvas needs the remote server and a Full seat to write outside your drafts. It is free during the beta and will eventually become a usage-based paid feature. Prefer the plugin so you also get Figma's skills."
     }
   ],
   "install": {
@@ -47,14 +47,18 @@
       "auth": "Figma sign-in"
     },
     "notes": [
-      "Figma's docs list Cursor, VS Code, Claude Code and Codex as supported clients."
+      "Figma recommends the official plugin where available (it includes skills). Only clients in the Figma MCP catalog can connect.",
+      "The desktop server (http://127.0.0.1:3845/mcp) is for specific organization and enterprise needs and does not support writing to the canvas."
     ],
-    "source": "https://developers.figma.com/docs/figma-mcp-server/",
-    "checked": "2026-10-27"
+    "source": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+    "checked": "2026-11-24"
   },
   "prompts": [
     "Implement this Figma frame as a React component with Tailwind: <link>",
     "List the colors and text styles used in this design.",
     "Compare my current page with this Figma frame and fix differences."
+  ],
+  "guides": [
+    "figma-mcp-server-setup"
   ]
 }

@@ -151,8 +151,9 @@ const cursor: Guide = {
     { ul: [
       '[Context7](/plugins/context7/): current, version-specific library docs in the chat.',
       '[GitHub MCP Server](/plugins/github-mcp-server/): issues, pull requests and Actions runs.',
-      '[Playwright MCP](/plugins/playwright-mcp/) or [Chrome DevTools MCP](/plugins/chrome-devtools-mcp/): let the Agent open and check your app in a real browser.',
-      '[Figma MCP Server](/plugins/figma-mcp/): design context from a Figma frame link.',
+      '[Playwright MCP](/plugins/playwright-mcp/) ([setup guide](/guides/playwright-mcp-server-setup/)) or [Chrome DevTools MCP](/plugins/chrome-devtools-mcp/) ([setup guide](/guides/chrome-devtools-mcp-server-setup/)): let the Agent open and check your app in a real browser.',
+      '[Figma MCP Server](/plugins/figma-mcp/) ([setup guide](/guides/figma-mcp-server-setup/)): design context from a Figma frame link.',
+      '[Stripe MCP Server](/plugins/stripe-mcp/) ([setup guide](/guides/stripe-mcp-server-setup/)): work with the Stripe API and docs.',
       '[Linear MCP](/plugins/linear-mcp/) or [Notion MCP](/plugins/notion-mcp/): tickets and specs.',
       '[Supabase MCP Server](/plugins/supabase-mcp/) or [Neon MCP Server](/plugins/neon-mcp/): your database (start in read-only mode).',
     ] },

@@ -9,7 +9,7 @@
   ],
   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
   "maker": "Google (Chrome DevTools)",
-  "updated": "2026-10-17",
+  "updated": "2026-11-24",
   "demo": {
     "youtubeId": "hokTkVqKujY",
     "title": "How to set up Chrome DevTools for agents",
@@ -20,12 +20,15 @@
   "who": "Web developers who want the agent to debug a page or check its performance in a real Chrome.",
   "setup": [
     {
-      "text": "Needs a current Node.js LTS and Chrome stable (or Chrome for Testing)."
+      "text": "Needs a current Node.js LTS and Chrome stable (or Chrome for Testing). Google officially supports those browsers only."
     },
     {
       "text": "Add to your MCP client config:",
       "code": "{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"chrome-devtools-mcp@latest\"\n      ]\n    }\n  }\n}",
       "language": "json"
+    },
+    {
+      "text": "Recommended where available: install the official plugin so you also get skills. In Claude Code, run /plugin marketplace add ChromeDevTools/chrome-devtools-mcp, then /plugin install chrome-devtools-mcp@chrome-devtools-plugins. In VS Code / Copilot, run Chat: Install Plugin From Source and enter ChromeDevTools/chrome-devtools-mcp."
     },
     {
       "text": "For basic browser tasks only, add \"--slim\" (and \"--headless\") to the args."
@@ -34,7 +37,7 @@
       "text": "Google collects usage statistics by default; add \"--no-usage-statistics\" to opt out. Performance tools may send trace URLs to the CrUX API; \"--no-performance-crux\" turns that off. The agent can see everything in that browser, so don't use it with sensitive logged-in sessions."
     },
     {
-      "text": "Test it with the README's first prompt:",
+      "text": "Test it with the official first prompt:",
       "code": "Check the performance of https://developers.chrome.com",
       "language": "text"
     }
@@ -52,11 +55,18 @@
       "auth": "None"
     },
     "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-    "checked": "2026-10-27"
+    "checked": "2026-11-24",
+    "notes": [
+      "The official plugin (Claude Code, VS Code / Copilot, Gemini CLI) also installs skills.",
+      "On Windows 11 with Codex, the official client guide uses cmd /c and a longer startup timeout."
+    ]
   },
   "prompts": [
     "Check the performance of http://localhost:3000 and tell me the biggest issues.",
     "Open my app, click Sign up, and show me any console errors or failed network requests.",
     "Record a trace of the homepage load and explain what is slowing down LCP."
+  ],
+  "guides": [
+    "chrome-devtools-mcp-server-setup"
   ]
 }

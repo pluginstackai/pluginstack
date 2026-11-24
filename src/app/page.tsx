@@ -31,6 +31,9 @@ export default function Home() {
       <h2 id="popular-guides" className="text-xl font-semibold mb-2">Popular setup guides</h2>
       <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">Step-by-step setup for the tools people look up most, checked against the official docs.</p>
       <ul className="grid gap-2 sm:grid-cols-2 text-sm">
+        <li><Link href="/guides/figma-mcp-server-setup/" className="link">How to set up the Figma MCP server</Link></li>
+        <li><Link href="/guides/chrome-devtools-mcp-server-setup/" className="link">How to set up the Chrome DevTools MCP server</Link></li>
+        <li><Link href="/guides/stripe-mcp-server-setup/" className="link">How to set up the Stripe MCP server</Link></li>
         <li><Link href="/guides/github-mcp-server-setup/" className="link">How to set up the GitHub MCP server</Link></li>
         <li><Link href="/guides/playwright-mcp-server-setup/" className="link">How to set up the Playwright MCP server</Link></li>
         <li><Link href="/guides/add-mcp-server-to-vs-code/" className="link">How to add an MCP server to VS Code</Link></li>
