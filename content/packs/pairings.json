@@ -57,6 +57,10 @@
       "pack": null,
       "reason": "A plugin marketplace; no pack is packaged as a Claude Code plugin."
     },
+    "cli-agent-orchestrator": {
+      "pack": null,
+      "reason": "Multi-agent orchestration for existing coding CLIs; no pack covers orchestration, and it is not a beginner tool."
+    },
     "cline": {
       "pack": "vibe-coder-starter",
       "why": "50 plain-English prompts for planning, building, debugging and shipping with any AI coding agent, plus a debugging checklist."
@@ -92,6 +96,10 @@
     "cursor-rules": {
       "pack": "nextjs-cursorrules",
       "why": "8 ready-made Cursor project rules (.mdc) for Next.js App Router, Server Components, Tailwind, TypeScript and testing."
+    },
+    "design-md": {
+      "pack": null,
+      "reason": "Design-system file format and linter; the Next.js + Tailwind rules pack is Cursor rules, not DESIGN.md, so pairing it would mislead."
     },
     "dyad": {
       "pack": "vibe-coder-starter",
@@ -161,6 +169,10 @@
       "pack": null,
       "reason": "Uses or connects an existing tool/service; no pack covers it."
     },
+    "markitdown-mcp": {
+      "pack": null,
+      "reason": "Local file-to-Markdown MCP server; no pack covers document conversion."
+    },
     "mastra": {
       "pack": "agent-builder-pack",
       "why": "Framework-agnostic rules for agent tool design and error handling, plus 12 eval prompt templates to test any agent. Not specific to Mastra."
@@ -201,6 +213,10 @@
       "pack": "vibe-coder-starter",
       "why": "50 plain-English prompts for planning, building, debugging and shipping with any AI coding agent, plus a debugging checklist."
     },
+    "openspec": {
+      "pack": null,
+      "reason": "OpenSpec ships its own planning skills; pairing a prompt pack would overlap and imply it is needed."
+    },
     "playwright-mcp": {
       "pack": null,
       "reason": "Uses or connects an existing tool/service; no pack covers it."
@@ -208,6 +224,10 @@
     "pydantic-ai": {
       "pack": "agent-builder-pack",
       "why": "Framework-agnostic rules for agent tool design and error handling, plus 12 eval prompt templates to test any agent. Not specific to Pydantic AI."
+    },
+    "qwen-code": {
+      "pack": "vibe-coder-starter",
+      "why": "50 plain-English prompts for planning, building, debugging and shipping with any AI coding agent, plus a debugging checklist."
     },
     "scrapling-mcp": {
       "pack": null,

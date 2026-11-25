@@ -41,5 +41,8 @@
     "Show my assigned issues for this cycle sorted by priority.",
     "Create a bug issue for the login redirect problem.",
     "Add a comment to issue ENG-123 with what I just fixed."
+  ],
+  "guides": [
+    "linear-mcp-server-setup"
   ]
 }

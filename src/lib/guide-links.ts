@@ -54,6 +54,8 @@ export const GUIDE_TOPICS: Record<string, GuideTopic> = {
   'figma-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['add-mcp-server-to-cursor', 'add-mcp-server-to-vs-code', 'best-mcp-servers-for-claude-code', 'how-to-create-agent-skills'] },
   'chrome-devtools-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['playwright-mcp-server-setup', 'add-mcp-server-to-cursor', 'add-mcp-server-to-vs-code', 'fix-spawn-npx-enoent-windows-mcp'] },
   'stripe-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['add-mcp-server-to-cursor', 'best-mcp-servers-for-claude-code', 'fix-claude-code-mcp-needs-authentication', 'add-mcp-server-to-codex-config-toml'] },
+  'sentry-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['best-mcp-servers-for-claude-code', 'fix-claude-code-mcp-needs-authentication', 'add-mcp-server-to-cursor', 'add-mcp-server-to-vs-code'] },
+  'linear-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['best-mcp-servers-for-claude-code', 'fix-claude-code-mcp-needs-authentication', 'add-mcp-server-to-cursor', 'notion-mcp-server-setup'] },
   'openai-agents-sdk-python-tutorial': { role: 'setup', tags: ['mcp'], relatedGuides: ['filesystem-mcp-server-setup', 'best-mcp-servers-for-claude-code', 'how-to-create-agent-skills'] },
   'free-ai-courses': { role: 'learn', tags: ['learn'], relatedGuides: ['best-mcp-servers-for-claude-code', 'add-mcp-server-to-cursor', 'how-to-create-agent-skills'] },
 };

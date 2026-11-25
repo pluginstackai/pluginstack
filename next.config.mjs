@@ -92,6 +92,9 @@ export default {
       { source: '/vercel/:rest*', destination: '/guides/context7-mcp-setup/', statusCode: 301 },
       // Example skill-command pattern in the Claude Code plugins guide.
       ...literal('/plugin-name:skill-name', '/guides/install-claude-code-plugins/'),
+      // Content batch 2026-11-25: Qwen Code's /auth command and Linear's read-only endpoint suffix.
+      ...literal('/auth', '/plugins/qwen-code/'),
+      ...literal('/mcp/readonly', '/guides/linear-mcp-server-setup/'),
     ];
   },
   async headers() { return [

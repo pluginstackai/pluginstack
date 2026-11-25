@@ -1,0 +1,41 @@
+{
+  "slug": "openspec",
+  "name": "OpenSpec",
+  "category": "Rules & Prompts",
+  "tags": [
+    "spec-driven-development",
+    "planning",
+    "skills",
+    "cli"
+  ],
+  "url": "https://github.com/Fission-AI/OpenSpec",
+  "maker": "Fission AI",
+  "updated": "2026-11-25",
+  "what": "A lightweight spec-driven development tool for AI coding assistants. Before any code is written, you and the agent agree on a change in plain Markdown: each change gets its own folder with a proposal, requirements with example scenarios, a design note and a task list. Then the agent works through the tasks and the finished change is archived into your project's specs. It installs as skills for the tools you pick (Claude Code, Cursor, Codex and many others) and you can update any file at any time, with no fixed phases. MIT licensed.",
+  "who": "People who build with an AI agent and want it to plan a feature in writing and get their OK before it starts coding, without a heavy process.",
+  "setup": [
+    {
+      "text": "Install the CLI with npm (needs Node.js 22.20.0 or later). Homebrew works too: brew install openspec. The README also has a one-line install script.",
+      "code": "npm install -g @fission-ai/openspec@latest",
+      "language": "bash"
+    },
+    {
+      "text": "Set it up in your project and pick the AI tools you use. It prints the exact way to call the skills in each tool:",
+      "code": "cd your-project\nopenspec init",
+      "language": "bash"
+    },
+    {
+      "text": "In your agent's chat, call the openspec-explore skill to think a feature through, or openspec-propose with what you want to build. Most tools use a slash before the skill name (Codex uses $), or you can just ask in plain words. Review the proposal, then use openspec-apply-change to build it and openspec-archive-change when it's done."
+    },
+    {
+      "text": "OpenSpec collects anonymous usage stats (command names and version only, per the README). To turn that off:",
+      "code": "openspec config set telemetry.enabled false",
+      "language": "bash"
+    }
+  ],
+  "prompts": [
+    "Use openspec-propose to plan adding CSV export to the reports page. Don't write code yet.",
+    "Explore how we could add dark mode cleanly in this codebase, then propose the smallest change.",
+    "Apply the approved change, then archive it and update the specs."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "design-md",
+  "name": "DESIGN.md",
+  "category": "Rules & Prompts",
+  "tags": [
+    "design-system",
+    "rules",
+    "ui",
+    "cli"
+  ],
+  "url": "https://github.com/google-labs-code/design.md",
+  "maker": "Google Labs",
+  "updated": "2026-11-25",
+  "what": "A file format from Google Labs for describing your app's look to coding agents. A DESIGN.md file puts exact design values (colors, fonts, spacing, rounded corners, components) in a YAML block at the top, and plain-English reasons for them in the Markdown below, so the agent knows both what to use and why. A free command-line tool checks the file against the spec (including color contrast for accessibility), compares two versions, and exports the values to Tailwind or W3C design token formats. The format is labeled alpha and may change. Apache-2.0 licensed.",
+  "who": "Anyone who wants Claude Code, Cursor, Codex or another agent to stop guessing colors and fonts and build screens that match one consistent design.",
+  "setup": [
+    {
+      "text": "Create a DESIGN.md file in your project. The top part holds the design values, the rest explains them. A small example based on the official one:",
+      "code": "---\nname: My App\ncolors:\n  primary: \"#1A1C1E\"\n  tertiary: \"#B8422E\"\n  neutral: \"#F7F5F2\"\ntypography:\n  body-md:\n    fontFamily: Public Sans\n    fontSize: 1rem\nrounded:\n  sm: 4px\n---\n\n## Overview\n\nCalm and minimal. One accent color for buttons and links.\n\n## Colors\n\n- **Tertiary (#B8422E):** the only color used for interactive elements.",
+      "language": "markdown"
+    },
+    {
+      "text": "Check the file with the official linter (needs Node.js 18 or later). It reports broken references and contrast problems as JSON:",
+      "code": "npx @google/design.md lint DESIGN.md",
+      "language": "bash"
+    },
+    {
+      "text": "Export the values for Tailwind v4 (or use --format json-tailwind for Tailwind v3, or dtcg for W3C design tokens):",
+      "code": "npx @google/design.md export --format css-tailwind DESIGN.md",
+      "language": "bash"
+    },
+    {
+      "text": "Then ask your agent to follow DESIGN.md when it builds UI, for example by mentioning the file in your AGENTS.md or rules file. Run npx @google/design.md spec to print the full format."
+    }
+  ],
+  "prompts": [
+    "Read DESIGN.md and restyle the settings page so it only uses those colors, fonts and spacing.",
+    "Write a DESIGN.md for this project based on the styles already in the code, then run the linter on it.",
+    "Build a pricing card component that follows DESIGN.md, including the hover state."
+  ]
+}

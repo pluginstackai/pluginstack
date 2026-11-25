@@ -1,0 +1,54 @@
+{
+  "slug": "markitdown-mcp",
+  "name": "MarkItDown MCP Server",
+  "category": "MCP Servers",
+  "tags": [
+    "documents",
+    "pdf",
+    "markdown",
+    "conversion"
+  ],
+  "url": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+  "maker": "Microsoft",
+  "updated": "2026-11-25",
+  "what": "Microsoft's MCP server for MarkItDown, the open-source tool that turns files into Markdown an AI model can read easily. It has one tool, convert_to_markdown, which takes an http:, https:, file: or data: address. MarkItDown handles PDF, Word, PowerPoint, Excel, HTML, CSV, JSON and XML files, ZIP files (it goes through what's inside), EPUBs and YouTube links. It runs on your machine over stdio by default, or over Streamable HTTP and SSE on localhost. MIT licensed.",
+  "who": "People who want Claude, Cursor or another agent to read a PDF, slide deck or spreadsheet as clean text. Microsoft says it is meant for local use with agents you trust: it has no sign-in, and the tool can read any file your user account can read.",
+  "setup": [
+    {
+      "text": "You need Python 3.10 or later. Install the package with pip:",
+      "code": "pip install markitdown-mcp",
+      "language": "bash"
+    },
+    {
+      "text": "Then add it to your MCP client as a local (stdio) server whose command is markitdown-mcp with no arguments. The Install in your client section below has the snippet for each app."
+    },
+    {
+      "text": "For Claude Desktop, Microsoft recommends the Docker image instead. Build it from the Dockerfile in the markitdown-mcp folder of the repo, then point Claude Desktop at it:",
+      "code": "{\n  \"mcpServers\": {\n    \"markitdown\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"--rm\",\n        \"-i\",\n        \"markitdown-mcp:latest\"\n      ]\n    }\n  }\n}",
+      "language": "json"
+    },
+    {
+      "text": "The Docker image can only read web links unless you mount a folder (the README shows the -v option). If you run it over HTTP with markitdown-mcp --http, keep the default host 127.0.0.1. Microsoft warns not to bind it to other network interfaces, because anyone who can reach it can read your files."
+    }
+  ],
+  "install": {
+    "name": "markitdown",
+    "transport": "stdio",
+    "command": "markitdown-mcp",
+    "args": [],
+    "requires": {
+      "runtime": "Python 3.10 or later, with pip install markitdown-mcp",
+      "auth": "None"
+    },
+    "notes": [
+      "Microsoft recommends the Docker image for Claude Desktop (see the setup steps above and the README)."
+    ],
+    "source": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+    "checked": "2026-11-25"
+  },
+  "prompts": [
+    "Convert https://example.com/annual-report.pdf to Markdown and give me the five main points.",
+    "Read the slide deck at file:///<absolute-path-to-deck.pptx> and turn it into a one-page summary.",
+    "Convert this spreadsheet to Markdown and tell me which columns have missing values."
+  ]
+}

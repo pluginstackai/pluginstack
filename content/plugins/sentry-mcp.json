@@ -8,7 +8,7 @@
   ],
   "url": "https://github.com/getsentry/sentry-mcp",
   "maker": "Sentry",
-  "updated": "2026-10-15",
+  "updated": "2026-11-25",
   "demo": {
     "youtubeId": "-GMmoXbU004",
     "title": "Configuring and Using the Sentry MCP Server",
@@ -19,7 +19,7 @@
   "who": "Developers who use Sentry and want the agent to fix bugs from real error reports.",
   "setup": [
     {
-      "text": "Add the remote server https://mcp.sentry.dev/mcp to your MCP client and complete the Sentry OAuth sign-in."
+      "text": "Add the remote server https://mcp.sentry.dev/mcp to your MCP client and complete the Sentry OAuth sign-in. Sentry recommends limiting it to one project when you can: https://mcp.sentry.dev/mcp/my-org/my-project."
     },
     {
       "text": "Claude Code users can also install it as a plugin:",
@@ -27,8 +27,8 @@
       "language": "bash"
     },
     {
-      "text": "Or run it locally with an access token. Only add --host=<your-host> (hostname only) if you use self-hosted Sentry. Note: the AI-powered search tools need an LLM provider key.",
-      "code": "npx @sentry/mcp-server@latest --access-token=<token>",
+      "text": "Or run it locally with the Sentry CLI, which uses your CLI login (the easiest way for self-hosted Sentry). Note: when run locally, the AI-powered search tools need an LLM provider key. Full steps, including self-hosted: see the setup guide.",
+      "code": "npm install -g sentry\nsentry auth login\nclaude mcp add sentry -- sentry mcp",
       "language": "bash"
     }
   ],
@@ -47,5 +47,8 @@
     "What are the top unresolved errors in my frontend project this week?",
     "Look at this Sentry issue and suggest a fix in my code: <issue URL>",
     "Find the traces for slow checkout requests in the last 24 hours."
+  ],
+  "guides": [
+    "sentry-mcp-server-setup"
   ]
 }

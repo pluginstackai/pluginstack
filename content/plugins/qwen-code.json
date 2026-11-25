@@ -1,0 +1,41 @@
+{
+  "slug": "qwen-code",
+  "name": "Qwen Code",
+  "category": "Coding Agents",
+  "tags": [
+    "agent",
+    "cli",
+    "terminal",
+    "open-source"
+  ],
+  "url": "https://github.com/QwenLM/qwen-code",
+  "maker": "QwenLM",
+  "updated": "2026-11-25",
+  "what": "An open-source AI coding agent from the Qwen team (QwenLM on GitHub) that runs in your terminal, with a desktop app, an editor integration for VS Code, Zed and JetBrains, and an experimental web UI. It can read and edit your project, run commands, and use memory, skills, subagents, hooks and MCP servers. It works with Qwen, OpenAI, Anthropic and Gemini APIs, other providers, or local models through Ollama or vLLM. It has a plan mode that only reads until you approve a plan, and approval modes from asking every time to fully automatic. Apache-2.0 licensed.",
+  "who": "Developers who want an open-source terminal coding agent that lets them pick the model, including Qwen models or a model running on their own machine.",
+  "setup": [
+    {
+      "text": "Install with npm (needs Node.js 22 or later). Homebrew works too: brew install qwen-code. The README also has a one-line install script for macOS, Linux and Windows.",
+      "code": "npm install -g @qwen-code/qwen-code@latest",
+      "language": "bash"
+    },
+    {
+      "text": "Open a terminal in your project and start it:",
+      "code": "cd your-project\nqwen",
+      "language": "bash"
+    },
+    {
+      "text": "Inside the session, type /auth and either sign in with a Qwen account that has a Plus or Pro subscription, or set up a provider with an API key. Then ask it something like \"Explain this repository and show me where to start.\""
+    },
+    {
+      "text": "To run it from a script without the chat screen, use headless mode:",
+      "code": "qwen -p \"Summarize what changed in the last commit\"",
+      "language": "bash"
+    }
+  ],
+  "prompts": [
+    "Explain this repository and show me where to start.",
+    "Make a plan to add a dark mode toggle, and wait for my OK before editing any files.",
+    "Find why the signup test fails, fix it, and run the tests again."
+  ]
+}
