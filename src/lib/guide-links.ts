@@ -57,6 +57,8 @@ export const GUIDE_TOPICS: Record<string, GuideTopic> = {
   'sentry-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['best-mcp-servers-for-claude-code', 'fix-claude-code-mcp-needs-authentication', 'add-mcp-server-to-cursor', 'add-mcp-server-to-vs-code'] },
   'linear-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['best-mcp-servers-for-claude-code', 'fix-claude-code-mcp-needs-authentication', 'add-mcp-server-to-cursor', 'notion-mcp-server-setup'] },
   'openai-agents-sdk-python-tutorial': { role: 'setup', tags: ['mcp'], relatedGuides: ['filesystem-mcp-server-setup', 'best-mcp-servers-for-claude-code', 'how-to-create-agent-skills'] },
+  // Tool tutorial: no specific tags, so it attaches only to the listings it features (`related`) or that name it in `guides`.
+  'spec-kit-setup': { role: 'setup', tags: ['spec-driven-development'], relatedGuides: ['how-to-create-agent-skills', 'cursor-rules-vs-agents-md', 'best-mcp-servers-for-claude-code'] },
   'free-ai-courses': { role: 'learn', tags: ['learn'], relatedGuides: ['best-mcp-servers-for-claude-code', 'add-mcp-server-to-cursor', 'how-to-create-agent-skills'] },
 };
 

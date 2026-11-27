@@ -9,8 +9,12 @@
   ],
   "url": "https://github.com/cursor/plugins",
   "maker": "Cursor",
-  "updated": "2026-10-21",
-  "what": "Cursor's plugin specification and its official plugins. A Cursor plugin packages rules, skills, subagents, commands, MCP servers and hooks into one install. The repo holds Cursor-made plugins (such as Create Plugin, Advisor and Orchestrate) plus Cursor-packaged integrations for tools like GitHub, Playwright, Gmail, Google Drive, HubSpot and Salesforce. Cursor says every plugin in its Marketplace is manually reviewed before it's listed and must be open source. Plugins in the repo are MIT licensed.",
+  "updated": "2026-11-27",
+  "seo": {
+    "title": "Cursor plugins: the official marketplace and how to install them",
+    "description": "What Cursor plugins are, how to install them from the Cursor Marketplace or the Customize panel, how to manage what they add, and how to build your own."
+  },
+  "what": "Cursor plugins are add-ons you find in the official Cursor Marketplace and install from the Customize panel in Cursor. One plugin can bundle any mix of rules, skills, agents, commands, MCP servers and hooks into a single install. This listing covers Cursor's plugin format and its official plugins repo, which holds Cursor-made plugins (such as Create Plugin, Advisor and Orchestrate) plus Cursor-packaged integrations for tools like GitHub, Playwright, Gmail, Google Drive, HubSpot and Salesforce. Cursor says every plugin in its Marketplace is manually reviewed before it's listed and must be open source. Plugins in the repo are MIT licensed.",
   "who": "Cursor users who want a ready-made bundle of rules, skills and MCP servers for a tool or workflow, and teams who want to package their own setup.",
   "setup": [
     {
