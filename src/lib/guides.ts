@@ -315,7 +315,8 @@ const claude: Guide = {
     { p: 'Run `/mcp`, select the server and choose **Authenticate** again. If the browser doesn\'t open, copy the URL from the terminal into your browser.' },
 
     { h2: 'Building your own server?', id: 'build' },
-    { p: 'Anthropic\'s `mcp-server-dev` plugin can scaffold one: run `/plugin install mcp-server-dev@claude-plugins-official` inside Claude Code, then `/mcp-server-dev:build-mcp-server`. Test it with the [MCP Inspector](/plugins/mcp-inspector/), or start from a framework like [FastMCP](/plugins/fastmcp/). If you want ready-made prompts for this, our own (paid) [Agent Builder Rules + Prompts](/packs/) pack includes MCP server scaffolding prompts and rules for Claude Code and Cursor.' },
+    { p: 'Anthropic\'s `mcp-server-dev` plugin can scaffold one: run `/plugin install mcp-server-dev@claude-plugins-official` inside Claude Code, then `/mcp-server-dev:build-mcp-server`. Test it with the [MCP Inspector](/plugins/mcp-inspector/), or start from a framework like [FastMCP](/plugins/fastmcp/).' },
+    { pack: 'agent-builder-pack', toolName: 'Claude Code', why: 'Only relevant if you are building your own server: the pack has scaffolding prompts for MCP servers in TypeScript and Python, plus Claude Code skills and eval prompts. You do not need it to use the servers in this guide.' },
 
     { h2: 'FAQ', id: 'faq' },
     { h3: 'How many MCP servers should I add?' },
