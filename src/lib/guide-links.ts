@@ -59,6 +59,11 @@ export const GUIDE_TOPICS: Record<string, GuideTopic> = {
   'openai-agents-sdk-python-tutorial': { role: 'setup', tags: ['mcp'], relatedGuides: ['filesystem-mcp-server-setup', 'best-mcp-servers-for-claude-code', 'how-to-create-agent-skills'] },
   // Tool tutorial: no specific tags, so it attaches only to the listings it features (`related`) or that name it in `guides`.
   'spec-kit-setup': { role: 'setup', tags: ['spec-driven-development'], relatedGuides: ['how-to-create-agent-skills', 'cursor-rules-vs-agents-md', 'best-mcp-servers-for-claude-code'] },
+  // Coding-agent setup tutorials (2026-11-27): attach to their own listings via `related` / the listing's `guides`.
+  'codex-cli-install': { role: 'setup', tags: ['client:codex'], relatedGuides: ['add-mcp-server-to-codex-config-toml', 'cursor-rules-vs-agents-md', 'how-to-create-agent-skills'] },
+  'antigravity-skills-setup': { role: 'setup', tags: ['antigravity'], relatedGuides: ['how-to-create-agent-skills', 'cursor-rules-vs-agents-md', 'install-claude-code-plugins'] },
+  'opencode-setup': { role: 'setup', tags: ['coding-agent'], relatedGuides: ['cursor-rules-vs-agents-md', 'context7-mcp-setup', 'codex-cli-install'] },
+  'cline-setup': { role: 'setup', tags: ['coding-agent'], relatedGuides: ['add-mcp-server-to-vs-code', 'cursor-rules-vs-agents-md', 'opencode-setup'] },
   'free-ai-courses': { role: 'learn', tags: ['learn'], relatedGuides: ['best-mcp-servers-for-claude-code', 'add-mcp-server-to-cursor', 'how-to-create-agent-skills'] },
 };
 

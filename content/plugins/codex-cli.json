@@ -9,7 +9,7 @@
   ],
   "url": "https://github.com/openai/codex",
   "maker": "OpenAI",
-  "updated": "2026-10-17",
+  "updated": "2026-11-27",
   "demo": {
     "youtubeId": "PUBc2G0Tj5E",
     "title": "Meet the New Codex CLI",
@@ -46,6 +46,7 @@
     "Add a dark mode toggle and run the build to make sure it passes."
   ],
   "guides": [
+    "codex-cli-install",
     "cursor-rules-vs-agents-md"
   ]
 }
