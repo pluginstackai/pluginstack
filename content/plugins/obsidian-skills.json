@@ -1,0 +1,44 @@
+{
+  "slug": "obsidian-skills",
+  "name": "Obsidian Skills",
+  "category": "Rules & Prompts",
+  "tags": [
+    "skills",
+    "plugins",
+    "notes",
+    "markdown"
+  ],
+  "url": "https://github.com/obsidianmd/obsidian-skills",
+  "maker": "Obsidian",
+  "updated": "2026-12-02",
+  "what": "Agent skills from the Obsidian team that teach your coding agent Obsidian's own file formats and tools. They cover Obsidian Flavored Markdown (wikilinks, embeds, callouts, properties), Bases (.base files with views, filters and formulas), JSON Canvas (.canvas files), the Obsidian CLI for working with a vault from the terminal, Obsidian Headless for Sync and Publish without the desktop app, Defuddle for turning web pages into clean Markdown, and Knap for filling Markdown templates from JSON or CSV. The skills follow the open Agent Skills format, so they work in Claude Code, Codex, Cursor, OpenCode, GitHub Copilot and other agents that read skills. MIT licensed.",
+  "who": "Obsidian users who want Claude Code, Codex or another agent to write notes, Bases and Canvas files that open correctly in Obsidian instead of plain Markdown that breaks Obsidian's syntax.",
+  "setup": [
+    {
+      "text": "Claude Code: add Obsidian's marketplace and install the plugin from your terminal:",
+      "code": "claude plugin marketplace add obsidianmd/obsidian-skills\nclaude plugin install obsidian@obsidian-skills",
+      "language": "bash"
+    },
+    {
+      "text": "Codex: add the marketplace, then install Obsidian from the plugin directory in Codex or the ChatGPT desktop app:",
+      "code": "codex plugin marketplace add obsidianmd/obsidian-skills",
+      "language": "bash"
+    },
+    {
+      "text": "GitHub Copilot, OpenCode and other agents: install with npx skills, which asks which agents to install into:",
+      "code": "npx skills add https://github.com/obsidianmd/obsidian-skills",
+      "language": "bash"
+    },
+    {
+      "text": "Cursor users can install Obsidian from the Cursor Marketplace instead. To update the Claude Code plugin later, run claude plugin update obsidian@obsidian-skills."
+    }
+  ],
+  "prompts": [
+    "Turn these meeting notes into an Obsidian note with properties, wikilinks to the people mentioned and a callout for action items.",
+    "Create an Obsidian Base that shows every note tagged project as a table with status and due date columns.",
+    "Make a JSON Canvas that maps out the sections of this plan with arrows between related ideas."
+  ],
+  "guides": [
+    "how-to-create-agent-skills"
+  ]
+}

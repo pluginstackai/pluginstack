@@ -1,0 +1,41 @@
+{
+  "slug": "hyperframes",
+  "name": "HyperFrames",
+  "category": "Rules & Prompts",
+  "tags": [
+    "skills",
+    "video",
+    "cli",
+    "plugins"
+  ],
+  "url": "https://github.com/heygen-com/hyperframes",
+  "maker": "HeyGen",
+  "updated": "2026-12-02",
+  "what": "An open-source framework from HeyGen that turns HTML, CSS, JavaScript, media and animations into MP4 videos, plus agent skills that teach Claude Code, Codex, Cursor, Gemini CLI and other coding agents how to build those videos: plan the video, write the HTML, add media, check it, preview it and render it. You ask your agent for something like a short product intro with a title and background music, and it builds a video project you can keep editing. It comes with a command-line tool (scaffold, preview, lint, render) and a catalog of ready-made blocks such as transitions, captions, charts and titles. Rendering locally needs Node.js 22.19 or newer and FFmpeg. The framework and CLI are free and Apache-2.0 licensed. HeyGen's separate HyperFrames Studio app has a free plan and a Pro plan at $25 a month.",
+  "who": "People who want their coding agent to make product demos, explainer videos, captioned social clips or animated charts as code they can edit, without learning a video editor.",
+  "setup": [
+    {
+      "text": "Give your coding agent the skills (pick Core Skills in the picker):",
+      "code": "npx skills add heygen-com/hyperframes",
+      "language": "bash"
+    },
+    {
+      "text": "Or, in Claude Code, install it as a plugin:",
+      "code": "claude plugin marketplace add heygen-com/hyperframes\nclaude plugin install hyperframes@hyperframes",
+      "language": "bash"
+    },
+    {
+      "text": "Then ask your agent for a video, for example: Using /hyperframes, create a 10-second product intro with a fade-in title, a background video, and subtle background music."
+    },
+    {
+      "text": "To work by hand with the CLI instead (needs Node.js 22.19+ and FFmpeg):",
+      "code": "npx hyperframes init my-video\ncd my-video\nnpx hyperframes preview\nnpx hyperframes render",
+      "language": "bash"
+    }
+  ],
+  "prompts": [
+    "Using /hyperframes, make a 15-second vertical video announcing our new feature, with captions and a call to action at the end.",
+    "Turn this changelog into a short video with an animated title for each item.",
+    "Render the project, then check the frames and fix any text that runs off the screen."
+  ]
+}

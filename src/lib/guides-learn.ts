@@ -6,9 +6,9 @@ import type { Guide } from './guides.ts';
 
 export const freeAiCourses: Guide = {
   slug: 'free-ai-courses',
-  title: 'Best free AI courses (2026): beginner to builder',
+  title: 'Free AI courses (2026): generative AI, coding and agents',
   h1: 'Best free AI courses (2026)',
-  description: 'Free AI courses for 2026, from no-code basics to building agents and MCP servers, each checked on its official page: OpenAI, Anthropic, Google, Hugging Face, fast.ai, CS50 and more.',
+  description: 'Free AI courses checked on their official pages, and whether each gives a certificate: Google\'s Introduction to Generative AI, Hugging Face\'s Agents and LLM courses, CS50 AI, fast.ai, Anthropic, OpenAI and more.',
   published: '2026-10-27', updated: '2026-10-27',
   kind: 'Learning guide',
   checkedLabel: 'Last checked on each course\'s official page',

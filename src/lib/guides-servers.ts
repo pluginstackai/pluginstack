@@ -14,9 +14,9 @@ const DATE = '2026-11-02';
 
 const context7: Guide = {
   slug: 'context7-mcp-setup',
-  title: 'How to set up Context7 MCP (Claude Code, Cursor, VS Code, Codex)',
+  title: 'Context7 MCP server setup: API key, Claude Code, Cursor and Codex',
   h1: 'How to set up Context7 MCP in Claude Code, Cursor, VS Code and Codex',
-  description: 'Set up Context7 MCP for up-to-date library docs: the ctx7 setup command, the remote URL with an API key or OAuth, running it locally, and fixes for common errors.',
+  description: 'Install the Context7 MCP server for up-to-date library docs: the one-line ctx7 setup, the remote URL with a free API key or OAuth, configs for Claude Code, Cursor, VS Code and Codex, and fixes.',
   published: DATE,
   updated: DATE,
   intro: "Context7 gives a coding agent current, version-specific documentation and code examples for the libraries you use, so it stops guessing at APIs that changed after the model was trained. This guide covers the one-command setup, adding the hosted server by hand in each client, running it locally, and what to check when it doesn't work. It's based on Context7's README, its docs site and the `@upstash/context7-mcp` and `ctx7` packages on npm (checked 2 November 2026).",
@@ -137,9 +137,9 @@ const context7: Guide = {
 
 const cloudflare: Guide = {
   slug: 'cloudflare-mcp-server-setup',
-  title: 'How to connect the Cloudflare MCP server (Claude Code, Cursor, VS Code, Codex)',
+  title: 'Cloudflare MCP server setup for Claude Code, Cursor and Codex (URL, OAuth, tokens)',
   h1: 'How to connect the Cloudflare MCP server',
-  description: 'Connect Cloudflare\'s MCP server to Claude Code, Cursor, VS Code or Codex: which URL to use, OAuth vs API tokens, MCP server portals, and fixes for 401, 403 and 410 errors.',
+  description: 'Connect the Cloudflare MCP server: which URL to use, OAuth sign-in vs API tokens, configs for Claude Code, Cursor, VS Code and Codex, MCP server portals, and fixes for 401, 403 and 410 errors.',
   published: DATE,
   updated: DATE,
   intro: "Cloudflare runs its own remote MCP servers, so you don't install anything: you add a URL to your client and sign in. This guide covers which of Cloudflare's servers to use, the exact setup in each client, when to use an API token instead of OAuth, how MCP server portals fit in, and the errors people hit. It's based on Cloudflare's developer docs and the `cloudflare/mcp` and `cloudflare/mcp-server-cloudflare` READMEs (checked 2 November 2026).",

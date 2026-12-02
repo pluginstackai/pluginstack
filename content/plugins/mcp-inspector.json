@@ -9,8 +9,8 @@
   ],
   "url": "https://github.com/modelcontextprotocol/inspector",
   "maker": "Model Context Protocol",
-  "updated": "2026-10-17",
-  "what": "The official developer tool for testing MCP servers. It connects to a local or remote server and lets you list and call its tools, resources and prompts from a web UI, a scriptable CLI or a terminal UI. Version 2 needs Node 22.19 or newer.",
+  "updated": "2026-12-02",
+  "what": "The official developer tool for testing MCP servers. It connects to a local or remote server and lets you list and call its tools, resources and prompts from a web UI, a scriptable CLI or a terminal UI. Version 2 needs a recent patched Node.js: 22.23.4 or newer on Node 22, 24.22.1 or newer on Node 24, or 26.12.1 or newer.",
   "who": "Anyone building or debugging an MCP server who wants to see exactly what it exposes before wiring it into an agent.",
   "setup": [
     {
@@ -36,5 +36,8 @@
     "Help me write an Inspector CLI command that calls my search tool with query=test and checks the output.",
     "My server's tools don't show up in the Inspector. Look at my server code and find out why.",
     "Add a CI step that runs the Inspector CLI tools/list against my server."
+  ],
+  "guides": [
+    "how-to-use-mcp-inspector"
   ]
 }

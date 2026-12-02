@@ -1,0 +1,36 @@
+{
+  "slug": "astryx",
+  "name": "Astryx",
+  "category": "Rules & Prompts",
+  "tags": [
+    "design-system",
+    "ui",
+    "react",
+    "agents-md"
+  ],
+  "url": "https://github.com/meta/astryx",
+  "maker": "Meta",
+  "updated": "2026-12-02",
+  "what": "An open-source React design system from Meta, built so people and coding agents use the same components, docs and command-line tool. It includes ready-made accessible components, themes, dark mode and page templates. Its CLI looks up component docs, scaffolds pages from templates and adds themes, and its init command writes a short Astryx guide into your project's AGENTS.md so your agent builds with Astryx instead of guessing. Styles come as plain CSS imports, so no build plugin is needed, and you can still override them with Tailwind or your own CSS. Needs React 19 or later. Labeled beta. MIT licensed.",
+  "who": "People building a React app with Claude Code, Cursor, Codex or another agent who want it to use one consistent set of components instead of inventing new UI on every page.",
+  "setup": [
+    {
+      "text": "Install the components, a theme and the peer dependency, plus the CLI:",
+      "code": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\nnpm install -D @astryxdesign/cli",
+      "language": "bash"
+    },
+    {
+      "text": "Run init once before you write any UI. It asks no questions, prints the next setup steps and writes the Astryx guide into AGENTS.md for your agent:",
+      "code": "npx @astryxdesign/cli init",
+      "language": "bash"
+    },
+    {
+      "text": "Follow the steps it prints: import the base styles (@astryxdesign/core/reset.css and @astryxdesign/core/astryx.css) in your app's entry file and add the theme. Run npx astryx --help to see every command."
+    }
+  ],
+  "prompts": [
+    "Read the Astryx section of AGENTS.md, then build a settings page from an Astryx template.",
+    "Replace the hand-made buttons and inputs on this form with Astryx components.",
+    "Run npx astryx doctor and fix anything it reports about the setup."
+  ]
+}

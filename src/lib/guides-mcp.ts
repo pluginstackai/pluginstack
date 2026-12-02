@@ -262,8 +262,9 @@ const error32000: Guide = {
     ] },
 
     { h2: 'Step 4: test the server without a client', id: 'inspector' },
-    { p: 'The [MCP Inspector](/plugins/mcp-inspector/) runs your server and lets you list and call its tools in a browser, with the client taken out of the picture. If the server works there, the problem is your client config; if it fails there too, the server is the problem.' },
+    { p: 'The [MCP Inspector](/plugins/mcp-inspector/) runs your server and lets you list and call its tools in a browser, with the client taken out of the picture. If the server works there, the problem is your client config; if it fails there too, the server is the problem. Full walkthrough: [how to use MCP Inspector](/guides/how-to-use-mcp-inspector/).' },
     { code: 'npx @modelcontextprotocol/inspector node build/index.js', lang: 'bash', caption: 'Inspector, then your server\'s command and arguments (this example launches a locally built Node server)' },
+    { p: 'If the error is "MCP error -32001: Request timed out" instead, the server is still connected but didn\'t answer in time. See [fix MCP error -32001](/guides/fix-mcp-error-32001-request-timed-out/).' },
 
     { h2: 'FAQ', id: 'faq' },
     { h3: 'Is -32000 always a local server problem?' },

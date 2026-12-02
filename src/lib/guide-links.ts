@@ -64,6 +64,10 @@ export const GUIDE_TOPICS: Record<string, GuideTopic> = {
   'antigravity-skills-setup': { role: 'setup', tags: ['antigravity'], relatedGuides: ['how-to-create-agent-skills', 'cursor-rules-vs-agents-md', 'install-claude-code-plugins'] },
   'opencode-setup': { role: 'setup', tags: ['coding-agent'], relatedGuides: ['cursor-rules-vs-agents-md', 'context7-mcp-setup', 'codex-cli-install'] },
   'cline-setup': { role: 'setup', tags: ['coding-agent'], relatedGuides: ['add-mcp-server-to-vs-code', 'cursor-rules-vs-agents-md', 'opencode-setup'] },
+  // 2026-12-02: Gemini CLI client guide (tag-matched like the other client guides), Inspector tutorial, -32001 timeout fix.
+  'add-mcp-server-to-gemini-cli': { role: 'setup', tags: ['mcp', 'mcp:stdio', 'client:gemini-cli'], relatedGuides: ['add-mcp-server-to-cursor', 'how-to-use-mcp-inspector', 'fix-mcp-error-32001-request-timed-out', 'add-mcp-server-to-codex-config-toml'] },
+  'how-to-use-mcp-inspector': { role: 'setup', tags: ['mcp-dev'], relatedGuides: ['fix-mcp-error-32000-connection-closed', 'fix-mcp-error-32001-request-timed-out', 'add-mcp-server-to-cursor', 'add-mcp-server-to-gemini-cli'] },
+  'fix-mcp-error-32001-request-timed-out': { role: 'fix', tags: ['mcp'], relatedGuides: ['fix-mcp-error-32000-connection-closed', 'how-to-use-mcp-inspector', 'add-mcp-server-to-codex-config-toml', 'add-mcp-server-to-gemini-cli'] },
   'free-ai-courses': { role: 'learn', tags: ['learn'], relatedGuides: ['best-mcp-servers-for-claude-code', 'add-mcp-server-to-cursor', 'how-to-create-agent-skills'] },
 };
 
