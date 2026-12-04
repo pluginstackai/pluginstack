@@ -11,6 +11,11 @@
   "url": "https://github.com/github/spec-kit",
   "maker": "GitHub",
   "updated": "2026-11-27",
+  "modified": "2026-12-03",
+  "seo": {
+    "title": "GitHub Spec Kit: install specify-cli and /speckit commands",
+    "description": "Spec Kit is GitHub's open-source toolkit for building with a spec and your coding agent. Install the specify CLI (Python 3.11+, uv) and run /speckit commands."
+  },
   "what": "GitHub's open-source toolkit for spec-driven development: you write down what to build and why, then have your coding agent turn that spec into a plan, a task list and working code, one reviewed step at a time. The Specify CLI (specify) sets up a project with the commands for your agent, and extensions add other workflows such as bug fixing (assess, fix, test). It works with GitHub Copilot, Claude Code, Cursor, Codex, Gemini CLI, OpenCode, Cline, Kilo Code, Goose and others. MIT licensed.",
   "who": "Anyone who wants an AI agent to build a feature from a written spec and plan instead of one long prompt, and to review each stage before code gets written.",
   "setup": [

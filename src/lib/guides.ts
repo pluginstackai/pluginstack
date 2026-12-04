@@ -27,6 +27,8 @@ export type GuideBlock =
   | { affiliate: string };
 export type Guide = {
   slug: string; title: string; h1: string; description: string; published: string; updated: string;
+  /** Last change to the page's wording (titles, headings) that did NOT re-check the facts. Used for the sitemap lastmod and dateModified only; the visible "checked" date stays `updated`. */
+  modified?: string;
   intro: string; blocks: GuideBlock[]; related: string[]; sources: { label: string; url: string }[];
   /** Small label above the title and on the guides index (default "Setup guide"). */
   kind?: string;

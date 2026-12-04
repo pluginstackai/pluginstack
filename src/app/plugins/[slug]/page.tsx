@@ -31,7 +31,7 @@ export default async function PluginPage({ params }: { params: Promise<{ slug: s
   const crumbs = [{ name: 'Home', path: '/' }, { name: p.category, path: catPath }, { name: p.name, path }];
   // Describes the third-party tool truthfully: no ratings, reviews or prices.
   const ld = { '@graph': [
-    { '@type': 'WebPage', '@id': `${absUrl(path)}#webpage`, url: absUrl(path), name: p.seo?.title ?? `${p.name}: what it does & how to set it up`, description: p.seo?.description ?? summarize(p.what), inLanguage: 'en', isPartOf: { '@id': WEBSITE_ID }, about: { '@id': `${absUrl(path)}#software` }, ...(p.updated && { dateModified: p.updated }), breadcrumb: { '@id': `${absUrl(path)}#breadcrumb` } },
+    { '@type': 'WebPage', '@id': `${absUrl(path)}#webpage`, url: absUrl(path), name: p.seo?.title ?? `${p.name}: what it does & how to set it up`, description: p.seo?.description ?? summarize(p.what), inLanguage: 'en', isPartOf: { '@id': WEBSITE_ID }, about: { '@id': `${absUrl(path)}#software` }, ...((p.modified ?? p.updated) && { dateModified: p.modified ?? p.updated }), breadcrumb: { '@id': `${absUrl(path)}#breadcrumb` } },
     { '@type': 'SoftwareApplication', '@id': `${absUrl(path)}#software`, name: p.name, description: p.what, url: p.url, applicationCategory: 'DeveloperApplication', keywords: p.tags.join(', ') },
     { '@id': `${absUrl(path)}#breadcrumb`, ...breadcrumbLd(crumbs) },
     ...(p.faq?.length ? [{ '@type': 'FAQPage', '@id': `${absUrl(path)}#faq`, mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),

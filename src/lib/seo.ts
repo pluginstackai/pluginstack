@@ -5,7 +5,8 @@ import { getPlugins, site, type Plugin } from './data';
 /** Official demo video on YouTube, embedded click-to-load via youtube-nocookie.com. See content/SCHEMA.md for the rules. */
 export type DemoVideo = { youtubeId: string; title: string; channel: string; channelUrl: string };
 /** demo: optional official YouTube demo. Listings without one render no demo section. */
-export type ListedPlugin = Plugin & { updated?: string; demo?: DemoVideo };
+/** modified: last wording-only change (title, description) that did not re-check the facts; used for the sitemap lastmod and dateModified, not for the visible "last checked" date. */
+export type ListedPlugin = Plugin & { updated?: string; modified?: string; demo?: DemoVideo };
 export const plugins = (): ListedPlugin[] => getPlugins();
 
 export const absUrl = (path: string) => new URL(path, site.url).toString();

@@ -16,7 +16,7 @@ const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = getGuide((await params).slug); if (!g) return {};
   const meta = pageMeta({ title: g.title, description: g.description, path: guidePath(g.slug) });
-  return { ...meta, openGraph: { ...meta.openGraph, type: 'article', publishedTime: g.published, modifiedTime: g.updated } };
+  return { ...meta, openGraph: { ...meta.openGraph, type: 'article', publishedTime: g.published, modifiedTime: g.modified ?? g.updated } };
 }
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const g = getGuide((await params).slug); if (!g) notFound();
@@ -27,7 +27,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: g.h1, path }];
   const ld = { '@graph': [
     { '@type': 'Article', '@id': `${url}#article`, headline: g.h1, description: g.description, url, mainEntityOfPage: url, inLanguage: 'en',
-      datePublished: g.published, dateModified: g.updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@id': WEBSITE_ID },
+      datePublished: g.published, dateModified: g.modified ?? g.updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@id': WEBSITE_ID },
       image: absUrl('/og.png') },
     { '@type': 'Organization', '@id': ORG_ID, name: site.name, url: `${site.url}/`, logo: { '@type': 'ImageObject', url: absUrl('/logo.png') } },
     { '@id': `${url}#breadcrumb`, ...breadcrumbLd(crumbs) },

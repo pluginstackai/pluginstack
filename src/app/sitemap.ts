@@ -9,9 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, lastModified: d(latest(all)) },
     ...getCategories().map(c => ({ url: `${site.url}${c.path}`, lastModified: d(c.updated) })),
-    ...all.map(p => ({ url: `${site.url}/plugins/${p.slug}/`, lastModified: d(p.updated) })),
-    { url: `${site.url}/guides/`, lastModified: d(GUIDES.map(g => g.updated).sort().pop()) },
-    ...GUIDES.map(g => ({ url: `${site.url}${guidePath(g.slug)}`, lastModified: d(g.updated) })),
+    ...all.map(p => ({ url: `${site.url}/plugins/${p.slug}/`, lastModified: d(p.modified ?? p.updated) })),
+    { url: `${site.url}/guides/`, lastModified: d(GUIDES.map(g => g.modified ?? g.updated).sort().pop()) },
+    ...GUIDES.map(g => ({ url: `${site.url}${guidePath(g.slug)}`, lastModified: d(g.modified ?? g.updated) })),
     ...Object.entries(PAGE_UPDATED).map(([path, date]) => ({ url: `${site.url}${path}`, lastModified: d(date) })),
   ];
 }
