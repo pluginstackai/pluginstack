@@ -1,0 +1,42 @@
+{
+  "slug": "openui",
+  "name": "OpenUI",
+  "category": "Agent Frameworks",
+  "tags": [
+    "generative-ui",
+    "frontend",
+    "typescript",
+    "react",
+    "agents"
+  ],
+  "url": "https://github.com/thesysdev/openui",
+  "maker": "Thesys",
+  "updated": "2026-12-09",
+  "what": "An open-source framework for generative UI: instead of answering only in text, your AI app can reply with charts, tables, forms and other components that render as the model streams. You choose which components the model may use, OpenUI generates the prompt instructions from that library, and a renderer for React, Vue, Svelte, Angular, SwiftUI or Jetpack Compose draws the output. A channels package turns the same output into native interactive messages for Slack, Microsoft Teams, Discord, Telegram and WhatsApp, and there are integrations for LangChain/LangGraph and assistant-ui. MIT licensed.",
+  "who": "Developers building chat assistants, copilots or agent apps who want answers to show up as real interface components rather than markdown.",
+  "setup": [
+    {
+      "text": "Scaffold a Next.js starter app (no account needed to scaffold; it creates a folder with the app and an AGENTS.md guide for coding agents):",
+      "code": "npx @openuidev/cli@latest create --name genui-chat-app",
+      "language": "bash"
+    },
+    {
+      "text": "The starter app is an OpenUI Cloud project: it reads a THESYS_API_KEY, which you create with the CLI. OpenUI Gateway has a free plan (3,000 API calls a month, bring your own model key) and paid plans from $49 a month billed annually; model tokens are billed separately (openui.com/pricing, checked 9 December 2026).",
+      "code": "cd genui-chat-app\nnpx @openuidev/cli@latest generate-api-key\nnpm run dev",
+      "language": "bash"
+    },
+    {
+      "text": "To use the open-source libraries in your own app instead, install the packages for your framework, for example React:",
+      "code": "npm install @openuidev/react-lang @openuidev/react-ui",
+      "language": "bash"
+    },
+    {
+      "text": "The CLI collects anonymous usage analytics. Opt out with DO_NOT_TRACK=1 or the --no-telemetry flag."
+    }
+  ],
+  "prompts": [
+    "Add OpenUI to this React chat app so the assistant can answer with tables and charts from our component library.",
+    "Generate the OpenUI system prompt from src/lib/library.ts and explain which components the model is allowed to use.",
+    "Make our Slack bot reply with interactive OpenUI cards instead of plain text."
+  ]
+}

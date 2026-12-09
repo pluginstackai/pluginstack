@@ -8,12 +8,12 @@
   ],
   "url": "https://github.com/brave/brave-search-mcp-server",
   "maker": "Brave",
-  "updated": "2026-10-17",
-  "what": "Brave's official MCP server for the Brave Search API. It adds web, local, place, image, video and news search tools, plus LLM context and AI summarization. Version 2.x uses stdio by default, with HTTP as an option. MIT licensed.",
-  "who": "Builders who want their agent to search the web through an independent search index. Needs a Brave Search API key; some features (like extra snippets and full local search) need a Pro plan.",
+  "updated": "2026-12-09",
+  "what": "Brave's official MCP server for the Brave Search API. It adds web, news, image, video, local and place search tools, LLM context (pre-extracted page content for AI) and Answers (a finished, web-grounded answer in one call). The older summarizer tool is deprecated. Version 2.x uses stdio by default, with HTTP as an option, and lets you load only the tools you want. MIT licensed.",
+  "who": "Builders who want their agent to search the web through Brave's search index. Needs a Brave Search API key: the Search plan is $5 per 1,000 requests and Answers is $4 per 1,000 requests plus token costs, each with $5 of free credit every month (prices on Brave's page, checked 9 December 2026).",
   "setup": [
     {
-      "text": "Sign up for the Brave Search API at brave.com/search/api, pick a plan and create an API key."
+      "text": "Sign up for the Brave Search API at brave.com/search/api, pick the Search or Answers plan (the brave_answers tool needs Answers) and create an API key in the dashboard."
     },
     {
       "text": "Add to your MCP client config:",
@@ -45,11 +45,14 @@
       "Create the key at brave.com/search/api, then paste it in place of the placeholder."
     ],
     "source": "https://github.com/brave/brave-search-mcp-server",
-    "checked": "2026-10-27"
+    "checked": "2026-12-09"
   },
   "prompts": [
     "Search the web for the latest Next.js release notes and summarize them.",
     "Find recent news about MCP security and list the sources.",
     "Search for coffee shops near Denver, CO and give me the top 5."
+  ],
+  "guides": [
+    "brave-search-mcp-server-setup"
   ]
 }

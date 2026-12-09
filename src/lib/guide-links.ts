@@ -68,6 +68,10 @@ export const GUIDE_TOPICS: Record<string, GuideTopic> = {
   'add-mcp-server-to-gemini-cli': { role: 'setup', tags: ['mcp', 'mcp:stdio', 'client:gemini-cli'], relatedGuides: ['add-mcp-server-to-cursor', 'how-to-use-mcp-inspector', 'fix-mcp-error-32001-request-timed-out', 'add-mcp-server-to-codex-config-toml'] },
   'how-to-use-mcp-inspector': { role: 'setup', tags: ['mcp-dev'], relatedGuides: ['fix-mcp-error-32000-connection-closed', 'fix-mcp-error-32001-request-timed-out', 'add-mcp-server-to-cursor', 'add-mcp-server-to-gemini-cli'] },
   'fix-mcp-error-32001-request-timed-out': { role: 'fix', tags: ['mcp'], relatedGuides: ['fix-mcp-error-32000-connection-closed', 'how-to-use-mcp-inspector', 'add-mcp-server-to-codex-config-toml', 'add-mcp-server-to-gemini-cli'] },
+  // 2026-12-09: Brave Search server guide (own listing only), Claude Code MCP context fix, -32602/-32601 fix.
+  'brave-search-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['add-mcp-server-to-cursor', 'add-mcp-server-to-codex-config-toml', 'reduce-mcp-context-claude-code', 'exa-mcp-server-setup'] },
+  'reduce-mcp-context-claude-code': { role: 'fix', tags: ['mcp', 'client:claude-code'], relatedGuides: ['best-mcp-servers-for-claude-code', 'github-mcp-server-setup', 'brave-search-mcp-server-setup', 'fix-mcp-error-32001-request-timed-out'] },
+  'fix-mcp-error-32602-invalid-params': { role: 'fix', tags: ['mcp-dev'], relatedGuides: ['fix-mcp-error-32000-connection-closed', 'fix-mcp-error-32001-request-timed-out', 'how-to-use-mcp-inspector', 'reduce-mcp-context-claude-code'] },
   'free-ai-courses': { role: 'learn', tags: ['learn'], relatedGuides: ['best-mcp-servers-for-claude-code', 'add-mcp-server-to-cursor', 'how-to-create-agent-skills'] },
 };
 

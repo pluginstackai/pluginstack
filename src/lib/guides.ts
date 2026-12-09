@@ -10,6 +10,7 @@ import { SERVER_GUIDES } from './guides-servers.ts';
 import { TUTORIAL_GUIDES } from './guides-tutorials.ts';
 import { AGENT_GUIDES } from './guides-agents.ts';
 import { TOOL_GUIDES } from './guides-tools.ts';
+import { SEARCH_GUIDES } from './guides-search.ts';
 
 export type GuideBlock =
   | { h2: string; id?: string }
@@ -223,6 +224,7 @@ const claude: Guide = {
       '`--scope user`: just you, every project. Also in `~/.claude.json`.',
       '`--scope project`: shared with everyone who clones the repo, through a `.mcp.json` file in the project root.',
     ] },
+    { p: 'Every server you add also takes up some of Claude\'s context. If your sessions fill up fast, see [how to stop MCP servers using up context in Claude Code](/guides/reduce-mcp-context-claude-code/).' },
 
     { h2: 'The servers', id: 'servers' },
 
@@ -602,10 +604,10 @@ const skills: Guide = {
 
 const rules: Guide = {
   slug: 'cursor-rules-vs-agents-md',
-  title: 'Cursor rules vs AGENTS.md: which to use (and .cursorrules)',
-  h1: 'Cursor rules vs AGENTS.md',
-  description: 'Cursor rules (.cursor/rules .mdc), the legacy .cursorrules file and AGENTS.md compared: what each does, which tools read it, when to use each, with examples.',
-  published: '2026-10-27', updated: '2026-10-27',
+  title: 'Cursor rules vs AGENTS.md vs .cursorrules: which one to use (with examples)',
+  h1: 'Cursor rules vs AGENTS.md vs .cursorrules',
+  description: 'Cursor project rules (.cursor/rules .mdc files), the legacy .cursorrules file and AGENTS.md compared: where each file goes, which tools read it, when to use which, with copy-paste examples.',
+  published: '2026-10-27', updated: '2026-10-27', modified: '2026-12-09',
   intro: 'Cursor gives you three ways to hand your coding agent standing instructions: project rules in `.cursor/rules`, an `AGENTS.md` file, and the older `.cursorrules` file. They overlap, and they work differently. This guide explains each one, which tools read it, and which to pick, with copy-paste examples checked against Cursor\'s docs and the agents.md site.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
@@ -717,6 +719,6 @@ const rules: Guide = {
   ],
 };
 
-export const GUIDES: Guide[] = [cursor, claude, rules, plugins, skills, ...MCP_GUIDES, ...CLIENT_GUIDES, ...SERVER_GUIDES, ...TUTORIAL_GUIDES, ...AGENT_GUIDES, ...TOOL_GUIDES, freeAiCourses];
+export const GUIDES: Guide[] = [cursor, claude, rules, plugins, skills, ...MCP_GUIDES, ...CLIENT_GUIDES, ...SERVER_GUIDES, ...TUTORIAL_GUIDES, ...AGENT_GUIDES, ...TOOL_GUIDES, ...SEARCH_GUIDES, freeAiCourses];
 export const guidePath = (slug: string) => `/guides/${slug}/`;
 export const getGuide = (slug: string) => GUIDES.find(g => g.slug === slug);

@@ -14,11 +14,12 @@ const DATE = '2026-11-04';
 
 const agentsSdk: Guide = {
   slug: 'openai-agents-sdk-python-tutorial',
-  title: 'OpenAI Agents SDK tutorial (Python): first agent, tools, handoffs, MCP',
+  title: 'OpenAI Agents SDK Python tutorial: install, first agent, tools, handoffs and MCP',
   h1: 'OpenAI Agents SDK tutorial for Python',
-  description: 'Build your first agent with the OpenAI Agents SDK in Python: install, API key, Runner, function tools, handoffs, structured output, sessions, MCP servers and tracing.',
+  description: 'Step-by-step OpenAI Agents SDK tutorial for Python: pip install openai-agents, set your API key, run a first agent, then add function tools, handoffs, structured output, sessions, MCP servers and tracing.',
   published: DATE,
   updated: DATE,
+  modified: '2026-12-09',
   kind: 'Tutorial',
   intro: "The OpenAI Agents SDK (`openai-agents` on PyPI) is OpenAI's open-source Python framework for building agents: a model with instructions, tools it can call, and the option to hand a conversation to another agent. This tutorial goes from an empty folder to an agent that uses your own Python functions, routes questions between specialists, remembers earlier turns and calls an MCP server. Every snippet follows the SDK's official docs, and the imports were checked against `openai-agents` 0.24.0 (the current release on 4 November 2026).",
   blocks: [

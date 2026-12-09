@@ -1,0 +1,41 @@
+{
+  "slug": "orca",
+  "name": "Orca",
+  "category": "Coding Agents",
+  "tags": [
+    "gui",
+    "desktop",
+    "mobile",
+    "agent-manager",
+    "worktrees"
+  ],
+  "url": "https://github.com/stablyai/orca",
+  "maker": "Stably AI",
+  "updated": "2026-12-09",
+  "what": "A free, open-source desktop app for running several coding agents side by side, each in its own git worktree so their changes don't collide. It works with any agent that runs in a terminal and ships with Claude Code, Codex, Gemini, Cursor CLI, GitHub Copilot CLI, OpenCode, Grok, Aider, Goose, Cline and many more preconfigured. You can review diffs and leave notes on changed lines, draft commits and pull requests, run work on SSH hosts or a remote Orca server, and check on agents from the iOS or Android app. Orca Bots take jobs from Slack, Linear or GitHub and run them on your own Claude Code or Codex. MIT licensed.",
+  "who": "People who already use Claude Code, Codex or another CLI agent and want to run several tasks in parallel from one app, then review the results before they merge.",
+  "setup": [
+    {
+      "text": "Install and sign in to at least one CLI agent first (for example Claude Code or Codex). Orca launches the agents you already have."
+    },
+    {
+      "text": "Download the desktop app for macOS, Windows or Linux from orca.dev/download or GitHub Releases, or on macOS use Homebrew (use the full name: plain orca is an unrelated cask):",
+      "code": "brew install --cask stablyai/orca/orca",
+      "language": "bash"
+    },
+    {
+      "text": "On first launch Orca asks for access to your home folder so it can add repos, and offers to import your ~/.claude, ~/.codex and Ghostty settings. Add a repo, then start an agent in a new worktree."
+    },
+    {
+      "text": "Important: for new launches Orca pre-fills each agent's permission-bypass flag (for example --dangerously-skip-permissions for Claude Code). Orca's docs say a worktree is not a security sandbox. To get approval prompts back, choose Manual in Settings → Agents → Agent Permissions."
+    },
+    {
+      "text": "Orca has optional product telemetry; its docs say it uses pseudonymous IDs and excludes prompts, file contents and terminal output. To turn it off, use Settings → Privacy, or launch Orca with DO_NOT_TRACK=1 or ORCA_TELEMETRY_DISABLED=1."
+    }
+  ],
+  "prompts": [
+    "Split this feature into three independent tasks and start each one in its own worktree.",
+    "Review the diff from the payments worktree and list anything that looks risky before I merge it.",
+    "Write a pull request description from the changes in this worktree."
+  ]
+}

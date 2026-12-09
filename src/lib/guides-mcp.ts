@@ -14,10 +14,10 @@ const DATE = '2026-10-27';
 
 const referenceV2: Guide = {
   slug: 'mcp-reference-servers-v2-whats-changed',
-  title: 'MCP reference servers v2.0 and v2.1: what changed and how to update',
-  h1: 'MCP reference servers v2.0 and v2.1: what changed and what to do',
-  description: 'The official MCP reference servers (Filesystem, Memory, Fetch, Sequential Thinking) moved to v2 in October 2026: Node 24 for the TypeScript ones, security fixes, how to update and what can break.',
-  published: DATE, updated: DATE,
+  title: 'MCP servers v2 update: Filesystem, Memory, Fetch and Sequential Thinking',
+  h1: 'MCP servers v2 update: Filesystem, Memory, Fetch and Sequential Thinking',
+  description: 'The official Filesystem, Memory, Fetch and Sequential Thinking MCP servers moved to v2 in October 2026: Node 24 for the TypeScript servers, security fixes in v2.1, how to update and what can break.',
+  published: DATE, updated: DATE, modified: '2026-12-09',
   intro: 'On 19 October 2026 the official `modelcontextprotocol/servers` repository shipped v2.0.0, and a security-focused v2.1.0 followed on 25 October (UTC). If you run the Filesystem, Memory, Sequential Thinking or Fetch server from a Claude, Cursor, VS Code or Codex config, this is what changed, whether it affects you, and how to update. Everything below comes from the official release notes, changelogs and package registries; sources are listed at the end.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
@@ -265,6 +265,7 @@ const error32000: Guide = {
     { p: 'The [MCP Inspector](/plugins/mcp-inspector/) runs your server and lets you list and call its tools in a browser, with the client taken out of the picture. If the server works there, the problem is your client config; if it fails there too, the server is the problem. Full walkthrough: [how to use MCP Inspector](/guides/how-to-use-mcp-inspector/).' },
     { code: 'npx @modelcontextprotocol/inspector node build/index.js', lang: 'bash', caption: 'Inspector, then your server\'s command and arguments (this example launches a locally built Node server)' },
     { p: 'If the error is "MCP error -32001: Request timed out" instead, the server is still connected but didn\'t answer in time. See [fix MCP error -32001](/guides/fix-mcp-error-32001-request-timed-out/).' },
+    { p: 'If the server answers but says "MCP error -32602" (for example "Invalid arguments for tool" or "Tool not found"), the connection is fine and the request was rejected. See [fix MCP error -32602](/guides/fix-mcp-error-32602-invalid-params/).' },
 
     { h2: 'FAQ', id: 'faq' },
     { h3: 'Is -32000 always a local server problem?' },

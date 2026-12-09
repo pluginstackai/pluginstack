@@ -153,6 +153,10 @@
       "pack": "vibe-coder-starter",
       "why": "50 plain-English prompts for planning, building, debugging and shipping with any AI coding agent, plus a debugging checklist."
     },
+    "hindsight": {
+      "pack": null,
+      "reason": "Agent memory server; no pack covers memory systems."
+    },
     "hyperframes": {
       "pack": null,
       "reason": "Video framework and skills; no pack covers video."
@@ -228,6 +232,14 @@
     "openspec": {
       "pack": null,
       "reason": "OpenSpec ships its own planning skills; pairing a prompt pack would overlap and imply it is needed."
+    },
+    "openui": {
+      "pack": null,
+      "reason": "Generative UI framework; no pack covers frontend UI generation."
+    },
+    "orca": {
+      "pack": null,
+      "reason": "A desktop app for running agents you already have in parallel; no pack is built for it."
     },
     "playwright-mcp": {
       "pack": null,
