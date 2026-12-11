@@ -7,5 +7,5 @@
   "owner": "PluginStack, USA",
   "mailingAddress": "",
   "emailSendingEnabled": false,
-  "sponsor": { "label": "Your tool here", "text": "Reach builders into AI agents & vibe coding.", "href": "/sponsor", "paid": false }
+  "sponsor": { "label": "Browse the setup guides", "text": "Step-by-step MCP and AI coding tool setup, checked against the official docs.", "href": "/guides/", "paid": false }
 }
