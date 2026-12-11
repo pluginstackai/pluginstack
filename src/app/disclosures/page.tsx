@@ -6,14 +6,14 @@ import { affiliatePrograms } from '../../lib/affiliates';
 export const metadata = pageMeta({ title: 'Disclosures', description: `How ${site.name} handles sponsorships, affiliate links and independence.`, path: '/disclosures/' });
 export default function Page() {
   const programs = affiliatePrograms();
-  return (<Prose title="Disclosures" updated="November 10, 2026">
+  return (<Prose title="Disclosures" updated="December 10, 2026">
     <h2>Not affiliated</h2>
     <p><b>Not affiliated with or endorsed by the listed companies; trademarks belong to their owners.</b> {site.name} is an independent site. We mention product names only to describe what each tool is and what it works with.</p>
-    <h2>Sponsorships</h2>
+    <h2 id="sponsorships">Sponsorships</h2>
     <ul>
-      <li>Sponsors pay for placement in the site-wide banner and the newsletter.</li>
-      <li>Every paid placement is labeled: the banner reads “Sponsored · sponsor name”, and newsletter features have a “SPONSORED” label at the top of the block.</li>
-      <li>Sponsorship doesn't affect which tools we pick or what we say about them. Sponsors don't get to review or edit our directory pages.</li>
+      <li>Sponsors can pay for a sponsored setup guide, a featured listing, a mention inside a guide, a spot in the site-wide banner or a newsletter feature. See <Link href="/sponsor/">Sponsor {site.name}</Link>.</li>
+      <li>Every paid item is labeled <b>Sponsored</b> (the banner reads “Sponsored · sponsor name”, and newsletter features have a “SPONSORED” label at the top of the block). Links inside paid items are marked <code>rel=&quot;sponsored&quot;</code>.</li>
+      <li>We keep editorial control. We only take tools relevant to our readers, sponsorship doesn't affect which tools we pick or what we say about them, and sponsors don't get to edit our regular directory pages. We may decline a sponsorship.</li>
       <li>Sponsored posts on X will use X's paid-partnership label and say “Sponsored” or “#ad”.</li>
     </ul>
     <h2 id="affiliate-links">Affiliate links</h2>
@@ -32,7 +32,7 @@ export default function Page() {
     </>}
     <h2 id="editorial-independence">Listings and guides are not paid placements</h2>
     <ul>
-      <li>We don't accept payment to be listed or to rank higher in the directory. Listings and guides are not paid placements.</li>
+      <li>Our regular listings and guides are not paid placements. We don't accept payment to be listed or to rank higher in the directory. Anything paid is separate and labeled Sponsored.</li>
       <li>An affiliate program doesn't change what we say about a tool. We write each page from the tool's official docs, whether or not we have an affiliate link for it.</li>
       <li>Being a sponsor or having an affiliate program doesn't buy a better review. Sponsors and affiliate partners don't get to review or edit our directory pages.</li>
     </ul>
