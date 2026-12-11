@@ -10,6 +10,11 @@
   "url": "https://github.com/firecrawl/firecrawl-mcp-server",
   "maker": "Firecrawl",
   "updated": "2026-11-10",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Firecrawl MCP Server: Setup for Claude Code, Cursor, VS Code",
+    "description": "Firecrawl's official MCP server: search the web, scrape pages to markdown, crawl and map sites. Hosted URL with a keyless free tier, or run it with npx."
+  },
   "affiliate": {
     "url": "https://firecrawl.link/pluginstackai",
     "cta": "Try Firecrawl",

@@ -9,6 +9,11 @@
   "url": "https://code.claude.com/docs/en/overview",
   "maker": "Anthropic",
   "updated": "2026-10-15",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Claude Code: What It Is, Install & MCP Setup",
+    "description": "Anthropic's agentic coding tool: reads your codebase, edits files, runs commands, connects to MCP servers. Runs in the terminal, IDEs, desktop app and web."
+  },
   "demo": {
     "youtubeId": "fl1DSmwQKKY",
     "title": "What is Claude Code?",

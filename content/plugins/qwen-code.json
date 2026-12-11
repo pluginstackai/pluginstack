@@ -11,6 +11,11 @@
   "url": "https://github.com/QwenLM/qwen-code",
   "maker": "QwenLM",
   "updated": "2026-11-25",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Qwen Code: Install the Open-Source Terminal Coding Agent",
+    "description": "Qwen Code is an open-source AI coding agent from the Qwen team for your terminal, with a desktop app and VS Code, Zed and JetBrains support. Setup and MCP."
+  },
   "what": "An open-source AI coding agent from the Qwen team (QwenLM on GitHub) that runs in your terminal, with a desktop app, an editor integration for VS Code, Zed and JetBrains, and an experimental web UI. It can read and edit your project, run commands, and use memory, skills, subagents, hooks and MCP servers. It works with Qwen, OpenAI, Anthropic and Gemini APIs, other providers, or local models through Ollama or vLLM. It has a plan mode that only reads until you approve a plan, and approval modes from asking every time to fully automatic. Apache-2.0 licensed.",
   "who": "Developers who want an open-source terminal coding agent that lets them pick the model, including Qwen models or a model running on their own machine.",
   "setup": [

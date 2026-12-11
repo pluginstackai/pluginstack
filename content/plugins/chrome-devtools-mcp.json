@@ -10,6 +10,11 @@
   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
   "maker": "Google (Chrome DevTools)",
   "updated": "2026-11-24",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Chrome DevTools MCP: Setup for Claude Code, Cursor, VS Code",
+    "description": "Let your coding agent control and inspect a live Chrome browser: performance traces, network requests, console messages. Install with npx."
+  },
   "demo": {
     "youtubeId": "hokTkVqKujY",
     "title": "How to set up Chrome DevTools for agents",

@@ -11,6 +11,11 @@
   "url": "https://github.com/google-labs-code/stitch-skills",
   "maker": "Google Labs",
   "updated": "2026-11-18",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Stitch Skills: Google Labs Agent Skills for Stitch Design",
+    "description": "Agent skills and plugins for Google Stitch from Google Labs, in three plugins. They work through the Stitch MCP server. What each does and how to set up."
+  },
   "what": "A collection of agent skills and plugins for Google Stitch, Google's AI design tool, published by Google Labs. They work through the Stitch MCP server and come in three plugins: stitch-design (generate and edit screens from text or images, turn existing frontend code into a Stitch design, extract or apply a DESIGN.md design system), stitch-build (turn Stitch screens into React or React Native components, build walkthrough videos with Remotion, shadcn/ui guidance) and stitch-utilities (improve rough UI prompts, write DESIGN.md and SITE.md files, build multi-page sites in a loop). Skills follow the open Agent Skills format. The README notes it is not an officially supported Google product. Apache-2.0 licensed.",
   "who": "People who design app screens in Stitch and want their coding agent to create designs there or turn them into working React code.",
   "setup": [

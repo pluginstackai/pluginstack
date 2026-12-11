@@ -9,6 +9,11 @@
   "url": "https://cursor.com/docs/rules",
   "maker": "Cursor",
   "updated": "2026-10-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Cursor Rules: .mdc Project Rules & How to Set Them Up",
+    "description": "Cursor rules give the Agent persistent instructions: .mdc project rules in .cursor/rules, plus User Rules, Team Rules and AGENTS.md. How to set them up."
+  },
   "what": "Cursor's rules feature gives the Agent persistent instructions. Project rules are .mdc files in .cursor/rules, and there are also User Rules, Team Rules and plain AGENTS.md files.",
   "who": "Cursor users who are tired of repeating the same instructions every chat.",
   "setup": [

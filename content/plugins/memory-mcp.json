@@ -9,6 +9,11 @@
   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
   "maker": "Model Context Protocol",
   "updated": "2026-11-11",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Memory MCP Server: Local Knowledge Graph Memory for AI",
+    "description": "Reference MCP server that gives an AI persistent memory as a local knowledge graph of entities, relations and observations. Needs Node 24 or later."
+  },
   "what": "Reference MCP server that gives an AI basic persistent memory: a local knowledge graph of entities, relations and observations that survives across chats. The current version needs Node 24 or later.",
   "who": "People who want their assistant to remember preferences and facts across chats.",
   "setup": [

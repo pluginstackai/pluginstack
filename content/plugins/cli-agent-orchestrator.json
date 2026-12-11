@@ -11,6 +11,11 @@
   "url": "https://github.com/awslabs/cli-agent-orchestrator",
   "maker": "AWS Labs",
   "updated": "2026-11-25",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "CLI Agent Orchestrator (CAO): AWS Labs Multi-Agent Tool",
+    "description": "AWS Labs' open-source CAO lets a supervisor agent hand work to other coding agents in tmux sessions, such as Kiro CLI, Claude Code and Codex CLI."
+  },
   "what": "An open-source tool from AWS Labs that lets one supervisor agent hand work to other coding agents, in parallel or one after another. It runs a local server, starts each agent CLI in its own terminal session (tmux), and gives the supervisor tools to assign and check work. Each agent stays a full CLI with its own sign-in. It supports Kiro CLI (the default), Claude Code, Codex CLI, Qwen Code, GitHub Copilot CLI, OpenCode, Cursor CLI and others, and has a web UI. Apache-2.0 licensed.",
   "who": "Developers already using one or more terminal coding agents who want a supervisor to split a big task across several agents and watch them from one place. Not a beginner tool: it needs tmux, uv and Python.",
   "setup": [

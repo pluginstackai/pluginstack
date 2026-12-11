@@ -10,6 +10,11 @@
   "url": "https://github.com/D4Vinci/Scrapling",
   "maker": "Karim Shoair (D4Vinci)",
   "updated": "2026-11-04",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Scrapling MCP Server: Web Scraping Tools for AI Agents",
+    "description": "The MCP server built into the Scrapling Python scraping library: one-shot fetch tools plus browser sessions for clicks, screenshots and CSS extraction."
+  },
   "what": "The MCP server built into Scrapling, an open-source Python web scraping library. It gives an AI agent one-shot tools that fetch a single URL over HTTP or in a browser, and session tools that keep a browser tab open for clicks, screenshots, CSS-selector extraction and network-request history. Browser tools block known ad and tracker domains, and the server strips hidden page content (hidden elements, zero-width characters, HTML comments) that could carry prompt-injection text. Scrapling also has stealth features meant to get past anti-bot checks; its README says to follow scraping and privacy laws and to respect each site's terms of service and robots.txt. BSD-3-Clause licensed.",
   "who": "People who want Claude, Cursor or another MCP client to read and extract data from web pages, including JavaScript-heavy ones, running on their own machine instead of a paid scraping API.",
   "setup": [

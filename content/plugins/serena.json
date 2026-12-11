@@ -10,6 +10,11 @@
   "url": "https://github.com/oraios/serena",
   "maker": "Oraios AI",
   "updated": "2026-10-21",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Serena: IDE-Style Code Tools MCP Server for Agents",
+    "description": "Serena is an MCP server with symbol-level tools for coding agents: find references, rename across files, read diagnostics. Uses language servers."
+  },
   "what": "An MCP server that gives coding agents IDE-style tools: find a symbol, list references, rename across files, replace a function body and read diagnostics, working at the symbol level instead of with line numbers and text search. It uses language servers (free and open source, 40+ languages) by default, or an optional paid JetBrains plugin. It also has a project memory system and a local web dashboard. Serena v2.1.0 was released on 2026-10-19. The Serena application is GPL-3.0-or-later; its SolidLSP component is MIT.",
   "who": "Developers using Claude Code, Codex, Cursor or another MCP client on larger codebases, where cross-file renames and reference lookups by text search get slow or error-prone.",
   "setup": [

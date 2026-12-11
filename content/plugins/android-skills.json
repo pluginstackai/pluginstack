@@ -10,6 +10,11 @@
   "url": "https://github.com/android/skills",
   "maker": "Google (Android)",
   "updated": "2026-10-21",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Android Skills: Google's Agent Skills for Android Devs",
+    "description": "Google's official Agent Skills for Android: Compose migration, AGP 9 upgrade, Navigation 3, edge-to-edge, R8 and ANR fixes. How to install them."
+  },
   "what": "Google's official Agent Skills for Android development: SKILL.md instructions that ground coding agents in current Android guidance for tasks where Google's evaluations show LLMs underperform. Examples include migrating XML views to Jetpack Compose, upgrading to AGP 9, setting up Navigation 3, making an app edge-to-edge, auditing R8 configuration and fixing ANRs. They follow the open Agent Skills standard, so they work with Claude Code, Codex, Gemini/Antigravity and other agents that support skills. Apache-2.0.",
   "who": "Android developers using an AI coding agent who want it to follow Google's current recommended patterns instead of outdated ones.",
   "setup": [

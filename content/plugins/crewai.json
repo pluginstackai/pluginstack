@@ -10,6 +10,11 @@
   "url": "https://github.com/crewAIInc/crewAI",
   "maker": "CrewAI",
   "updated": "2026-10-17",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "CrewAI: Python Multi-Agent Framework, Install & Setup",
+    "description": "CrewAI is a Python framework for multi-agent automation: crews of role-based agents and event-driven Flows. How the CLI scaffolds a project, and setup."
+  },
   "demo": {
     "youtubeId": "-kSOTtYzgEw",
     "title": "Getting Started with CrewAI Open Source",

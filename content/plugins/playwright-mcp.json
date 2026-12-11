@@ -10,6 +10,11 @@
   "url": "https://github.com/microsoft/playwright-mcp",
   "maker": "Microsoft",
   "updated": "2026-11-20",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Playwright MCP: Setup for Claude Code, Cursor & VS Code",
+    "description": "Microsoft's Playwright MCP server gives your agent a real browser using accessibility snapshots, not screenshots. Install with npx @playwright/mcp@latest."
+  },
   "demo": {
     "youtubeId": "IixdI2bTR1g",
     "title": "Let AI Explore Your Site & Write Tests with Playwright MCP!",

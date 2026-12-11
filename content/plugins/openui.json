@@ -12,6 +12,11 @@
   "url": "https://github.com/thesysdev/openui",
   "maker": "Thesys",
   "updated": "2026-12-09",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "OpenUI: Generative UI Framework for AI Apps (Setup)",
+    "description": "OpenUI is an open-source generative UI framework: your AI app replies with charts, tables and forms from components you allow. Renderers for React and Vue."
+  },
   "what": "An open-source framework for generative UI: instead of answering only in text, your AI app can reply with charts, tables, forms and other components that render as the model streams. You choose which components the model may use, OpenUI generates the prompt instructions from that library, and a renderer for React, Vue, Svelte, Angular, SwiftUI or Jetpack Compose draws the output. A channels package turns the same output into native interactive messages for Slack, Microsoft Teams, Discord, Telegram and WhatsApp, and there are integrations for LangChain/LangGraph and assistant-ui. MIT licensed.",
   "who": "Developers building chat assistants, copilots or agent apps who want answers to show up as real interface components rather than markdown.",
   "setup": [

@@ -10,6 +10,11 @@
   "url": "https://github.com/mastra-ai/mastra",
   "maker": "Mastra",
   "updated": "2026-10-17",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Mastra: TypeScript AI Agent Framework, Install & Setup",
+    "description": "Mastra is a TypeScript framework for AI apps and agents: model routing across 40+ providers, workflows, memory and RAG, MCP, evals and a local Studio UI."
+  },
   "demo": {
     "youtubeId": "NosES9aJxCc",
     "title": "Mastra Product Walkthrough 2026 - Build and Operate Agents in TypeScript",

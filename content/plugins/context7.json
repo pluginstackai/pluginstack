@@ -9,6 +9,11 @@
   "url": "https://github.com/upstash/context7",
   "maker": "Upstash",
   "updated": "2026-10-15",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Context7 MCP: Up-to-Date Docs for Claude Code & Cursor",
+    "description": "Context7 from Upstash pulls current, version-specific library docs into your prompt so the AI stops using outdated APIs. Setup for Claude Code and Cursor."
+  },
   "what": "Pulls up-to-date, version-specific library documentation and code examples into your prompt, so the AI stops relying on outdated training data or made-up APIs.",
   "who": "Anyone coding with AI on fast-moving frameworks (Next.js, React, Supabase, etc.).",
   "setup": [

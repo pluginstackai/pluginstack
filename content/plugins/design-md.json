@@ -11,6 +11,11 @@
   "url": "https://github.com/google-labs-code/design.md",
   "maker": "Google Labs",
   "updated": "2026-11-25",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "DESIGN.md: Google Labs' Design File Format for AI Agents",
+    "description": "DESIGN.md describes your app's look to coding agents: exact colors, fonts and spacing in YAML, plus plain-English reasons. Includes a free checker CLI."
+  },
   "what": "A file format from Google Labs for describing your app's look to coding agents. A DESIGN.md file puts exact design values (colors, fonts, spacing, rounded corners, components) in a YAML block at the top, and plain-English reasons for them in the Markdown below, so the agent knows both what to use and why. A free command-line tool checks the file against the spec (including color contrast for accessibility), compares two versions, and exports the values to Tailwind or W3C design token formats. The format is labeled alpha and may change. Apache-2.0 licensed.",
   "who": "Anyone who wants Claude Code, Cursor, Codex or another agent to stop guessing colors and fonts and build screens that match one consistent design.",
   "setup": [

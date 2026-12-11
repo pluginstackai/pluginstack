@@ -11,6 +11,11 @@
   "url": "https://github.com/vercel-labs/agent-browser",
   "maker": "Vercel Labs",
   "updated": "2026-11-11",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "agent-browser: Browser Automation CLI & MCP for AI Agents",
+    "description": "Vercel Labs' agent-browser lets an AI agent drive a real browser with short commands and compact page snapshots. Setup for Claude Code, Cursor and VS Code."
+  },
   "what": "A browser automation CLI from Vercel Labs, built for AI agents. The agent drives a real browser one short shell command at a time: snapshot returns the page as compact text with a ref such as @e1 for each element, the agent clicks or fills a ref, then takes a new snapshot to check the result. The browser stays open between commands. It uses Chrome for Testing by default and can also attach to a Chrome you already have running. It ships version-matched skills for agents, and agent-browser mcp runs it as an MCP server over stdio. Native binaries for macOS, Linux and Windows. Apache-2.0 licensed.",
   "who": "People who want Claude Code, Codex, Cursor or another agent to open pages, fill forms, take screenshots and check their own web app, either through shell commands or as an MCP server.",
   "setup": [

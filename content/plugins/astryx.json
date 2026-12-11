@@ -11,6 +11,11 @@
   "url": "https://github.com/meta/astryx",
   "maker": "Meta",
   "updated": "2026-12-02",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Astryx: Meta's React Design System for Coding Agents",
+    "description": "Astryx is Meta's open-source React design system built so people and coding agents share components, docs and a CLI. What it includes and how to set it up."
+  },
   "what": "An open-source React design system from Meta, built so people and coding agents use the same components, docs and command-line tool. It includes ready-made accessible components, themes, dark mode and page templates. Its CLI looks up component docs, scaffolds pages from templates and adds themes, and its init command writes a short Astryx guide into your project's AGENTS.md so your agent builds with Astryx instead of guessing. Styles come as plain CSS imports, so no build plugin is needed, and you can still override them with Tailwind or your own CSS. Needs React 19 or later. Labeled beta. MIT licensed.",
   "who": "People building a React app with Claude Code, Cursor, Codex or another agent who want it to use one consistent set of components instead of inventing new UI on every page.",
   "setup": [

@@ -9,6 +9,11 @@
   "url": "https://github.com/supabase-community/supabase-mcp",
   "maker": "Supabase",
   "updated": "2026-10-15",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Supabase MCP Server: Setup for Claude Code, Cursor, VS Code",
+    "description": "Supabase's MCP server connects AI assistants to your Supabase projects to manage tables, fetch config and query data. Hosted at mcp.supabase.com/mcp."
+  },
   "demo": {
     "youtubeId": "rs3EQIOM-wo",
     "title": "Supabase Remote MCP Server Makes It Easier Than Ever to Build Your Apps With AI",

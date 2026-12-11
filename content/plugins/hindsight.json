@@ -11,6 +11,11 @@
   "url": "https://github.com/hindsightai/hindsight",
   "maker": "Hindsight AI (formerly Vectorize)",
   "updated": "2026-12-09",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Hindsight: Long-Term Memory & MCP Server for AI Agents",
+    "description": "Open-source memory for AI agents with retain, recall and reflect. Every Hindsight server has a built-in MCP server, one endpoint per memory bank."
+  },
   "what": "An open-source long-term memory system for AI agents. Your agent stores what it learns (retain), looks it up later (recall) and asks Hindsight to reason over what it has stored (reflect), with memories kept in separate banks. Every Hindsight server includes a built-in MCP server, one endpoint per memory bank, so MCP clients get retain, recall and reflect as tools, plus tools for managing memories. There are Python, Node.js and Go clients, a CLI, and a one-command installer that gives coding agents such as Claude Code, Codex CLI, Cursor CLI, GitHub Copilot CLI and opencode a per-repo memory. It needs an LLM to run: hosted providers such as OpenAI, Anthropic and Gemini, or local ones such as Ollama and LM Studio. MIT licensed.",
   "who": "People building agents, or using coding agents every day, who want them to remember project decisions and past work between sessions instead of starting from zero each time.",
   "setup": [

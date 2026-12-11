@@ -9,6 +9,11 @@
   "url": "https://developers.figma.com/docs/figma-mcp-server/",
   "maker": "Figma",
   "updated": "2026-11-24",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Figma MCP Server: Setup for Claude Code, Cursor & VS Code",
+    "description": "Bring Figma design context into your AI coding tool so it generates code that matches your designs. Remote server at mcp.figma.com/mcp. Setup and prompts."
+  },
   "demo": {
     "youtubeId": "brTAdHVCwSw",
     "title": "Getting started with the Figma MCP server",

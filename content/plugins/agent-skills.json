@@ -10,6 +10,11 @@
   "url": "https://github.com/anthropics/skills",
   "maker": "Anthropic",
   "updated": "2026-10-17",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Anthropic Agent Skills: SKILL.md Repo & How to Use It",
+    "description": "Anthropic's public Agent Skills repo: SKILL.md folders Claude loads when a task needs them, plus example skills, a template and the spec. How to use them."
+  },
   "demo": {
     "youtubeId": "bjdBVZa66oU",
     "title": "What are skills?",

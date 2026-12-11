@@ -11,6 +11,11 @@
   "url": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
   "maker": "Microsoft",
   "updated": "2026-11-25",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "MarkItDown MCP Server: Convert Files to Markdown for AI",
+    "description": "Microsoft's MCP server for MarkItDown. One tool, convert_to_markdown, turns PDF, Word, PowerPoint, Excel, HTML and more into Markdown. Setup steps."
+  },
   "what": "Microsoft's MCP server for MarkItDown, the open-source tool that turns files into Markdown an AI model can read easily. It has one tool, convert_to_markdown, which takes an http:, https:, file: or data: address. MarkItDown handles PDF, Word, PowerPoint, Excel, HTML, CSV, JSON and XML files, ZIP files (it goes through what's inside), EPUBs and YouTube links. It runs on your machine over stdio by default, or over Streamable HTTP and SSE on localhost. MIT licensed.",
   "who": "People who want Claude, Cursor or another agent to read a PDF, slide deck or spreadsheet as clean text. Microsoft says it is meant for local use with agents you trust: it has no sign-in, and the tool can read any file your user account can read.",
   "setup": [

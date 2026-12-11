@@ -10,6 +10,11 @@
   "url": "https://github.com/openai/codex",
   "maker": "OpenAI",
   "updated": "2026-11-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Codex CLI: Install OpenAI's Coding Agent & Add MCP",
+    "description": "OpenAI's open-source coding agent for your terminal: reads and edits code, runs commands, connects to MCP servers. How to install it and get started."
+  },
   "demo": {
     "youtubeId": "PUBc2G0Tj5E",
     "title": "Meet the New Codex CLI",

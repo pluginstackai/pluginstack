@@ -11,6 +11,11 @@
   "url": "https://github.com/alibaba/open-code-review",
   "maker": "Alibaba",
   "updated": "2026-11-18",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Open Code Review (ocr): Alibaba's AI Code Review CLI",
+    "description": "Open Code Review is Alibaba's open-source AI code review CLI. It reads your Git changes, matches review rules to each file and writes line-level comments."
+  },
   "what": "An AI code review command-line tool (ocr) that started as Alibaba's internal review assistant and is now open source. It reads your Git changes, decides which files need review, groups related files, matches review rules to each file and sends them to a language model with tools to read files and search the codebase. The result is review comments tied to exact lines. Besides reviewing changes, ocr scan reviews whole files or folders, which helps when auditing unfamiliar code. You can bring your own model provider, or use delegation mode, where your coding agent does the review with its own model while ocr handles file selection and rules. It ships skills and plugins for Claude Code, Codex, Cursor, Copilot CLI and other agents, plus CI options for GitHub Actions and GitLab CI. Apache-2.0 licensed.",
   "who": "Developers and small teams who want an automated review of their changes before they merge, either from the terminal, inside their coding agent or in CI.",
   "setup": [

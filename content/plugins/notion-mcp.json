@@ -9,6 +9,11 @@
   "url": "https://developers.notion.com/docs/get-started-with-mcp",
   "maker": "Notion",
   "updated": "2026-10-15",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Notion MCP Server: Setup for Claude Code, Cursor & VS Code",
+    "description": "Notion's hosted MCP server lets AI tools search, read, create and update the pages and databases you can access. Hosted at mcp.notion.com/mcp. Setup steps."
+  },
   "what": "Notion's hosted MCP server that lets AI tools search, read, create and update pages and databases you have access to in your Notion workspace.",
   "who": "Anyone keeping specs, notes or task lists in Notion who wants the AI to use them.",
   "setup": [

@@ -10,6 +10,11 @@
   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
   "maker": "Model Context Protocol",
   "updated": "2026-10-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Sequential Thinking MCP Server: Setup & How It Works",
+    "description": "Official MCP reference server with one tool, sequential_thinking, for working through a problem in numbered steps with revisions and branches. Node 24+."
+  },
   "what": "An official MCP reference server with one tool, sequential_thinking, that lets the model work through a problem as numbered steps. It can revise earlier steps, branch into alternatives and change how many steps it plans as it goes. Version 2.0.0 (19 Oct 2026) needs Node 24 or later.",
   "who": "People who want the agent to plan out a tricky design or debugging task step by step before it acts.",
   "setup": [

@@ -9,6 +9,11 @@
   "url": "https://github.com/getsentry/sentry-mcp",
   "maker": "Sentry",
   "updated": "2026-11-25",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Sentry MCP Server: Setup for Claude Code, Cursor & VS Code",
+    "description": "Sentry's official remote MCP server lets your AI look up Sentry issues, errors and traces and help debug them. Hosted at mcp.sentry.dev/mcp. Setup steps."
+  },
   "demo": {
     "youtubeId": "-GMmoXbU004",
     "title": "Configuring and Using the Sentry MCP Server",

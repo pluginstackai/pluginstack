@@ -11,6 +11,11 @@
   "url": "https://github.com/obsidianmd/obsidian-skills",
   "maker": "Obsidian",
   "updated": "2026-12-02",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Obsidian Skills: Agent Skills for Vaults & Markdown",
+    "description": "Agent skills from the Obsidian team covering Obsidian Flavored Markdown, Bases, JSON Canvas and the Obsidian CLI, so your agent can work with your vault."
+  },
   "what": "Agent skills from the Obsidian team that teach your coding agent Obsidian's own file formats and tools. They cover Obsidian Flavored Markdown (wikilinks, embeds, callouts, properties), Bases (.base files with views, filters and formulas), JSON Canvas (.canvas files), the Obsidian CLI for working with a vault from the terminal, Obsidian Headless for Sync and Publish without the desktop app, Defuddle for turning web pages into clean Markdown, and Knap for filling Markdown templates from JSON or CSV. The skills follow the open Agent Skills format, so they work in Claude Code, Codex, Cursor, OpenCode, GitHub Copilot and other agents that read skills. MIT licensed.",
   "who": "Obsidian users who want Claude Code, Codex or another agent to write notes, Bases and Canvas files that open correctly in Obsidian instead of plain Markdown that breaks Obsidian's syntax.",
   "setup": [

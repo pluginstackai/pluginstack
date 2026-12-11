@@ -11,6 +11,11 @@
   "url": "https://github.com/openai/codex-security",
   "maker": "OpenAI",
   "updated": "2026-11-11",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Codex Security: Scan & Patch Vulnerabilities with Codex",
+    "description": "OpenAI's open-source tool that scans a repo, paths or a diff for vulnerabilities, tries to validate each finding, and can draft a patch. Setup and reports."
+  },
   "what": "OpenAI's open-source tool for finding and fixing security vulnerabilities with Codex. It scans a repository, selected paths or a diff for vulnerabilities, tries to validate each candidate finding against the source, and can generate a patch and later check whether a fix worked. Each scan saves a Markdown report with source evidence and coverage limits. It also drafts SECURITY.md policies, saves threat models, exports SARIF, JSON and CSV, and can send findings to Linear, Jira or GitHub. You can use it as a plugin inside Codex, as the cs command-line tool, from a TypeScript SDK or in a GitHub Action. Apache-2.0 licensed.",
   "who": "Developers and small teams who want an AI security review of their code with evidence for each finding, either inside Codex or as a scheduled scan in CI.",
   "setup": [

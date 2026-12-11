@@ -10,6 +10,11 @@
   "url": "https://github.com/ahujasid/mcp-for-blender",
   "maker": "ahujasid (community project)",
   "updated": "2026-10-17",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Blender MCP: Connect an AI Assistant to Blender (Setup)",
+    "description": "A community plugin (not made by Blender) that connects Blender to an AI through MCP: create and edit objects, materials and scenes, plus Poly Haven assets."
+  },
   "demo": {
     "youtubeId": "DqgKuLYUv00",
     "title": "Blender MCP Demo: AI Prompting a dragon in a dungeon",

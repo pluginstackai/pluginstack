@@ -10,6 +10,11 @@
   "url": "https://github.com/apify/apify-mcp-server",
   "maker": "Apify",
   "updated": "2026-11-10",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Apify MCP Server: Setup for Claude Code, Cursor & VS Code",
+    "description": "Apify's official MCP server lets your agent search Apify Store and run ready-made scrapers (Actors). Hosted at mcp.apify.com with OAuth. Setup for 4 apps."
+  },
   "affiliate": {
     "url": "https://www.apify.com?fpr=ji7hxj",
     "cta": "Try Apify",

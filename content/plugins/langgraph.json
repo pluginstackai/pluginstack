@@ -10,6 +10,11 @@
   "url": "https://github.com/langchain-ai/langgraph",
   "maker": "LangChain",
   "updated": "2026-10-17",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "LangGraph: Build Stateful AI Agents, Install & Setup",
+    "description": "LangGraph is a low-level framework for long-running, stateful agents as graphs: durable execution, human-in-the-loop and memory. Works with LangChain."
+  },
   "what": "A low-level framework for building long-running, stateful agents as graphs. It provides durable execution (agents resume after failures), human-in-the-loop interrupts and short- and long-term memory. It works on its own or with LangChain and LangSmith. A JS version (LangGraph.js) is also available. MIT licensed.",
   "who": "Developers who need fine control over agent steps and state, beyond a simple tool-calling loop.",
   "setup": [

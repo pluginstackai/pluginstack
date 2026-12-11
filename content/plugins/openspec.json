@@ -11,6 +11,11 @@
   "url": "https://github.com/Fission-AI/OpenSpec",
   "maker": "Fission AI",
   "updated": "2026-11-25",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "OpenSpec: Spec-Driven Development for AI Coding Agents",
+    "description": "OpenSpec is a lightweight spec-driven workflow: agree on a proposal, requirements and tasks in Markdown before code is written, then archive the change."
+  },
   "what": "A lightweight spec-driven development tool for AI coding assistants. Before any code is written, you and the agent agree on a change in plain Markdown: each change gets its own folder with a proposal, requirements with example scenarios, a design note and a task list. Then the agent works through the tasks and the finished change is archived into your project's specs. It installs as skills for the tools you pick (Claude Code, Cursor, Codex and many others) and you can update any file at any time, with no fixed phases. MIT licensed.",
   "who": "People who build with an AI agent and want it to plan a feature in writing and get their OK before it starts coding, without a heavy process.",
   "setup": [

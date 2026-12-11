@@ -12,6 +12,11 @@
   "url": "https://github.com/ag-ui-protocol/ag-ui",
   "maker": "AG-UI open-source project",
   "updated": "2026-11-18",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "AG-UI Protocol: Connect AI Agents to Your App's UI",
+    "description": "AG-UI is an open protocol that streams an agent's text, tool calls and state updates to your app. How it fits next to MCP and A2A, and how to start."
+  },
   "what": "An open, event-based protocol for connecting AI agents to the apps people use. Instead of custom wiring for every framework, the agent streams typed events (text as it is written, tool calls, shared state updates, pauses for a human) over one stream, and any AG-UI client can show them. It sits next to MCP (which gives agents tools) and A2A (agent to agent): AG-UI is the agent-to-user part. Version 1.0 has a stable specification, with TypeScript, Python and .NET SDKs, and integrations for frameworks such as LangChain, CrewAI, Mastra, Pydantic AI, Google ADK and the Claude Agent SDK. CopilotKit is one of the frontend clients. MIT licensed.",
   "who": "Developers building their own AI agent who want to put it in a web app, mobile app or chat tool without writing a custom streaming layer for each one.",
   "setup": [

@@ -11,6 +11,11 @@
   "url": "https://github.com/GoogleChrome/modern-web-guidance",
   "maker": "Google Chrome",
   "updated": "2026-11-18",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Modern Web Guidance: Chrome Team Agent Skills for the Web",
+    "description": "Agent skills from the Chrome team that steer coding agents to modern web features: container queries, view transitions, popovers, anchor positioning."
+  },
   "what": "A set of agent skills from the Chrome team that gives coding agents current guidance on the modern web platform: CSS layout (container queries, subgrid), view transitions and animations, popovers, dialogs and anchor positioning, form validation, performance, accessibility and the browser's built-in AI APIs, together with browser compatibility data. The goal is to steer agents away from legacy patterns and heavy polyfills toward native browser features. When a task needs it, the agent searches the guides with a small CLI and pulls only the matching guide into its context. The search runs locally, with no API key. A second skill pack covers Chrome extensions (Manifest V3, extension APIs, Chrome Web Store publishing). The project is stewarded by the Google Chrome, Microsoft Edge, Mozilla Firefox and MDN teams. Code is Apache-2.0; guide content is CC BY 4.0.",
   "who": "Developers who build websites or web apps with Claude Code, Codex, Copilot, Cursor or another skills-capable agent and want front-end code that uses current browser features instead of older workarounds.",
   "setup": [

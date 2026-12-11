@@ -9,6 +9,11 @@
   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
   "maker": "Model Context Protocol",
   "updated": "2026-10-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Filesystem MCP Server: Setup for Claude Code & Cursor",
+    "description": "Reference MCP server that lets an AI read, write, edit, move and search files, limited to the folders you pass it. Install with npx, add to your client."
+  },
   "what": "Reference MCP server that lets an AI read, write, edit, move and search files and directories, restricted to the folders you pass it. Version 2.0.1 (25 Oct 2026) includes security fixes for how it checks paths.",
   "who": "People who want Claude Desktop or another chat app to work with files on their computer.",
   "setup": [

@@ -11,6 +11,11 @@
   "url": "https://github.com/pingdotgg/t3code",
   "maker": "T3 Tools Inc.",
   "updated": "2026-11-04",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "T3 Code: Run Claude Code, Codex & Other Agents in One App",
+    "description": "T3 Code is an open-source desktop, web and mobile app for running the coding agents already on your computer, like Claude Code and Codex. Very early."
+  },
   "what": "An open-source app for running and watching the coding agents already set up on your computer, from a desktop app, a web app or iOS and Android apps. It drives Claude Code, Codex, Cursor CLI, Grok Build, OpenCode, Google Antigravity and fx using the subscriptions you already have. The README says nothing is being sold, and warns: \"We are very very early in this project. Expect bugs.\" MIT licensed.",
   "who": "People who already use Claude Code, Codex or another CLI agent and want a graphical app to manage sessions, or to check on and steer them from a phone.",
   "setup": [

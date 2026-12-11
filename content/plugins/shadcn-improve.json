@@ -10,6 +10,11 @@
   "url": "https://github.com/shadcn/improve",
   "maker": "shadcn",
   "updated": "2026-11-11",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "improve Skill: Audit Your Codebase & Plan Fixes",
+    "description": "An agent skill by shadcn that audits a codebase and writes implementation plans for other agents to carry out. What it checks and how to install it."
+  },
   "what": "An agent skill by shadcn that audits a codebase and writes implementation plans for other agents to carry out. The idea is to use your most capable model for understanding the code and deciding what's worth doing, and hand the actual changes to cheaper models. It maps the repo, runs parallel sub-agents across categories such as correctness, security, performance, tests, tech debt and docs, re-checks each cited location to drop false positives, and shows a findings table ranked by impact and effort. You pick which findings become plans: self-contained markdown files in plans/ with exact steps, verification commands and stop conditions. Its README says the skill never edits source code itself. MIT licensed.",
   "who": "People using Claude Code, Codex, Cursor or another skills-capable agent who want a prioritized list of what to fix in a repo, written up so a cheaper model (or a person) can do the work.",
   "setup": [

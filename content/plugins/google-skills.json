@@ -11,6 +11,11 @@
   "url": "https://github.com/google/skills",
   "maker": "Google",
   "updated": "2026-11-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Google Agent Skills: Official Skills for Google Cloud",
+    "description": "Google's official Agent Skills repo, mostly Google Cloud: Cloud Run, GKE, BigQuery, Firebase, Gemini APIs and more. A Skill Finder loads the right one."
+  },
   "what": "Google's official repository of Agent Skills for its products and technologies, mostly Google Cloud. Skills cover topics such as Cloud Run, GKE, BigQuery, Cloud SQL, Spanner, Firebase, Gemini APIs, IAM, Cloud Logging and Monitoring, Google Ads and Google Analytics APIs, plus Well-Architected Framework reviews. A Google Skill Finder skill loads the matching skill from Google's catalog only when a request needs it. The repo also bundles Google product plugins (skills plus MCP servers) for Claude Code and Codex. Skills use the open Agent Skills format. Apache-2.0 licensed.",
   "who": "Developers who use Claude Code, Codex, Cursor, Gemini CLI or another skills-capable agent to build on Google Cloud or other Google APIs, and want the agent to follow Google's own guidance.",
   "setup": [

@@ -11,6 +11,11 @@
   "url": "https://kilo.ai",
   "maker": "Kilo Code",
   "updated": "2026-10-17",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Kilo Code: Install the Open-Source AI Coding Agent",
+    "description": "Kilo Code is an open-source AI coding agent for VS Code, JetBrains and the terminal. With a Kilo account you can pick from 500+ models. How to install it."
+  },
   "demo": {
     "youtubeId": "_4H1D1OBLgY",
     "title": "Kilo VS Code Rebuild Explained: Faster Agents, Better Diffs, More Kilo Speed",

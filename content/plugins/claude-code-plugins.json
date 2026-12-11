@@ -10,6 +10,11 @@
   "url": "https://github.com/anthropics/claude-plugins-official",
   "maker": "Anthropic",
   "updated": "2026-10-21",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Claude Code Plugins: The Official Marketplace & Install",
+    "description": "Anthropic's official Claude Code plugin marketplace. Plugins bundle skills, subagents, hooks and MCP or LSP servers. What's in it and how to install one."
+  },
   "what": "Anthropic's official plugin marketplace for Claude Code. A plugin bundles skills, subagents, hooks and MCP or LSP servers so you install them in one step. It lists plugins Anthropic maintains (such as commit-commands, code-review, feature-dev and the language-server plugins) alongside plugins from partners and other authors. Claude Code adds this marketplace for you the first time you start an interactive terminal session. The repo is Apache-2.0; each plugin has its own license.",
   "who": "Claude Code users who want ready-made workflows or official service integrations without wiring up each skill and MCP server by hand.",
   "setup": [

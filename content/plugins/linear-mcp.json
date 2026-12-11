@@ -9,6 +9,11 @@
   "url": "https://linear.app/docs/mcp",
   "maker": "Linear",
   "updated": "2026-10-15",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Linear MCP Server: Setup for Claude Code, Cursor & VS Code",
+    "description": "Linear's official MCP server lets your AI tool find, create and update issues, projects and comments. Hosted at mcp.linear.app/mcp. Setup for four clients."
+  },
   "what": "Linear's official MCP server for finding, creating and updating issues, projects and comments from your AI tool.",
   "who": "Teams and solo builders tracking work in Linear.",
   "setup": [

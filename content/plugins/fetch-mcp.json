@@ -9,6 +9,11 @@
   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
   "maker": "Model Context Protocol",
   "updated": "2026-10-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "Fetch MCP Server: Setup for Claude Code, Cursor & VS Code",
+    "description": "Official MCP reference server with one fetch tool that turns a web page into markdown. Blocks private addresses by default. Install: uvx mcp-server-fetch"
+  },
   "what": "One of the official MCP reference servers. It gives the agent a single fetch tool that downloads a web page and converts the HTML to markdown, and it can read long pages in chunks. By default it refuses private, loopback and other non-public addresses (checking every redirect) and follows robots.txt for requests the model makes. Version 2026.10.24 (25 Oct 2026) includes security fixes to those checks.",
   "who": "Anyone who wants their agent to read a docs page, changelog or article by URL without a full browser.",
   "setup": [

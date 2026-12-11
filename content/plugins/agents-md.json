@@ -10,6 +10,11 @@
   "url": "https://agents.md",
   "maker": "Agentic AI Foundation (Linux Foundation)",
   "updated": "2026-10-27",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "AGENTS.md: What It Is & How to Write One",
+    "description": "AGENTS.md is an open format for giving coding agents project instructions, read by Codex, Cursor, OpenCode, Aider and more. What goes in it and setup."
+  },
   "what": "A simple open format for giving coding agents project instructions: one AGENTS.md markdown file in your repo with setup commands, test steps and code style. It is now stewarded by the Agentic AI Foundation under the Linux Foundation, and the agents.md site lists many tools that read it, including Codex, Cursor, goose, OpenCode, Aider, Zed, Kilo Code and GitHub Copilot's coding agent. The site and repo are MIT licensed. Claude Code reads it too when a project has no CLAUDE.md.",
   "who": "Anyone who uses more than one coding agent and wants a single instructions file they all understand.",
   "setup": [

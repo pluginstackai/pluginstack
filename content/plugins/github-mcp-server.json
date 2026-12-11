@@ -10,6 +10,11 @@
   "url": "https://github.com/github/github-mcp-server",
   "maker": "GitHub",
   "updated": "2026-11-20",
+  "modified": "2026-12-10",
+  "seo": {
+    "title": "GitHub MCP Server: Setup & What It Can Do for Your Agent",
+    "description": "GitHub's official MCP server lets AI tools read repos and code, manage issues and pull requests, check Actions runs and review security findings."
+  },
   "demo": {
     "youtubeId": "LwqUp4Dc1mQ",
     "title": "Extending AI Agents: A live demo of the GitHub MCP Server",
