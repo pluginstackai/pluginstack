@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { site } from '../lib/data';
 import { plugins, getCategories, latest, PAGE_UPDATED } from '../lib/seo';
 import { GUIDES, guidePath } from '../lib/guides';
+import { HUB_PAGES } from '../lib/hubs';
 export const dynamic = 'force-static';
 // Public, indexable pages only (no /api/*). URLs match what pages serve with 200 (trailing slash).
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...all.map(p => ({ url: `${site.url}/plugins/${p.slug}/`, lastModified: d(p.modified ?? p.updated) })),
     { url: `${site.url}/guides/`, lastModified: d(GUIDES.map(g => g.modified ?? g.updated).sort().pop()) },
     ...GUIDES.map(g => ({ url: `${site.url}${guidePath(g.slug)}`, lastModified: d(g.modified ?? g.updated) })),
+    ...HUB_PAGES.map(h => ({ url: `${site.url}${h.path}`, lastModified: d(h.updated) })),
     ...Object.entries(PAGE_UPDATED).map(([path, date]) => ({ url: `${site.url}${path}`, lastModified: d(date) })),
   ];
 }

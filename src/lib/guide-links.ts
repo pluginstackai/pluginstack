@@ -72,6 +72,11 @@ export const GUIDE_TOPICS: Record<string, GuideTopic> = {
   'brave-search-mcp-server-setup': { role: 'setup', tags: ['mcp'], relatedGuides: ['add-mcp-server-to-cursor', 'add-mcp-server-to-codex-config-toml', 'reduce-mcp-context-claude-code', 'exa-mcp-server-setup'] },
   'reduce-mcp-context-claude-code': { role: 'fix', tags: ['mcp', 'client:claude-code'], relatedGuides: ['best-mcp-servers-for-claude-code', 'github-mcp-server-setup', 'brave-search-mcp-server-setup', 'fix-mcp-error-32001-request-timed-out'] },
   'fix-mcp-error-32602-invalid-params': { role: 'fix', tags: ['mcp-dev'], relatedGuides: ['fix-mcp-error-32000-connection-closed', 'fix-mcp-error-32001-request-timed-out', 'how-to-use-mcp-inspector', 'reduce-mcp-context-claude-code'] },
+  // 2026-12-10: first comparison page (attaches to the Codex CLI and Claude Code listings through their client tags) and three tool tutorials (own listings via `related`).
+  'codex-cli-vs-claude-code': { role: 'explainer', tags: ['client:codex', 'client:claude-code'], relatedGuides: ['codex-cli-install', 'best-mcp-servers-for-claude-code', 'add-mcp-server-to-codex-config-toml', 'cursor-rules-vs-agents-md'] },
+  'vercel-ai-sdk-tutorial': { role: 'setup', tags: ['agent-framework'], relatedGuides: ['openai-agents-sdk-python-tutorial', 'context7-mcp-setup', 'how-to-use-mcp-inspector'] },
+  'dyad-tutorial': { role: 'setup', tags: ['vibe-coding'], relatedGuides: ['kilo-code-setup', 'cline-setup', 'opencode-setup'] },
+  'kilo-code-setup': { role: 'setup', tags: ['coding-agent'], relatedGuides: ['cline-setup', 'opencode-setup', 'codex-cli-vs-claude-code', 'fix-mcp-error-32001-request-timed-out'] },
   'free-ai-courses': { role: 'learn', tags: ['learn'], relatedGuides: ['best-mcp-servers-for-claude-code', 'add-mcp-server-to-cursor', 'how-to-create-agent-skills'] },
 };
 
