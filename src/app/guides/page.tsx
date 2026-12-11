@@ -3,6 +3,7 @@ import { site } from '../../lib/data';
 import { GUIDES, guidePath, getGuide } from '../../lib/guides';
 import { pageMeta, breadcrumbLd, absUrl, WEBSITE_ID } from '../../lib/seo';
 import JsonLd from '../../components/JsonLd';
+import { MCP_ERRORS_HUB, COMPARISONS, guideBySlug } from '../../lib/hubs';
 const TITLE = 'Coding agent tutorials: set up Claude Code, Cursor, Codex and VS Code';
 const H1 = 'Coding agent tutorials and setup guides';
 export const metadata = pageMeta({ title: TITLE, description: `Free, step-by-step coding agent tutorials checked against the official docs: add MCP servers, skills and rules to Claude Code, Cursor, Codex and VS Code, and fix common errors.`, path: '/guides/' });
@@ -33,6 +34,17 @@ export default function Guides() {
       <ul className="space-y-2">{START_HERE.map(({ slug, why }) => { const g = getGuide(slug); if (!g) throw new Error(`guides index: unknown START_HERE guide "${slug}"`); return (
         <li key={slug}><Link href={guidePath(slug)} className="link font-medium">{g.h1}</Link><span className="text-sm text-slate-600 dark:text-slate-400"> · {why}</span></li>); })}</ul>
     </section>
+    <div className="grid gap-4 sm:grid-cols-2 mb-10">
+      <section aria-labelledby="fix-an-error" className="card">
+        <h2 id="fix-an-error" className="text-xl font-semibold mb-2">Fix an error</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Seeing &quot;Connection closed&quot;, &quot;Request timed out&quot;, &quot;Invalid params&quot; or &quot;spawn npx ENOENT&quot;? Look it up and get the first fix.</p>
+        <p className="mt-3"><Link href={MCP_ERRORS_HUB.path} className="link font-medium">{MCP_ERRORS_HUB.h1}</Link></p>
+      </section>
+      <section aria-labelledby="comparisons" className="card">
+        <h2 id="comparisons" className="text-xl font-semibold mb-2">Comparisons</h2>
+        <ul className="space-y-2">{COMPARISONS.map(slug => <li key={slug}><Link href={guidePath(slug)} className="link font-medium">{guideBySlug(slug).h1}</Link></li>)}</ul>
+      </section>
+    </div>
     <h2 className="text-2xl font-semibold mb-4">All guides</h2>
     <ul className="grid gap-4 sm:grid-cols-2">{GUIDES.map(g => (
       <li key={g.slug} className="min-w-0"><Link href={guidePath(g.slug)} className="card block h-full transition hover:-translate-y-0.5 hover:shadow-md hover:border-coral-dark dark:hover:border-coral">

@@ -5,6 +5,7 @@ import { site } from '../../../lib/data';
 import { GUIDES, getGuide, guidePath } from '../../../lib/guides';
 import { pageMeta, breadcrumbLd, absUrl, WEBSITE_ID, ORG_ID, plugins } from '../../../lib/seo';
 import GuideBody from '../../../components/GuideBody';
+import { MCP_ERRORS, MCP_ERRORS_HUB } from '../../../lib/hubs';
 import JsonLd from '../../../components/JsonLd';
 import PluginGrid from '../../../components/PluginGrid';
 import GuideLinks from '../../../components/GuideLinks';
@@ -45,6 +46,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     {toc.length > 2 && <nav aria-labelledby="toc" className="card mt-6"><h2 id="toc" className="font-semibold mb-2">On this page</h2>
       <ol className="list-decimal pl-5 space-y-1 text-sm">{toc.map(t => <li key={t.id}><a href={`#${t.id}`} className="link">{t.h2}</a></li>)}</ol></nav>}
     <div className="mt-4"><GuideBody blocks={g.blocks} /></div>
+    {MCP_ERRORS.some(e => e.slug === g.slug) && <p className="mt-8 text-sm text-slate-600 dark:text-slate-400">Seeing a different error? <Link href={MCP_ERRORS_HUB.path} className="link font-medium">See every MCP error code and its fix</Link>.</p>}
     <section aria-labelledby="sources" className="mt-10 card">
       <h2 id="sources" className="font-semibold mb-2">Sources</h2>
       <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{g.sourcesNote ?? 'Commands and config above come from these official docs. Tools change often, so check them for the latest steps.'}</p>

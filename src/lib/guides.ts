@@ -11,6 +11,7 @@ import { TUTORIAL_GUIDES } from './guides-tutorials.ts';
 import { AGENT_GUIDES } from './guides-agents.ts';
 import { TOOL_GUIDES } from './guides-tools.ts';
 import { SEARCH_GUIDES } from './guides-search.ts';
+import { BUILDER_GUIDES } from './guides-builders.ts';
 
 export type GuideBlock =
   | { h2: string; id?: string }
@@ -719,6 +720,6 @@ const rules: Guide = {
   ],
 };
 
-export const GUIDES: Guide[] = [cursor, claude, rules, plugins, skills, ...MCP_GUIDES, ...CLIENT_GUIDES, ...SERVER_GUIDES, ...TUTORIAL_GUIDES, ...AGENT_GUIDES, ...TOOL_GUIDES, ...SEARCH_GUIDES, freeAiCourses];
+export const GUIDES: Guide[] = [cursor, claude, rules, plugins, skills, ...MCP_GUIDES, ...CLIENT_GUIDES, ...SERVER_GUIDES, ...TUTORIAL_GUIDES, ...AGENT_GUIDES, ...TOOL_GUIDES, ...SEARCH_GUIDES, ...BUILDER_GUIDES, freeAiCourses];
 export const guidePath = (slug: string) => `/guides/${slug}/`;
 export const getGuide = (slug: string) => GUIDES.find(g => g.slug === slug);
