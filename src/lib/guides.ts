@@ -32,6 +32,11 @@ export type Guide = {
   /** Last change to the page's wording (titles, headings) that did NOT re-check the facts. Used for the sitemap lastmod and dateModified only; the visible "checked" date stays `updated`. */
   modified?: string;
   intro: string; blocks: GuideBlock[]; related: string[]; sources: { label: string; url: string }[];
+  /**
+   * Set ONLY for a guide a sponsor has paid for: { name: "Company" }. Shows a "Sponsored · Company" label above the headline, on its cards in the
+   * guides lists and related-guide boxes, and in /llms.txt and /directory.json; every outbound link in the guide (including Sources) gets rel="sponsored nofollow noopener".
+   */
+  sponsored?: { name: string };
   /** Small label above the title and on the guides index (default "Setup guide"). */
   kind?: string;
   /** Text before the date at the top (default "Checked against the official docs"). */
@@ -567,7 +572,6 @@ const skills: Guide = {
       "[Agent Skills (Anthropic)](/plugins/agent-skills/): Anthropic's public repository of example and document skills, plus a skill template.",
       "[Android Skills](/plugins/android-skills/): Google's official skills for Android tasks such as Compose migration and AGP upgrades, installable as plugins for Claude Code and Codex.",
     ] },
-    { p: "Building MCP servers? Our own (paid) [Agent Builder Rules + Prompts](/packs/) pack includes two Claude Code skills for MCP server work and evals." },
 
     { h2: "Common problems and fixes", id: "errors" },
     { h3: "The skill never triggers" },

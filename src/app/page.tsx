@@ -1,6 +1,6 @@
 import { FREEBIE } from '../lib/email-copy';
 import Link from 'next/link';
-import { getPlugins, site } from '../lib/data';
+import { getPlugins, featuredSponsor, site } from '../lib/data';
 import { getCategories, pageMeta, absUrl, ORG_ID, WEBSITE_ID } from '../lib/seo';
 import Directory from '../components/Directory';
 import EmailForm from '../components/EmailForm';
@@ -42,14 +42,20 @@ export default function Home() {
         <li><Link href="/guides/best-mcp-servers-for-claude-code/" className="link">Best MCP servers for Claude Code</Link></li>
       </ul>
       <p className="mt-3 text-sm"><Link href="/guides/" className="link">See all guides</Link></p>
-      <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">Want ready-made Cursor rules for Next.js, or prompts for building your own MCP server? See <Link href="/packs/" className="link">our packs</Link>. You don&apos;t need them to use the directory or the guides. <Link href="/disclosures/#our-products" className="link">Why we mention them</Link>.</p>
     </nav>
     {/* Pass only the card fields: the full objects (setup snippets, install configs) would be serialized into the page's inline
         script data, where Google picks up placeholder paths like "/path/to/allowed/folder" as URLs to crawl. */}
-    <Directory plugins={plugins.map(({ slug, name, category, what, tags, maker }) => ({ slug, name, category, what, tags, maker }))} />
+    <Directory plugins={plugins.map(({ slug, name, category, what, tags, maker }) => ({ slug, name, category, what, tags, maker, sponsor: featuredSponsor(slug) }))} />
     <nav aria-labelledby="browse-cats" className="mt-12">
       <h2 id="browse-cats" className="text-xl font-semibold mb-3">Browse by category</h2>
       <ul className="flex flex-wrap gap-2">{cats.map(c => <li key={c.slug}><Link href={c.path} className="inline-block rounded-full border border-navy/15 dark:border-navy-700 bg-white dark:bg-navy-900 px-3 py-1 text-sm hover:border-coral-dark dark:hover:border-coral">{c.name} ({c.items.length})</Link></li>)}</ul>
     </nav>
+    <aside aria-labelledby="get-featured" className="card mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <h2 id="get-featured" className="text-lg font-semibold">Make an AI tool or MCP server?</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Get your tool featured with a sponsored setup guide or a featured listing. Both are clearly labeled Sponsored.</p>
+      </div>
+      <Link href="/sponsor/" className="btn shrink-0 text-center text-sm">Get your tool featured</Link>
+    </aside>
   </>);
 }

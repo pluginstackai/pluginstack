@@ -1,0 +1,4 @@
+{
+  "_how": "Featured (sponsored) directory listings. Leave the list empty until a sponsor has paid. Add { \"slug\": \"<existing listing slug>\", \"sponsor\": \"<company name>\" } to show a listing in the Featured spot on the home page with a Sponsored label. Remove the entry to stop featuring it.",
+  "featured": []
+}

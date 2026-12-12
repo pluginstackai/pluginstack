@@ -5,6 +5,7 @@ import { site } from '../../../lib/data';
 import { GUIDES, getGuide, guidePath } from '../../../lib/guides';
 import { pageMeta, breadcrumbLd, absUrl, WEBSITE_ID, ORG_ID, plugins } from '../../../lib/seo';
 import GuideBody from '../../../components/GuideBody';
+import SponsoredBadge, { SPONSORED_REL } from '../../../components/SponsoredBadge';
 import { MCP_ERRORS, MCP_ERRORS_HUB } from '../../../lib/hubs';
 import JsonLd from '../../../components/JsonLd';
 import PluginGrid from '../../../components/PluginGrid';
@@ -38,6 +39,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <JsonLd data={ld} />
     <nav aria-label="Breadcrumb" className="text-sm text-slate-600 dark:text-slate-400"><ol className="flex flex-wrap gap-1">
       <li><Link href="/" className="link">Home</Link> ›</li><li><Link href="/guides/" className="link">Guides</Link> ›</li><li aria-current="page">{g.h1}</li></ol></nav>
+    {g.sponsored && <div className="mt-4"><SponsoredBadge sponsor={g.sponsored.name} note /></div>}
     <div className="text-sm text-coral-dark dark:text-coral mt-3">{g.kind ?? 'Setup guide'}</div>
     <h1 className="text-4xl font-bold mt-1">{g.h1}</h1>
     <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">{g.checkedLabel ?? 'Checked against the official docs'}: <time dateTime={g.updated}>{fmtDate(g.updated)}</time></p>
@@ -45,12 +47,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <div className="mt-6"><GuideNewsletter id="guide-signup" /></div>
     {toc.length > 2 && <nav aria-labelledby="toc" className="card mt-6"><h2 id="toc" className="font-semibold mb-2">On this page</h2>
       <ol className="list-decimal pl-5 space-y-1 text-sm">{toc.map(t => <li key={t.id}><a href={`#${t.id}`} className="link">{t.h2}</a></li>)}</ol></nav>}
-    <div className="mt-4"><GuideBody blocks={g.blocks} /></div>
+    <div className="mt-4"><GuideBody blocks={g.blocks} sponsored={!!g.sponsored} /></div>
     {MCP_ERRORS.some(e => e.slug === g.slug) && <p className="mt-8 text-sm text-slate-600 dark:text-slate-400">Seeing a different error? <Link href={MCP_ERRORS_HUB.path} className="link font-medium">See every MCP error code and its fix</Link>.</p>}
     <section aria-labelledby="sources" className="mt-10 card">
       <h2 id="sources" className="font-semibold mb-2">Sources</h2>
       <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{g.sourcesNote ?? 'Commands and config above come from these official docs. Tools change often, so check them for the latest steps.'}</p>
-      <ul className="list-disc pl-5 space-y-1 text-sm">{g.sources.map(s => <li key={s.url}><a href={s.url} className="link" target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+      <ul className="list-disc pl-5 space-y-1 text-sm">{g.sources.map(s => <li key={s.url}><a href={s.url} className="link" target="_blank" rel={g.sponsored ? SPONSORED_REL : 'noopener'}>{s.label}</a></li>)}</ul>
       <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">{site.name} is independent and not affiliated with or endorsed by the companies mentioned. Spotted something out of date? Email <a className="link" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
     </section>
     {moreGuides.length > 0 && <div className="mt-10"><GuideLinks id="related-guides" title="Related guides" items={moreGuides} /></div>}

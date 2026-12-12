@@ -1,4 +1,4 @@
-import { site } from '../../lib/data';
+import { site, featuredSponsor } from '../../lib/data';
 import { plugins, getCategories, categoryPath } from '../../lib/seo';
 import { GUIDES, guidePath, type Guide } from '../../lib/guides';
 import { clientSnippets } from '../../lib/install';
@@ -15,7 +15,7 @@ const abs = (t: string) => t.replace(/\]\((\/[^)]*)\)/g, (_, p) => `](${site.url
 
 /** Same markdown shape as scripts/guides-md.mjs (site-only blocks like the signup card are skipped). */
 function guideMarkdown(g: Guide): string {
-  const md: string[] = [abs(g.intro), ''];
+  const md: string[] = [...(g.sponsored ? [`> Sponsored · ${g.sponsored.name}. Paid placement; we keep editorial control.`, ''] : []), abs(g.intro), ''];
   for (const b of g.blocks) {
     if ('h2' in b) md.push(`## ${b.h2}`, '');
     else if ('h3' in b) md.push(`### ${b.h3}`, '');
@@ -39,13 +39,15 @@ export function GET() {
     tools: all.map(p => ({
       slug: p.slug, name: p.name, category: p.category, categoryUrl: `${site.url}${categoryPath(p.category)}`,
       tags: p.tags, maker: p.maker, sourceUrl: p.url, url: `${site.url}/plugins/${p.slug}/`, updated: p.updated ?? null,
-      what: p.what, who: p.who, setup: p.setup, prompts: p.prompts,
+      sponsored: featuredSponsor(p.slug) ? { sponsor: featuredSponsor(p.slug), kind: 'featured listing' } : null,
+      what: featuredSponsor(p.slug) ? `[Sponsored · ${featuredSponsor(p.slug)}] ${p.what}` : p.what, who: p.who, setup: p.setup, prompts: p.prompts,
       install: p.install ? { ...p.install, clients: clientSnippets(p.install) } : null,
       sections: p.sections ?? [], faq: p.faq ?? [],
       guides: (p.guides ?? []).map(slug => ({ slug, url: `${site.url}${guidePath(slug)}` })),
     })),
     guides: GUIDES.map(g => ({
-      slug: g.slug, title: g.h1, seoTitle: g.title, description: g.description, kind: g.kind ?? 'Setup guide',
+      slug: g.slug, title: g.h1, seoTitle: g.title, sponsored: g.sponsored ? { sponsor: g.sponsored.name, kind: 'sponsored guide' } : null,
+      description: g.sponsored ? `[Sponsored · ${g.sponsored.name}] ${g.description}` : g.description, kind: g.kind ?? 'Setup guide',
       url: `${site.url}${guidePath(g.slug)}`, published: g.published, updated: g.updated,
       markdown: guideMarkdown(g), sources: g.sources,
       related: g.related.map(slug => ({ slug, url: `${site.url}/plugins/${slug}/` })),

@@ -32,6 +32,25 @@ export type Plugin = {
   affiliate?: AffiliateSpec;
 };
 export type AffiliateSpec = { url: string; cta: string; program: string };
+/**
+ * Featured (sponsored) directory listings: content/featured.json. Empty by default, so nothing shows until a sponsor is added.
+ * Each entry points at an existing listing: { "slug": "<listing slug>", "sponsor": "<company name>" }.
+ * A featured listing gets the "Sponsored" label, a pinned spot on the home page directory, and paid-link tags on its outbound links.
+ */
+export type Featured = { slug: string; sponsor: string };
+export function getFeatured(): Featured[] {
+  const file = path.join(dir, 'featured.json');
+  if (!fs.existsSync(file)) return [];
+  const list: Featured[] = JSON.parse(fs.readFileSync(file, 'utf8')).featured ?? [];
+  const slugs = new Set(getPlugins().map(p => p.slug));
+  for (const f of list) {
+    if (!slugs.has(f.slug)) throw new Error(`content/featured.json: unknown listing "${f.slug}"`);
+    if (!f.sponsor?.trim()) throw new Error(`content/featured.json: "${f.slug}" needs a sponsor name`);
+  }
+  return list;
+}
+/** The sponsor name if this listing is currently featured, otherwise undefined. */
+export const featuredSponsor = (slug: string): string | undefined => getFeatured().find(f => f.slug === slug)?.sponsor;
 /** gumroadUrl: Gumroad product link (e.g. https://<name>.gumroad.com/l/<id>). Empty = not on sale yet. */
 export type Pack = { slug: string; name: string; price: number; gumroadUrl?: string; desc: string; items: string[] };
 const dir = path.join(process.cwd(), 'content');

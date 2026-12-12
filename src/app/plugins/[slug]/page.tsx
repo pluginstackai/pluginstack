@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getPlugins, getPlugin, getPairedPack, site } from '../../../lib/data';
+import { getPlugins, getPlugin, getPairedPack, featuredSponsor, site } from '../../../lib/data';
 import { FREEBIE } from '../../../lib/email-copy';
 import { guidesForListing } from '../../../lib/guide-links';
 import GuideLinks from '../../../components/GuideLinks';
@@ -15,6 +15,7 @@ import EmailForm from '../../../components/EmailForm';
 import InstallInClient from '../../../components/InstallInClient';
 import BadgeSnippets from '../../../components/BadgeSnippets';
 import AffiliateLink from '../../../components/AffiliateLink';
+import SponsoredBadge, { SPONSORED_REL } from '../../../components/SponsoredBadge';
 export const generateStaticParams = () => getPlugins().map(p => ({ slug: p.slug }));
 export const dynamicParams = false;
 const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -27,7 +28,9 @@ export default async function PluginPage({ params }: { params: Promise<{ slug: s
   const path = `/plugins/${p.slug}/`; const catPath = categoryPath(p.category);
   if (p.demo && !/^[A-Za-z0-9_-]{11}$/.test(p.demo.youtubeId)) throw new Error(`Invalid demo.youtubeId for ${p.slug}`);
   const related = plugins().filter(x => x.category === p.category && x.slug !== p.slug).slice(0, 6);
-  const paired = getPairedPack(p.slug);
+  const paired = site.promotePacks ? getPairedPack(p.slug) : null;
+  // Featured (paid) listing: show the Sponsored label and mark every link to the sponsor as a paid link.
+  const sponsor = featuredSponsor(p.slug); const rel = sponsor ? SPONSORED_REL : 'noopener';
   const crumbs = [{ name: 'Home', path: '/' }, { name: p.category, path: catPath }, { name: p.name, path }];
   // Describes the third-party tool truthfully: no ratings, reviews or prices.
   const ld = { '@graph': [
@@ -43,9 +46,10 @@ export default async function PluginPage({ params }: { params: Promise<{ slug: s
     <div>
       <nav aria-label="Breadcrumb" className="text-sm text-slate-600 dark:text-slate-400"><ol className="flex flex-wrap gap-1">
         <li><Link href="/" className="link">Home</Link> ›</li><li><Link href={catPath} className="link">{p.category}</Link> ›</li><li aria-current="page">{p.name}</li></ol></nav>
+      {sponsor && <div className="mt-4"><SponsoredBadge sponsor={sponsor} label="Sponsored · Featured" note /></div>}
       <div className="text-sm text-coral-dark dark:text-coral mt-3">{p.category} · by {p.maker}</div>
       <h1 className="text-4xl font-bold mt-1">{p.name}</h1>
-      <a href={p.url} target="_blank" rel="noopener" className="btn mt-4 inline-block">{p.name} official site ↗</a>
+      <a href={p.url} target="_blank" rel={rel} className="btn mt-4 inline-block">{p.name} official site ↗</a>
       {p.affiliate && <AffiliateLink spec={p.affiliate} />}
       {p.updated && <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">Last checked against the official docs: <time dateTime={p.updated}>{fmtDate(p.updated)}</time></p>}</div>
     <section className="card"><H>What it does</H><p className="text-slate-700 dark:text-slate-300">{p.what}</p></section>
@@ -55,8 +59,8 @@ export default async function PluginPage({ params }: { params: Promise<{ slug: s
       {sec.code && <CodeBlock code={sec.code} language={sec.language} />}</div></section>)}
     <section className="card"><H>Who it's for</H><p className="text-slate-700 dark:text-slate-300">{p.who}</p></section>
     <section className="card"><H>How to set it up</H><ol className="list-decimal pl-5 space-y-4 text-slate-700 dark:text-slate-300">{p.setup.map((s, i) => <li key={i} className="min-w-0"><p>{s.text}</p>{s.code && <div className="mt-2"><CodeBlock code={s.code} language={s.language} /></div>}</li>)}</ol>
-      <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">Check the <a className="link" href={p.url}>official {p.name} docs</a> for the latest steps.</p></section>
-    {p.install && <InstallInClient spec={p.install} toolName={p.name} />}
+      <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">Check the <a className="link" href={p.url} rel={sponsor ? SPONSORED_REL : undefined}>official {p.name} docs</a> for the latest steps.</p></section>
+    {p.install && <InstallInClient spec={p.install} toolName={p.name} linkRel={rel} />}
     {guides.length > 0 && <GuideLinks id="setup-guides" title="Set it up / Fixes" intro={`Step-by-step guides for getting ${p.name} running and fixing common errors.`} items={guides.map(x => ({ guide: x.guide, role: x.role }))} />}
     {p.faq && p.faq.length > 0 && <section aria-labelledby="faq" className="card"><h2 id="faq" className="text-xl font-semibold mb-3">Frequently asked questions</h2>
       <div className="space-y-4">{p.faq.map((f, i) => <div key={i}><h3 className="font-semibold">{f.q}</h3><p className="text-slate-700 dark:text-slate-300 mt-1">{f.a}</p></div>)}</div></section>}

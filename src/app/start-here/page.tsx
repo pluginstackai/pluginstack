@@ -87,7 +87,6 @@ export default function Page() {
         <li><Link href="/guides/free-ai-courses/" className="link">The best free AI courses</Link>, if you&apos;d like to learn the basics properly.</li>
         <li><Link href="/guides/" className="link">All guides</Link> and the <Link href="/" className="link">full directory</Link>.</li>
       </ul>
-      <p className="text-sm text-slate-600 dark:text-slate-400">Want ready-made rules and prompts? We also sell a few optional <Link href="/packs/" className="link">packs</Link>. Everything on this page works without them.</p>
     </section>
   </article>);
 }

@@ -6,7 +6,7 @@ import CodeBlock from './CodeBlock';
 const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 /** "Install in your client" section for MCP server listings. All snippets are generated from one verified InstallSpec. */
-export default function InstallInClient({ spec, toolName }: { spec: InstallSpec; toolName: string }) {
+export default function InstallInClient({ spec, toolName, linkRel = 'noopener' }: { spec: InstallSpec; toolName: string; linkRel?: string }) {
   const snippets = clientSnippets(spec);
   const cursorUrl = cursorInstallUrl(spec);
   const vscodeUrl = vscodeInstallUrl(spec);
@@ -41,6 +41,6 @@ export default function InstallInClient({ spec, toolName }: { spec: InstallSpec;
       {spec.transport === 'stdio' && <li>If the server shows as failed or disconnected, see <Link href="/guides/fix-mcp-error-32000-connection-closed/" className="link">fixing MCP error -32000</Link>.</li>}
       <li>Compare every server's runtime and sign-in needs in the <Link href="/mcp-server-requirements/" className="link">MCP server requirements table</Link>.</li>
     </ul>
-    <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">Checked <time dateTime={spec.checked}>{fmtDate(spec.checked)}</time> against <a className="link" href={spec.source} target="_blank" rel="noopener">the official docs</a>. Snippets use placeholders; keep real keys out of files you commit. Windsurf is not listed because we have not verified its format.</p>
+    <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">Checked <time dateTime={spec.checked}>{fmtDate(spec.checked)}</time> against <a className="link" href={spec.source} target="_blank" rel={linkRel}>the official docs</a>. Snippets use placeholders; keep real keys out of files you commit. Windsurf is not listed because we have not verified its format.</p>
   </section>);
 }
