@@ -31,7 +31,6 @@ export default function Page() {
     <h2 className={h2}>How it works</h2>
     <ul className="list-disc pl-5 space-y-1">
       <li>You email us your tool, a link to its docs and what you'd like to do.</li>
-      <li>Payment is up front, by PayPal invoice from PluginStackAI. A short terms note comes with the invoice.</li>
       <li>We write the guide or set up the listing from your official docs. You can see it and point out anything that's factually wrong.</li>
       <li>After 30 days we email you the page views for your guide or listing.</li>
     </ul>

@@ -17,9 +17,6 @@ export const FREEBIE = {
   toolCta: 'Get the free checklist',
   toolMicro: 'Markdown download + occasional PluginStack updates. No spam.',
   successLead: "You're on the list. Download your free checklist:",
-  upsell: 'Want Claude Code skills and 10 scaffolding prompts that do this for you?',
-  upsellCta: 'Agent Builder Rules + Prompts — $15',
-  upsellUrl: 'https://pluginstackai.gumroad.com/l/yrxliv',
 } as const;
 
 export const NEWSLETTER = NEWSLETTER_LIVE ? {

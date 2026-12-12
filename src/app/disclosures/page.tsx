@@ -14,7 +14,7 @@ export default function Page() {
       <li>Sponsors can pay for a sponsored setup guide or a featured listing. See <Link href="/sponsor/">Sponsor {site.name}</Link> for what each one includes.</li>
       <li>Every paid item is labeled <b>Sponsored</b>. On a sponsored guide the label sits above the headline, and it also shows on the guide's card in our lists and in the machine-readable files for AI tools (llms.txt and directory.json). Featured listings get the same label. Links to the sponsor inside paid items are marked <code>rel=&quot;sponsored&quot;</code> so search engines know they're paid.</li>
       <li>Paid items sit next to our regular guides and listings, and are always labeled.</li>
-      <li>Payment is up front, by PayPal invoice from PluginStackAI. A sponsored guide is written from the official docs and stays up for at least 12 months. After that we only take it down if the product shuts down or changes a lot.</li>
+      <li>A sponsored guide is written from the official docs and stays up for at least 12 months. After that we only take it down if the product shuts down or changes a lot.</li>
       <li>We keep editorial control. We write the content, and sponsors can point out factual mistakes. We only take tools relevant to our readers, sponsorship doesn't affect which tools we pick or what we say about them, and sponsors don't get to edit our regular directory pages. We may decline a sponsorship.</li>
       <li>Sponsored posts on X will use X's paid-partnership label and say “Sponsored” or “#ad”.</li>
     </ul>

@@ -35,11 +35,6 @@ export default function EmailForm({ list, cta = 'Subscribe', extra, microcopy }:
           <p>
             <a href={FREEBIE.path} download className="btn inline-block text-sm">Download {FREEBIE.title}</a>
           </p>
-          <p className="text-slate-600 dark:text-slate-400 text-xs">
-            {FREEBIE.upsell}{' '}
-            <a href={FREEBIE.upsellUrl} className="link" target="_blank" rel="noopener">{FREEBIE.upsellCta}</a>
-            {' · '}<Link href="/disclosures/#our-products" className="link">Why we show this</Link>
-          </p>
           <p className="text-slate-500 dark:text-slate-500 text-xs">{msg}</p>
         </div>
       );

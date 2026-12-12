@@ -59,12 +59,4 @@ You’re done when **all** of these are true:
 
 ---
 
-## Want the agent to do more of this for you?
-
-PluginStack’s paid **Agent Builder Rules + Prompts ($15)** adds drop-in CLAUDE.md, Claude Code skills, and MCP scaffolding prompts so your agent builds servers the right way — not a pile of half-working tools.
-
-→ [Get Agent Builder — $15](https://pluginstackai.gumroad.com/l/yrxliv) · [See all packs](https://pluginstackai.com/packs/) · [Why we show our own products](https://pluginstackai.com/disclosures/#our-products)
-
----
-
 *Checklist only. Personal use free. Not for resale as a competing pack. © PluginStack*
