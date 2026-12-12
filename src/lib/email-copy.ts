@@ -24,9 +24,9 @@ export const FREEBIE = {
 
 export const NEWSLETTER = NEWSLETTER_LIVE ? {
   homeCta: 'Get weekly picks',
-  footer: 'PluginStack Weekly: one email a week with new AI tools, plus occasional offers on our packs.',
-  notice: 'Weekly email with new AI tools, plus occasional offers on our packs. Unsubscribe anytime. From PluginStack (pluginstackai@gmail.com).',
-  privacy: 'to send PluginStack Weekly, a weekly email with new AI tools, plus occasional offers on our paid packs.',
+  footer: 'PluginStack Weekly: one email a week with new AI tools and setup guides.',
+  notice: 'Weekly email with new AI tools and setup guides. Unsubscribe anytime. From PluginStack (pluginstackai@gmail.com).',
+  privacy: 'to send PluginStack Weekly, a weekly email with new AI tools and setup guides.',
   sponsor: 'Featured spot in the weekly email.',
   sponsorTitle: 'Newsletter feature',
   subscribed: "You're subscribed. Thanks!",
@@ -34,9 +34,9 @@ export const NEWSLETTER = NEWSLETTER_LIVE ? {
   inlineBlurb: 'New AI plugins, MCP servers and setup guides like this one, in one email a week.',
 } : {
   homeCta: FREEBIE.homeCta,
-  footer: 'PluginStack Weekly (starting soon): one email a week with new AI tools, plus occasional offers on our packs. Join the list now and get the free MCP Starter Checklist.',
+  footer: 'PluginStack Weekly (starting soon): one email a week with new AI tools and setup guides. Join the list now and get the free MCP Starter Checklist.',
   notice: FREEBIE.homeMicro + ' From PluginStack (pluginstackai@gmail.com).',
-  privacy: "to send PluginStack Weekly (starting soon; we haven't sent any issues yet), a weekly email with new AI tools, plus occasional offers on our paid packs, and to deliver the free MCP Starter Checklist download.",
+  privacy: "to send PluginStack Weekly (starting soon; we haven't sent any issues yet), a weekly email with new AI tools and setup guides, and to deliver the free MCP Starter Checklist download.",
   sponsor: 'Featured spot in the weekly email, once PluginStack Weekly launches.',
   sponsorTitle: 'Newsletter feature (coming soon)',
   subscribed: "You're on the list for PluginStack Weekly. We'll email you when the first issue goes out.",
@@ -50,6 +50,6 @@ export const GUIDE_NEWSLETTER = {
   blurb: 'New MCP servers and agent tools, checked by hand. Free, unsubscribe anytime.',
   cta: 'Subscribe',
   micro: NEWSLETTER_LIVE
-    ? 'Weekly email with new AI tools, plus occasional offers on our packs. From PluginStack (pluginstackai@gmail.com).'
+    ? 'Weekly email with new AI tools and setup guides. From PluginStack (pluginstackai@gmail.com).'
     : "The newsletter hasn't started sending yet. Join the list now and we'll email you when the first issue goes out. From PluginStack (pluginstackai@gmail.com).",
 } as const;

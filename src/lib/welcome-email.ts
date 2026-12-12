@@ -19,7 +19,6 @@ Every week, PluginStack sends you the best new AI plugins, MCP servers and agent
 Here's what you'll get:
 - The 3 to 5 most useful new tools of the week, and why they matter
 - A quick setup snippet for each one
-- The occasional prompt pack or rules pack to speed up your vibe coding
 
 While you wait for the first issue, browse the full showcase at pluginstackai.com (${SITE}).
 
@@ -44,7 +43,6 @@ export const welcomeHtml = (unsubscribeUrl: string) => `<!doctype html>
 <ul style="margin:0 0 16px;padding-left:20px;">
 <li>The 3 to 5 most useful new tools of the week, and why they matter</li>
 <li>A quick setup snippet for each one</li>
-<li>The occasional prompt pack or rules pack to speed up your vibe coding</li>
 </ul>
 <p style="margin:0 0 16px;">While you wait for the first issue, browse the full showcase at <a href="${SITE}" style="color:${CORAL};font-weight:700;">pluginstackai.com</a>.</p>
 <p style="margin:0 0 16px;">Have a tool we should feature? Just hit reply, and it comes straight to us.</p>
