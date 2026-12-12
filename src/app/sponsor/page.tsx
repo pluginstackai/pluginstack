@@ -51,6 +51,6 @@ export default function Page() {
     <p className="mt-3">The full policy is on our <Link href="/disclosures/#sponsorships" className="underline underline-offset-2">disclosures page</Link>.</p>
 
     <h2 className={h2}>Get in touch</h2>
-    <p>Email <a href={mail} className="underline underline-offset-2">{site.contactEmail}</a> with your tool, a link to its docs and what you'd like to promote. We handle everything by email.</p>
+    <p>Email <a href={mail} className="underline underline-offset-2">{site.contactEmail}</a> to get started. Just send your tool, a link to its docs and what you'd like to promote.</p>
   </div>);
 }
