@@ -3,14 +3,13 @@ import Link from 'next/link';
 import { site } from '../../lib/data';
 export const metadata = pageMeta({
   title: 'Sponsor PluginStack',
-  description: `Get your AI tool or MCP server in front of developers who are setting it up: a sponsored setup guide ($250 one time) or a featured listing ($75 a month) on ${site.name}, always labeled Sponsored.`,
+  description: `Get your AI tool or MCP server in front of developers who are setting it up: a sponsored setup guide or a featured listing on ${site.name}, always labeled Sponsored.`,
   path: '/sponsor/',
 });
 const mail = `mailto:${site.contactEmail}?subject=${encodeURIComponent('Sponsoring PluginStackAI')}`;
 export default function Page() {
   const h2 = 'text-xl font-semibold text-navy dark:text-white mt-10 mb-2';
   const muted = 'text-slate-600 dark:text-slate-400';
-  const price = 'text-2xl font-bold text-navy dark:text-white mt-1';
   return (<div className="max-w-3xl mx-auto py-12 text-slate-700 dark:text-slate-300 leading-relaxed">
     <h1 className="text-4xl font-bold text-navy dark:text-white">Sponsor {site.name}</h1>
     <p className="mt-4">{site.name} is a free, hand-checked directory of AI plugins, MCP servers and agent tools, with step-by-step setup guides written from the official docs. If you make an AI tool or an MCP server, this is how you can get it in front of people who are setting things up.</p>
@@ -20,13 +19,14 @@ export default function Page() {
 
     <h2 className={h2}>Ways to sponsor</h2>
     <div className="grid sm:grid-cols-3 gap-4 mt-3">
-      <div className="card"><h3 className="font-semibold text-navy dark:text-white">Sponsored setup guide</h3><p className={price}>$250 <span className={`text-sm font-normal ${muted}`}>one time</span></p>
-        <p className={`text-sm mt-2 ${muted}`}>A step-by-step guide for your tool, written from your official docs in the same format as our other guides. It's marked Sponsored and the links to you are tagged as paid. It stays up for at least 12 months, and after that we only take it down if your product shuts down or changes a lot.</p></div>
-      <div className="card"><h3 className="font-semibold text-navy dark:text-white">Featured listing</h3><p className={price}>$75 <span className={`text-sm font-normal ${muted}`}>a month</span></p>
+      <div className="card"><h3 className="font-semibold text-navy dark:text-white">Sponsored setup guide</h3>
+        <p className={`text-sm mt-2 ${muted}`}>A step-by-step guide for your tool, written from your official docs in the same format as our other guides. It's a one-time placement, marked Sponsored, and the links to you are tagged as paid. It stays up for at least 12 months, and after that we only take it down if your product shuts down or changes a lot.</p></div>
+      <div className="card"><h3 className="font-semibold text-navy dark:text-white">Featured listing</h3>
         <p className={`text-sm mt-2 ${muted}`}>A featured spot for your tool in the directory on our home page, labeled Sponsored, with a link to your site. It's month to month, so there's no long commitment.</p></div>
-      <div className="card"><h3 className="font-semibold text-navy dark:text-white">Guide + listing bundle</h3><p className={price}>$350 <span className={`text-sm font-normal ${muted}`}>to start</span></p>
-        <p className={`text-sm mt-2 ${muted}`}>The sponsored guide plus 3 months of the featured listing. After the 3 months the listing continues at $75 a month, month to month, if you want to keep it.</p></div>
+      <div className="card"><h3 className="font-semibold text-navy dark:text-white">Guide + listing bundle</h3>
+        <p className={`text-sm mt-2 ${muted}`}>The sponsored guide plus 3 months of the featured listing. After the 3 months the listing continues month to month, if you want to keep it.</p></div>
     </div>
+    <p className={`text-sm mt-3 ${muted}`}>Email <a href={mail} className="underline underline-offset-2">{site.contactEmail}</a> for current rates.</p>
 
     <h2 className={h2}>How it works</h2>
     <ul className="list-disc pl-5 space-y-1">
