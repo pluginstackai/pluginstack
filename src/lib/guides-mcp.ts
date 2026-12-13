@@ -368,6 +368,7 @@ const codexToml: Guide = {
   description: 'Add an MCP server to OpenAI Codex with codex mcp add or config.toml: file locations, stdio and remote examples, env vars, timeouts, OAuth login and fixes for common errors.',
   published: DATE, updated: DATE,
   intro: 'Codex (the CLI, the IDE extension and the desktop app) can use MCP servers to reach tools and data beyond your repository. You add one either with a single `codex mcp add` command or by editing `config.toml`, and all Codex surfaces share the same configuration. This guide covers both, with examples built from OpenAI\'s documentation.',
+  quickAnswer: 'To add an MCP server to Codex, run `codex mcp add <name> -- <command> <args>`, for example `codex mcp add context7 -- npx -y @upstash/context7-mcp`, or edit `~/.codex/config.toml` and add a `[mcp_servers.<name>]` table. For a hosted server, pass its address with `--url` instead of a command. Then run `codex mcp list`, or type `/mcp` inside Codex, to check that the server is saved.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ol: [

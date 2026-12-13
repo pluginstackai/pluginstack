@@ -19,6 +19,7 @@ const vscode: Guide = {
   description: 'Add an MCP server to VS Code for GitHub Copilot: the new config files (~/.copilot/mcp-config.json and .mcp.json), guided setup, API keys from environment variables, moving off .vscode/mcp.json, and fixes.',
   published: DATE, updated: '2026-12-09',
   intro: 'VS Code\'s agent can call tools from MCP (Model Context Protocol) servers, for example to drive a browser, read current library docs or query GitHub. Where VS Code stores those servers has changed. New sessions use the Copilot harness, which reads `~/.copilot/mcp-config.json` (just you) and `.mcp.json` at the workspace root (shared). The older `.vscode/mcp.json` and user-profile `mcp.json` belong to the Local harness, which Microsoft says is deprecated and will be removed in February 2027. This guide shows how to add a server in the current files, how to move old servers over, and what to check when the agent can\'t see a server. It is based on Microsoft\'s VS Code documentation and release notes (checked 9 December 2026).',
+  quickAnswer: 'To add an MCP server to VS Code, open the Command Palette and run MCP: Add Server (or Chat: Open Customizations, then MCP Servers, then Add Server), pick HTTP if you have a URL or Command (stdio) if you have a command, and give it a server ID. Save it to Copilot Global (`~/.copilot/mcp-config.json`) for just you, or to `.mcp.json` at the workspace root to share it with your team. Then ask the agent to use the server for a small task to confirm it really ran.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ol: [
@@ -155,6 +156,7 @@ const claudeDesktop: Guide = {
   description: 'Three ways to add an MCP server to Claude Desktop: desktop extensions, claude_desktop_config.json and custom connectors. File paths, a working example, logs and fixes.',
   published: DATE, updated: DATE,
   intro: 'Claude Desktop can use MCP (Model Context Protocol) servers in three ways, and picking the right one saves most of the trouble: one-click **desktop extensions**, local servers you list in **claude_desktop_config.json**, and remote servers added as **custom connectors**. This guide explains when to use each, with the exact paths, a working config and the log files to read when a server will not connect. It is based on Anthropic\'s help center and the official MCP documentation (checked 28 October 2026).',
+  quickAnswer: 'How you add an MCP server to Claude Desktop depends on the server. If it is in Anthropic\'s directory, install it as a desktop extension from Settings. If you have a command to run locally, add it under `mcpServers` in `claude_desktop_config.json` and fully quit and reopen Claude Desktop. If you have an https URL for a hosted server, add it as a custom connector under Customize > Connectors instead of putting it in the config file.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ul: [

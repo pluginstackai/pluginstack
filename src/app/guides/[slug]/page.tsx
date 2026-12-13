@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { site } from '../../../lib/data';
 import { GUIDES, getGuide, guidePath } from '../../../lib/guides';
 import { pageMeta, breadcrumbLd, absUrl, WEBSITE_ID, ORG_ID, plugins } from '../../../lib/seo';
-import GuideBody from '../../../components/GuideBody';
+import GuideBody, { Inline } from '../../../components/GuideBody';
 import SponsoredBadge, { SPONSORED_REL } from '../../../components/SponsoredBadge';
 import { MCP_ERRORS, MCP_ERRORS_HUB } from '../../../lib/hubs';
 import JsonLd from '../../../components/JsonLd';
@@ -35,6 +35,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       image: absUrl('/og.png') },
     { '@type': 'Organization', '@id': ORG_ID, name: site.name, url: `${site.url}/`, logo: { '@type': 'ImageObject', url: absUrl('/logo.png') } },
     { '@id': `${url}#breadcrumb`, ...breadcrumbLd(crumbs) },
+    ...(g.quickAnswer ? [{ '@type': 'FAQPage', '@id': `${url}#quick-answer`, mainEntity: [{ '@type': 'Question', name: g.h1, acceptedAnswer: { '@type': 'Answer', text: g.quickAnswer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*]/g, '') } }] }] : []),
   ] };
   const toc = g.blocks.filter((b): b is { h2: string; id: string } => 'h2' in b && !!b.id);
   return (<article className="max-w-3xl mx-auto py-8 min-w-0">
@@ -46,6 +47,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <h1 className="text-4xl font-bold mt-1">{g.h1}</h1>
     <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">{g.checkedLabel ?? 'Checked against the official docs'}: <time dateTime={g.updated}>{fmtDate(g.updated)}</time></p>
     <p className="text-lg text-slate-700 dark:text-slate-300 mt-5">{g.intro.split('`').map((t, i) => i % 2 ? <code key={i} className="rounded bg-navy/5 dark:bg-navy-800 px-1 py-0.5 text-[0.9em]">{t}</code> : t)}</p>
+    {g.quickAnswer && <section aria-labelledby="quick-answer-box" className="card mt-6">
+      <h2 id="quick-answer-box" className="text-lg font-semibold mb-2">Quick answer</h2>
+      <p className="text-slate-700 dark:text-slate-300"><Inline text={g.quickAnswer} /></p>
+    </section>}
     <div className="mt-6"><GuideNewsletter id="guide-signup" /></div>
     {toc.length > 2 && <nav aria-labelledby="toc" className="card mt-6"><h2 id="toc" className="font-semibold mb-2">On this page</h2>
       <ol className="list-decimal pl-5 space-y-1 text-sm">{toc.map(t => <li key={t.id}><a href={`#${t.id}`} className="link">{t.h2}</a></li>)}</ol></nav>}

@@ -138,6 +138,7 @@ const antigravitySkills: Guide = {
   updated: DATE,
   kind: 'Tutorial',
   intro: "Google Antigravity is Google's agentic coding platform: a desktop app, a terminal app called `agy`, IDE extensions and a standalone IDE. Like Claude Code and Codex, it supports agent skills: folders with a `SKILL.md` file that teach the agent how to do a specific job. This guide covers where Antigravity looks for skills, how to write one, how to install ready-made skills such as [Google's own](/plugins/google-skills/), and what to check when a skill doesn't show up. It was checked against Antigravity's docs on 27 November 2026.",
+  quickAnswer: 'To add a skill to Google Antigravity, make a folder for it in `.agents/skills/` in your project, for example `.agents/skills/code-review/`, or in `~/.gemini/config/skills/` if you want it in every project. Put a `SKILL.md` file in that folder with a `description` in its YAML frontmatter. Antigravity rereads skills before each turn and uses one when it fits your request, and you can type `/<skill-name>` to run it on purpose.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ol: [

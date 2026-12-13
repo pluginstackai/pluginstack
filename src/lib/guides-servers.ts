@@ -18,9 +18,8 @@ const context7: Guide = {
   h1: 'Context7 MCP server setup: API key, Claude Code, Cursor, VS Code and Codex',
   description: 'Install the Context7 MCP server for up-to-date library docs: the one-line ctx7 setup, the remote URL with a free API key or OAuth, configs for Claude Code, Cursor, VS Code and Codex, and fixes.',
   published: DATE,
-  updated: DATE,
-  modified: '2026-12-03',
-  intro: "Context7 gives a coding agent current, version-specific documentation and code examples for the libraries you use, so it stops guessing at APIs that changed after the model was trained. This guide covers the one-command setup, adding the hosted server by hand in each client, running it locally, and what to check when it doesn't work. It's based on Context7's README, its docs site and the `@upstash/context7-mcp` and `ctx7` packages on npm (checked 2 November 2026).",
+  updated: '2026-12-13',
+  intro: "Context7 gives a coding agent current, version-specific documentation and code examples for the libraries you use, so it stops guessing at APIs that changed after the model was trained. This guide covers the one-command setup, adding the hosted server by hand in each client, running it locally, and what to check when it doesn't work. It's based on Context7's README, its docs site and the `@upstash/context7-mcp` and `ctx7` packages on npm (checked 2 November 2026, re-checked 13 December 2026).",
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ul: [
@@ -61,7 +60,7 @@ const context7: Guide = {
     { h3: 'Cursor', id: 'cursor' },
     { p: 'Add this to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project). The `${env:...}` syntax reads the key from an environment variable, so the file holds no secret:' },
     { code: j('{', '  "mcpServers": {', '    "context7": {', '      "url": "https://mcp.context7.com/mcp",', '      "headers": {', '        "Authorization": "Bearer ${env:CONTEXT7_API_KEY}"', '      }', '    }', '  }', '}'), lang: 'json', caption: '~/.cursor/mcp.json' },
-    { p: 'Check it under **Customize → MCPs**. More: [how to add an MCP server to Cursor](/guides/add-mcp-server-to-cursor/).' },
+    { p: 'Check it in **Cursor Settings → Tools & MCP**. More: [how to add an MCP server to Cursor](/guides/add-mcp-server-to-cursor/).' },
     { h3: 'VS Code (GitHub Copilot)', id: 'vscode' },
     { p: 'Context7 publishes a VS Code extension (`Upstash.context7-mcp`) that registers the server for you. Set your key in the `context7.apiKey` setting. To configure it by hand instead, add it to `.vscode/mcp.json`. VS Code uses `servers` rather than `mcpServers`:' },
     { code: j('{', '  "servers": {', '    "context7": {', '      "type": "http",', '      "url": "https://mcp.context7.com/mcp",', '      "headers": {', '        "Authorization": "Bearer ${env:CONTEXT7_API_KEY}"', '      }', '    }', '  }', '}'), lang: 'json', caption: '.vscode/mcp.json' },
@@ -73,10 +72,10 @@ const context7: Guide = {
     { code: j('[mcp_servers.context7]', 'url = "https://mcp.context7.com/mcp"', 'bearer_token_env_var = "CONTEXT7_API_KEY"'), lang: 'text', caption: '~/.codex/config.toml' },
     { p: '`codex mcp list` should show the server with "Bearer token" under Auth. Context7 also ships a Codex plugin that signs in with OAuth: run `codex plugin marketplace add upstash/context7`, then `codex plugin add context7@context7-marketplace`, and start a new thread. More: [how to add an MCP server to Codex](/guides/add-mcp-server-to-codex-config-toml/).' },
     { h3: 'Claude Desktop and other clients', id: 'other-clients' },
-    { p: 'In Claude Desktop, add `https://mcp.context7.com/mcp` as a custom connector. The steps are in [how to add an MCP server to Claude Desktop](/guides/add-mcp-server-to-claude-desktop/). Context7\'s docs list configs for many more clients, including OpenCode, Windsurf and Antigravity. The URL is the same everywhere; only the file and key names change.' },
+    { p: 'In Claude Desktop, add `https://mcp.context7.com/mcp` as a custom connector. The steps are in [how to add an MCP server to Claude Desktop](/guides/add-mcp-server-to-claude-desktop/). Context7\'s docs list configs for many more clients, including OpenCode and Antigravity. The URL is the same everywhere; only the file and key names change.' },
 
     { h2: 'Option 3: run Context7 MCP locally', id: 'local' },
-    { p: 'You can run the server on your own machine as a stdio process with `npx`. It needs Node.js 20 or newer. In Claude Code:' },
+    { p: 'You can run the server on your own machine as a stdio process with `npx`. It needs Node.js 20.18.1 or newer. In Claude Code:' },
     { code: 'claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp --api-key YOUR_API_KEY', lang: 'bash' },
     { p: 'In a JSON config (Cursor, Claude Desktop and others), it looks like this. The `CONTEXT7_API_KEY` environment variable works in place of `--api-key`. If you set both, `--api-key` wins:' },
     { code: j('{', '  "mcpServers": {', '    "context7": {', '      "command": "npx",', '      "args": ["-y", "@upstash/context7-mcp"],', '      "env": { "CONTEXT7_API_KEY": "YOUR_API_KEY" }', '    }', '  }', '}'), lang: 'json' },
@@ -1040,6 +1039,7 @@ const github: Guide = {
   published: '2026-11-20',
   updated: '2026-11-20',
   intro: "The official GitHub MCP server lets an AI assistant read repositories and code, work with issues and pull requests, check GitHub Actions runs and review security findings, all in natural language. The easiest setup is GitHub's hosted server: you add one URL and sign in. This guide covers VS Code, Cursor, Claude Code and Codex, when you need a personal access token instead of a browser sign-in, the local Docker option, how to limit tools, and the errors people hit most. It's based on GitHub's MCP docs and the official install guides (checked 20 November 2026).",
+  quickAnswer: 'To set up the GitHub MCP server, the easiest option is GitHub\'s hosted server at `https://api.githubcopilot.com/mcp/`, which needs no local install. In VS Code you add that URL and sign in with your GitHub account, while GitHub\'s guides for Cursor, Claude Code and Codex use a GitHub personal access token sent as a Bearer header. Don\'t use the old npm package `@modelcontextprotocol/server-github`, which has not been supported since April 2025.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ul: [
@@ -1277,6 +1277,7 @@ const figma: Guide = {
   published: '2026-11-24',
   updated: '2026-11-24',
   intro: 'The official Figma MCP server gives an AI assistant design context from your Figma files, so it can generate code that matches a frame, and it can write native Figma content back to the canvas. Figma recommends the remote server at `https://mcp.figma.com/mcp`: you do not need the Figma desktop app, and you sign in with your Figma account the first time you connect. This guide covers Claude Code, Cursor, VS Code and Codex, when to install Figma\'s plugin (which includes skills), how to point the assistant at a specific frame, writing to the canvas, and the desktop server. It is based on Figma\'s MCP docs (checked 24 November 2026).',
+  quickAnswer: 'To set up the Figma MCP server, use the remote server at `https://mcp.figma.com/mcp` and sign in with your Figma account; only clients listed in Figma\'s MCP catalog can connect. Where Figma offers a plugin, in Claude Code, Cursor, VS Code (GitHub Copilot) and the Codex app, the plugin adds the server together with Figma\'s skills. For example, in Claude Code run `claude plugin install figma@claude-plugins-official`, restart, and sign in from the Installed tab of `/plugin`.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ul: [
@@ -1515,6 +1516,7 @@ const stripe: Guide = {
   published: '2026-11-24',
   updated: '2026-11-24',
   intro: 'Stripe\'s official MCP server lets an AI assistant work with the Stripe API and search Stripe\'s documentation and support articles. The hosted URL is `https://mcp.stripe.com`. The recommended setup is a Stripe agent plugin, which configures the server, installs Stripe\'s skills and keeps them up to date. You can also add the URL by hand and sign in with OAuth, or use an agent API key for clients that cannot use OAuth. This guide covers Claude Code, Cursor, VS Code and Codex, how access and sessions work, and the errors people hit most. It is based on Stripe\'s MCP and agent plugin docs (checked 24 November 2026).',
+  quickAnswer: 'To set up the Stripe MCP server, use the hosted server at `https://mcp.stripe.com`, which needs nothing installed for the server itself. Stripe recommends installing the Stripe CLI and running `stripe agent setup`, which detects the agents on your machine and configures the plugin, MCP server and skills. You can also add the URL by hand and sign in with OAuth; those sessions last 14 days from the first authorization, and after that you reconnect and authorize again.',
   blocks: [
     { h2: 'Quick answer', id: 'quick-answer' },
     { ul: [

@@ -41,6 +41,8 @@ export type Guide = {
   kind?: string;
   /** Text before the date at the top (default "Checked against the official docs"). */
   checkedLabel?: string;
+  /** Short "quick answer" box shown right under the intro: 2-3 plain sentences that directly answer the page's main question. Supports `code` and **bold**. */
+  quickAnswer?: string;
   /** Intro line in the Sources box (default says commands and config come from these docs). */
   sourcesNote?: string;
 };
@@ -364,6 +366,7 @@ const plugins: Guide = {
   description: "Install Claude Code plugins from the official marketplace or any GitHub repo: /plugin commands, install scopes, updates, safety checks and fixes for common errors.",
   published: "2026-10-21", updated: "2026-10-21",
   intro: "Claude Code plugins bundle skills, subagents, hooks and MCP servers so you can add a whole workflow or integration in one step. This guide covers installing from Anthropic's official marketplace and from other repositories, choosing a scope, keeping plugins updated, checking what a plugin can do before you trust it, and fixing the errors people hit most.",
+  quickAnswer: "To install a Claude Code plugin, start Claude Code with `claude` in your project and run `/plugin` to browse the Discover tab, or run `/plugin install <name>@claude-plugins-official` to open one plugin directly. Read what it will install, then choose a scope: you in every project, everyone on this repository, or you in this repository only. From a script or a plain shell, use `claude plugin install` instead, because `/plugin` only works inside a Claude Code session.",
   blocks: [
 
     { h2: "Quick answer", id: "quick-answer" },
