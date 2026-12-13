@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <footer className="bg-white/60 dark:bg-navy-900/60 border-t border-navy/10 dark:border-navy-700"><div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-6">
       <div><h2 className="font-semibold">{site.newsletterTitle}</h2><p className="text-sm text-slate-600 dark:text-slate-400 mb-3">{NEWSLETTER.footer}</p><EmailForm list="newsletter" /></div>
       <div className="text-sm text-slate-600 dark:text-slate-400 md:text-right space-y-2">
-        <nav aria-label="Popular guides" className="flex flex-wrap gap-x-4 gap-y-1 md:justify-end"><Link href="/guides/">All guides</Link><Link href="/guides/mcp-error-codes/">MCP error fixes</Link><Link href="/guides/codex-cli-vs-claude-code/">Codex CLI vs Claude Code</Link></nav>
+        <nav aria-label="Popular guides" className="flex flex-wrap gap-x-4 gap-y-1 md:justify-end"><Link href="/guides/">All guides</Link><Link href="/guides/mcp-error-codes/">MCP error fixes</Link><Link href="/guides/codex-cli-vs-claude-code/">Codex CLI vs Claude Code</Link><Link href="/compare/">Comparisons</Link></nav>
         <nav aria-label="Legal" className="flex gap-4 md:justify-end font-medium"><Link href="/sponsor/">Sponsor</Link><Link href="/privacy/">Privacy</Link><Link href="/terms/">Terms</Link><Link href="/disclosures/">Disclosures</Link></nav>
         <p>© {new Date().getFullYear()} {site.name}. Free directory. {site.name} is independent and not affiliated with or endorsed by the listed companies; trademarks belong to their owners.</p>
         <p>Contact: <a href={`mailto:${site.contactEmail}`} className="underline underline-offset-2">{site.contactEmail}</a></p></div>

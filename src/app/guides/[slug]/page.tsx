@@ -11,6 +11,8 @@ import JsonLd from '../../../components/JsonLd';
 import PluginGrid from '../../../components/PluginGrid';
 import GuideLinks from '../../../components/GuideLinks';
 import GuideNewsletter from '../../../components/GuideNewsletter';
+import CompareLinks from '../../../components/CompareLinks';
+import { comparesForGuide } from '../../../lib/compare';
 import { relatedGuides, guideTopic } from '../../../lib/guide-links';
 export const generateStaticParams = () => GUIDES.map(g => ({ slug: g.slug }));
 export const dynamicParams = false;
@@ -56,6 +58,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">{site.name} is independent and not affiliated with or endorsed by the companies mentioned. Spotted something out of date? Email <a className="link" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
     </section>
     {moreGuides.length > 0 && <div className="mt-10"><GuideLinks id="related-guides" title="Related guides" items={moreGuides} /></div>}
+    {comparesForGuide(g.slug).length > 0 && <div className="mt-10"><CompareLinks id="compare-links" items={comparesForGuide(g.slug)} /></div>}
     {related.length > 0 && <section aria-labelledby="related" className="mt-10"><h2 id="related" className="text-xl font-semibold mb-3">Tools in this guide</h2>
       <PluginGrid items={related} heading="h3" /></section>}
     <div className="mt-10"><GuideNewsletter id="guide-signup-end" /></div>

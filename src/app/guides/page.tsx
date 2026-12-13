@@ -5,6 +5,7 @@ import { pageMeta, breadcrumbLd, absUrl, WEBSITE_ID } from '../../lib/seo';
 import JsonLd from '../../components/JsonLd';
 import SponsoredBadge from '../../components/SponsoredBadge';
 import { MCP_ERRORS_HUB, COMPARISONS, guideBySlug } from '../../lib/hubs';
+import { COMPARES, comparePath } from '../../lib/compare';
 const TITLE = 'Coding agent tutorials: set up Claude Code, Cursor, Codex and VS Code';
 const H1 = 'Coding agent tutorials and setup guides';
 export const metadata = pageMeta({ title: TITLE, description: `Free, step-by-step coding agent tutorials checked against the official docs: add MCP servers, skills and rules to Claude Code, Cursor, Codex and VS Code, and fix common errors.`, path: '/guides/' });
@@ -43,7 +44,7 @@ export default function Guides() {
       </section>
       <section aria-labelledby="comparisons" className="card">
         <h2 id="comparisons" className="text-xl font-semibold mb-2">Comparisons</h2>
-        <ul className="space-y-2">{COMPARISONS.map(slug => <li key={slug}><Link href={guidePath(slug)} className="link font-medium">{guideBySlug(slug).h1}</Link>{guideBySlug(slug).sponsored && <span className="ml-2"><SponsoredBadge sponsor={guideBySlug(slug).sponsored!.name} /></span>}</li>)}</ul>
+        <ul className="space-y-2">{COMPARES.map(c => <li key={c.slug}><Link href={comparePath(c.slug)} className="link font-medium">{c.h1}</Link></li>)}{COMPARISONS.map(slug => <li key={slug}><Link href={guidePath(slug)} className="link font-medium">{guideBySlug(slug).h1}</Link>{guideBySlug(slug).sponsored && <span className="ml-2"><SponsoredBadge sponsor={guideBySlug(slug).sponsored!.name} /></span>}</li>)}</ul>
       </section>
     </div>
     <h2 className="text-2xl font-semibold mb-4">All guides</h2>

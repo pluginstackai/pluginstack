@@ -5,6 +5,8 @@ import { getPlugins, getPlugin, getPairedPack, featuredSponsor, site } from '../
 import { FREEBIE } from '../../../lib/email-copy';
 import { guidesForListing } from '../../../lib/guide-links';
 import GuideLinks from '../../../components/GuideLinks';
+import CompareLinks from '../../../components/CompareLinks';
+import { comparesForListing } from '../../../lib/compare';
 import { pageMeta, summarize, categoryPath, breadcrumbLd, absUrl, WEBSITE_ID, plugins, type ListedPlugin } from '../../../lib/seo';
 import CodeBlock from '../../../components/CodeBlock';
 import JsonLd from '../../../components/JsonLd';
@@ -62,6 +64,7 @@ export default async function PluginPage({ params }: { params: Promise<{ slug: s
       <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">Check the <a className="link" href={p.url} rel={sponsor ? SPONSORED_REL : undefined}>official {p.name} docs</a> for the latest steps.</p></section>
     {p.install && <InstallInClient spec={p.install} toolName={p.name} linkRel={rel} />}
     {guides.length > 0 && <GuideLinks id="setup-guides" title="Set it up / Fixes" intro={`Step-by-step guides for getting ${p.name} running and fixing common errors.`} items={guides.map(x => ({ guide: x.guide, role: x.role }))} />}
+    <CompareLinks id="compare-links" items={comparesForListing(p.slug)} />
     {p.faq && p.faq.length > 0 && <section aria-labelledby="faq" className="card"><h2 id="faq" className="text-xl font-semibold mb-3">Frequently asked questions</h2>
       <div className="space-y-4">{p.faq.map((f, i) => <div key={i}><h3 className="font-semibold">{f.q}</h3><p className="text-slate-700 dark:text-slate-300 mt-1">{f.a}</p></div>)}</div></section>}
     {paired && <PackPairing pack={paired.pack} why={paired.why} toolName={p.name} />}
